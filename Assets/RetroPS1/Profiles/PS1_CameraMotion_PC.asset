@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 70a641f74208a884289a4c857c189cb2, type: 3}
+  m_Name: PS1_CameraMotion_PC
+  m_EditorClassIdentifier: RetroPS1.Runtime::Otval.RetroPS1.PS1StyleProfile
+  enablePostProcess: 1
+  virtualResolution: {x: 320, y: 180}
+  colorSteps: 32
+  ditherStrength: 0.45
+  scanlineStrength: 0.12
+  enableVertexSnap: 1
+  enableVertexWarping: 1
+  enableTextureWobble: 1
+  vertexWarpingMode: 1
+  vertexSnap: 0.006
+  vertexWarpingStrength: 0.02
+  vertexWarpingSpeed: 30
+  cameraMotionPositionSensitivity: 4
+  cameraMotionRotationSensitivity: 0.02
+  cameraMotionDecaySpeed: 8
+  uvWobbleStrength: 0.01
+  fogColor: {r: 0.07, g: 0.08, b: 0.1, a: 1}
+  fogStart: 8
+  fogEnd: 36
+  fogStrength: 0.75

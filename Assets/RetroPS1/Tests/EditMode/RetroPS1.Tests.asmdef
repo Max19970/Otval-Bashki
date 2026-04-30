@@ -1,0 +1,22 @@
+{
+  "name": "RetroPS1.Tests",
+  "rootNamespace": "Otval.RetroPS1.Tests",
+  "references": [
+    "RetroPS1.Runtime",
+    "RetroPS1.Editor"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": false,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false,
+  "optionalUnityReferences": [
+    "TestAssemblies"
+  ]
+}
