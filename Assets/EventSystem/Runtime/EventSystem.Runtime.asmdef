@@ -1,0 +1,20 @@
+{
+  "name": "EventSystem.Runtime",
+  "rootNamespace": "Otval.Events",
+  "references": [
+    "R3.Unity"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": true,
+  "precompiledReferences": [
+    "R3.dll",
+    "Microsoft.Bcl.TimeProvider.dll",
+    "Microsoft.Bcl.AsyncInterfaces.dll"
+  ],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}
