@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: PS1_CameraMotion_PC
   m_EditorClassIdentifier: RetroPS1.Runtime::Otval.RetroPS1.PS1StyleProfile
   enablePostProcess: 1
-  virtualResolution: {x: 132, y: 130}
+  virtualResolution: {x: 260, y: 242}
   colorSteps: 32
   ditherStrength: 0.45
   scanlineStrength: 0.12
@@ -22,7 +22,7 @@ MonoBehaviour:
   enableTextureWobble: 1
   vertexWarpingMode: 1
   vertexSnap: 0.006
-  vertexWarpingStrength: 0.02
+  vertexWarpingStrength: 0.005
   vertexWarpingSpeed: 30
   cameraMotionPositionSensitivity: 4
   cameraMotionRotationSensitivity: 0.02
