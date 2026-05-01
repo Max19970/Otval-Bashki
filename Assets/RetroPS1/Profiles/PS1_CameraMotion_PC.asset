@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: PS1_CameraMotion_PC
   m_EditorClassIdentifier: RetroPS1.Runtime::Otval.RetroPS1.PS1StyleProfile
   enablePostProcess: 1
-  virtualResolution: {x: 320, y: 180}
+  virtualResolution: {x: 132, y: 130}
   colorSteps: 32
   ditherStrength: 0.45
   scanlineStrength: 0.12

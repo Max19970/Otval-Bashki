@@ -26,6 +26,7 @@ MonoBehaviour:
   vertexWarpingSpeed: 4
   cameraMotionPositionSensitivity: 3
   cameraMotionRotationSensitivity: 0.015
+  cameraMotionDecaySpeed: 10
   uvWobbleStrength: 0.15
   fogColor: {r: 0.07, g: 0.08, b: 0.1, a: 1}
   fogStart: 10

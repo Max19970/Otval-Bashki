@@ -1,9 +1,14 @@
 fileFormatVersion: 2
-guid: 0666269984597474eb0b3f26129aa7c8
+guid: a9f1cfebc0c145b4fa96f264ba7e18fa
 ModelImporter:
   serializedVersion: 24200
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Common Pallete
+    second: {fileID: 2100000, guid: 4a4b28f6701d2634591a2c00eea86a38, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0
@@ -46,7 +51,7 @@ ModelImporter:
     nodeNameCollisionStrategy: 1
     fileIdsGeneration: 2
     swapUVChannels: 0
-    generateSecondaryUV: 0
+    generateSecondaryUV: 1
     useFileUnits: 1
     keepQuads: 0
     weldVertices: 1
