@@ -1,5 +1,7 @@
+using System;
 using Unity.Cinemachine;
 using UnityEngine;
+using UnityEngine.Events;
 using UnityEngine.InputSystem;
 
 namespace Otval.Player
@@ -14,6 +16,25 @@ namespace Otval.Player
             [Min(0f)] public float VerticalAmplitude;
             [Min(0f)] public float Frequency;
         }
+
+        [Serializable]
+        public struct FootstepEvent
+        {
+            public bool IsLeftStep;
+            public float Phase;
+            public float Speed;
+            public bool IsSprinting;
+            public bool IsCrouching;
+            public float BobFrequency;
+        }
+
+        [Serializable]
+        public sealed class FootstepUnityEvent : UnityEvent<FootstepEvent>
+        {
+        }
+
+        private const float FirstLowerBobPhase = Mathf.PI * 0.75f;
+        private const float SecondLowerBobPhase = Mathf.PI * 1.75f;
 
         [Header("References")]
         [SerializeField] private FirstPersonController playerController;
@@ -38,6 +59,11 @@ namespace Otval.Player
         [SerializeField] private BobProfile sprintBob = new BobProfile { HorizontalAmplitude = 0.055f, VerticalAmplitude = 0.038f, Frequency = 2.35f };
         [SerializeField] private BobProfile crouchBob = new BobProfile { HorizontalAmplitude = 0.02f, VerticalAmplitude = 0.014f, Frequency = 1.15f };
         [SerializeField, Min(0f)] private float bobBlendSpeed = 9f;
+
+        [Header("Footsteps")]
+        [SerializeField] private FootstepUnityEvent onFootstep = new FootstepUnityEvent();
+
+        public event Action<FootstepEvent> Footstep;
 
         public float Yaw => yaw;
         public float Pitch => pitch;
@@ -188,6 +214,7 @@ namespace Otval.Player
         private Vector3 UpdateFigureEightBobbing(float deltaTime)
         {
             BobProfile targetBob = SelectBobProfile();
+            bool shouldEmitFootsteps = ShouldEmitFootsteps(targetBob);
             float blend = 1f - Mathf.Exp(-bobBlendSpeed * deltaTime);
             currentBobHorizontalAmplitude = Mathf.Lerp(currentBobHorizontalAmplitude, targetBob.HorizontalAmplitude, blend);
             currentBobVerticalAmplitude = Mathf.Lerp(currentBobVerticalAmplitude, targetBob.VerticalAmplitude, blend);
@@ -195,10 +222,53 @@ namespace Otval.Player
 
             if (currentBobFrequency > 0.0001f)
             {
+                float previousPhase = bobPhase;
                 bobPhase = Mathf.Repeat(bobPhase + currentBobFrequency * Mathf.PI * 2f * deltaTime, Mathf.PI * 2f);
+
+                if (shouldEmitFootsteps)
+                {
+                    DispatchFootsteps(previousPhase, bobPhase);
+                }
             }
 
             return CalculateFigureEightOffset(bobPhase, currentBobHorizontalAmplitude, currentBobVerticalAmplitude);
+        }
+
+        private bool ShouldEmitFootsteps(BobProfile targetBob)
+        {
+            return playerController != null
+                && playerController.IsGrounded
+                && playerController.CurrentSpeed > 0.05f
+                && targetBob.Frequency > 0.0001f
+                && (targetBob.HorizontalAmplitude > 0.0001f || targetBob.VerticalAmplitude > 0.0001f);
+        }
+
+        private void DispatchFootsteps(float previousPhase, float currentPhase)
+        {
+            if (DidCrossPhase(previousPhase, currentPhase, FirstLowerBobPhase))
+            {
+                RaiseFootstep(true, FirstLowerBobPhase);
+            }
+
+            if (DidCrossPhase(previousPhase, currentPhase, SecondLowerBobPhase))
+            {
+                RaiseFootstep(false, SecondLowerBobPhase);
+            }
+        }
+
+        private void RaiseFootstep(bool isLeftStep, float phase)
+        {
+            var footstepEvent = new FootstepEvent
+            {
+                IsLeftStep = isLeftStep,
+                Phase = phase,
+                Speed = playerController != null ? playerController.CurrentSpeed : 0f,
+                IsSprinting = playerController != null && playerController.IsSprinting,
+                IsCrouching = playerController != null && playerController.IsCrouching,
+                BobFrequency = currentBobFrequency
+            };
+            Footstep?.Invoke(footstepEvent);
+            onFootstep.Invoke(footstepEvent);
         }
 
         private BobProfile SelectBobProfile()
@@ -222,6 +292,36 @@ namespace Otval.Player
                 Mathf.Sin(phase) * horizontalAmplitude,
                 Mathf.Sin(phase * 2f) * verticalAmplitude,
                 0f);
+        }
+
+        public static int CountFigureEightFootstepEvents(float previousPhase, float currentPhase)
+        {
+            int count = 0;
+
+            if (DidCrossPhase(previousPhase, currentPhase, FirstLowerBobPhase))
+            {
+                count++;
+            }
+
+            if (DidCrossPhase(previousPhase, currentPhase, SecondLowerBobPhase))
+            {
+                count++;
+            }
+
+            return count;
+        }
+
+        private static bool DidCrossPhase(float previousPhase, float currentPhase, float markerPhase)
+        {
+            previousPhase = Mathf.Repeat(previousPhase, Mathf.PI * 2f);
+            currentPhase = Mathf.Repeat(currentPhase, Mathf.PI * 2f);
+
+            if (currentPhase >= previousPhase)
+            {
+                return markerPhase > previousPhase && markerPhase <= currentPhase;
+            }
+
+            return markerPhase > previousPhase || markerPhase <= currentPhase;
         }
 
         private static float NormalizeAngle(float angle)

@@ -27,6 +27,59 @@ namespace Otval.Player.Tests
         }
 
         [Test]
+        public void CountFigureEightFootstepEventsDetectsLowerBobPoint()
+        {
+            int count = FirstPersonCameraController.CountFigureEightFootstepEvents(Mathf.PI * 0.7f, Mathf.PI * 0.8f);
+
+            Assert.That(count, Is.EqualTo(1));
+        }
+
+        [Test]
+        public void CountFigureEightFootstepEventsDetectsLowerBobPointAfterPhaseWrap()
+        {
+            int count = FirstPersonCameraController.CountFigureEightFootstepEvents(Mathf.PI * 1.7f, Mathf.PI * 0.05f);
+
+            Assert.That(count, Is.EqualTo(1));
+        }
+
+        [Test]
+        public void FootstepEventIncludesMovementState()
+        {
+            var player = new GameObject("Player");
+            var camera = new GameObject("Camera");
+
+            try
+            {
+                var playerController = player.AddComponent<FirstPersonController>();
+                var cameraController = camera.AddComponent<FirstPersonCameraController>();
+                FirstPersonCameraController.FootstepEvent received = default;
+                bool invoked = false;
+                cameraController.Footstep += footstep =>
+                {
+                    received = footstep;
+                    invoked = true;
+                };
+
+                SetPrivateField(cameraController, "playerController", playerController);
+                SetPrivateField(cameraController, "currentBobFrequency", 2.35f);
+                SetBackingField(playerController, "IsSprinting", true);
+                SetBackingField(playerController, "IsCrouching", false);
+                InvokeDispatchFootsteps(cameraController, Mathf.PI * 0.7f, Mathf.PI * 0.8f);
+
+                Assert.That(invoked, Is.True);
+                Assert.That(received.IsLeftStep, Is.True);
+                Assert.That(received.IsSprinting, Is.True);
+                Assert.That(received.IsCrouching, Is.False);
+                Assert.That(received.BobFrequency, Is.EqualTo(2.35f));
+            }
+            finally
+            {
+                Object.DestroyImmediate(camera);
+                Object.DestroyImmediate(player);
+            }
+        }
+
+        [Test]
         public void CanStandIgnoresFloorBelowPlayer()
         {
             var floor = GameObject.CreatePrimitive(PrimitiveType.Cube);
@@ -103,9 +156,27 @@ namespace Otval.Player.Tests
             method.Invoke(controller, new object[] { height });
         }
 
+        private static void InvokeDispatchFootsteps(FirstPersonCameraController controller, float previousPhase, float currentPhase)
+        {
+            MethodInfo method = typeof(FirstPersonCameraController).GetMethod("DispatchFootsteps", BindingFlags.Instance | BindingFlags.NonPublic);
+            method.Invoke(controller, new object[] { previousPhase, currentPhase });
+        }
+
+        private static void SetPrivateField<T>(FirstPersonCameraController controller, string fieldName, T value)
+        {
+            FieldInfo field = typeof(FirstPersonCameraController).GetField(fieldName, BindingFlags.Instance | BindingFlags.NonPublic);
+            field.SetValue(controller, value);
+        }
+
         private static void SetPrivateField<T>(FirstPersonController controller, string fieldName, T value)
         {
             FieldInfo field = typeof(FirstPersonController).GetField(fieldName, BindingFlags.Instance | BindingFlags.NonPublic);
+            field.SetValue(controller, value);
+        }
+
+        private static void SetBackingField<T>(FirstPersonController controller, string propertyName, T value)
+        {
+            FieldInfo field = typeof(FirstPersonController).GetField($"<{propertyName}>k__BackingField", BindingFlags.Instance | BindingFlags.NonPublic);
             field.SetValue(controller, value);
         }
     }
