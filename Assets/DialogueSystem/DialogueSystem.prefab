@@ -1,0 +1,89 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &5538452180404513583
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4622092164088669245}
+  - component: {fileID: 4588171848804829173}
+  - component: {fileID: 2878972236069621745}
+  - component: {fileID: 1548042814801950665}
+  m_Layer: 0
+  m_Name: DialogueSystem
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4622092164088669245
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5538452180404513583}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.50027, y: 0, z: -7.75914}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &4588171848804829173
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5538452180404513583}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b90abb37a7eccde408894fc8b355d9b7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: DialogueSystem.Runtime::Otval.Dialogue.DialogueManager
+  defaultTypeSpeed: 40
+  lineStartDelay: 0.1
+--- !u!114 &2878972236069621745
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5538452180404513583}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b848571232186824cb4c54434b644482, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: DialogueSystem.Runtime::Otval.Dialogue.DialogueInputHandler
+  dialogueManager: {fileID: 4588171848804829173}
+  inputActions: {fileID: 0}
+  actionMapName: UI
+  continueActionName: Submit
+  backActionName: 
+  useMouseClick: 1
+--- !u!114 &1548042814801950665
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5538452180404513583}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 230be6dc5803b1f40b4c256d41687b13, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: DialogueSystem.Runtime::Otval.Dialogue.DialogueUI
+  dialogueManager: {fileID: 4588171848804829173}
+  dialoguePanel: {fileID: 0}
+  speakerNameText: {fileID: 0}
+  dialogueText: {fileID: 0}
+  portraitImage: {fileID: 0}
+  continueIndicator: {fileID: 0}
+  textAnimator: {fileID: 0}
+  actorProfiles: []
+  fadeSpeed: 8
