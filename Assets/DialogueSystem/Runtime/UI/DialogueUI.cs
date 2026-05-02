@@ -1,13 +1,11 @@
-using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
-using UnityEngine.UI;
 
 namespace Otval.Dialogue
 {
     /// <summary>
     /// Binds the DialogueManager output to UI elements.
-    /// Handles panel visibility, speaker name, text content, portrait, and continue indicator.
+    /// Handles panel visibility, speaker name, text content, and continue indicator.
     /// </summary>
     public class DialogueUI : MonoBehaviour
     {
@@ -18,26 +16,18 @@ namespace Otval.Dialogue
         [SerializeField] private CanvasGroup dialoguePanel;
         [SerializeField] private TextMeshProUGUI speakerNameText;
         [SerializeField] private TextMeshProUGUI dialogueText;
-        [SerializeField] private Image portraitImage;
         [SerializeField] private GameObject continueIndicator;
 
         [Header("Text Animation")]
         [SerializeField] private TextAnimator textAnimator;
 
-        [Header("Actor Profiles")]
-        [Tooltip("Actor profiles for portrait & color lookup by speaker name.")]
-        [SerializeField] private List<ActorProfile> actorProfiles = new List<ActorProfile>();
-
         [Header("Panel Transition")]
         [SerializeField] private float fadeSpeed = 8f;
 
-        private Dictionary<string, ActorProfile> profileLookup;
         private float targetAlpha;
-        private bool panelVisible;
 
         private void Awake()
         {
-            BuildProfileLookup();
             SetPanelVisible(false, true);
         }
 
@@ -96,27 +86,6 @@ namespace Otval.Dialogue
                 speakerNameText.text = line.speakerName;
             }
 
-            // Portrait & name color from actor profile
-            ActorProfile profile = FindProfile(line.speakerName);
-
-            if (portraitImage != null)
-            {
-                if (profile != null && profile.Portrait != null)
-                {
-                    portraitImage.sprite = profile.Portrait;
-                    portraitImage.gameObject.SetActive(true);
-                }
-                else
-                {
-                    portraitImage.gameObject.SetActive(false);
-                }
-            }
-
-            if (speakerNameText != null && profile != null)
-            {
-                speakerNameText.color = profile.NameColor;
-            }
-
             // Text effect
             if (textAnimator != null)
             {
@@ -161,7 +130,6 @@ namespace Otval.Dialogue
 
         private void SetPanelVisible(bool visible, bool instant)
         {
-            panelVisible = visible;
             targetAlpha = visible ? 1f : 0f;
 
             if (dialoguePanel == null) return;
@@ -178,26 +146,6 @@ namespace Otval.Dialogue
 
             dialoguePanel.interactable = visible;
             dialoguePanel.blocksRaycasts = visible;
-        }
-
-        private void BuildProfileLookup()
-        {
-            profileLookup = new Dictionary<string, ActorProfile>();
-
-            foreach (var profile in actorProfiles)
-            {
-                if (profile != null && !string.IsNullOrEmpty(profile.ActorName))
-                {
-                    profileLookup[profile.ActorName] = profile;
-                }
-            }
-        }
-
-        private ActorProfile FindProfile(string speakerName)
-        {
-            if (string.IsNullOrEmpty(speakerName) || profileLookup == null) return null;
-            profileLookup.TryGetValue(speakerName, out ActorProfile profile);
-            return profile;
         }
     }
 }

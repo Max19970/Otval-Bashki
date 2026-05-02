@@ -1,0 +1,45 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8c6f9e44ff214194f88b79ba6d1efb59, type: 3}
+  m_Name: D4
+  m_EditorClassIdentifier: DialogueSystem.Runtime::Otval.Dialogue.DialogueData
+  dialogueId: 1
+  lines:
+  - speakerName: "\u0412\u044B"
+    text: "\u041E\u0413\u041E!"
+    typeSpeed: 20
+    effect: 3
+    onLineFinished:
+      m_PersistentCalls:
+        m_Calls: []
+  - speakerName: "\u0412\u044B"
+    text: "\u0422\u0410\u041A \u0412\u041A\u0423\u0421\u041D\u041E"
+    typeSpeed: 20
+    effect: 3
+    onLineFinished:
+      m_PersistentCalls:
+        m_Calls: []
+  - speakerName: "\u0412\u044B"
+    text: "\u2026."
+    typeSpeed: 20
+    effect: 2
+    onLineFinished:
+      m_PersistentCalls:
+        m_Calls: []
+  - speakerName: "\u0412\u044B"
+    text: "\u042D\u0422\u041E \u041E\u0411\u042F\u0417\u0410\u0422\u0415\u041B\u042C\u041D\u041E
+      \u0421\u0422\u0410\u041D\u0415\u0422 \u0425\u0418\u0422\u041E\u041C!!!"
+    typeSpeed: 20
+    effect: 3
+    onLineFinished:
+      m_PersistentCalls:
+        m_Calls: []
