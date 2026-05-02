@@ -17,6 +17,7 @@ sysinfo.txt
 *.csproj
 *.sln
 *.slnx
+.dotnet-home/
 *.user
 *.userprefs
 *.pidb

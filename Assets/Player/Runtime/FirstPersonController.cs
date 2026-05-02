@@ -1,4 +1,5 @@
 using UnityEngine;
+using Otval.Input;
 using UnityEngine.InputSystem;
 
 namespace Otval.Player
@@ -75,6 +76,7 @@ namespace Otval.Player
         private InputAction jumpAction;
         private InputAction crouchAction;
         private InputAction sprintAction;
+        private InputActionMapLease inputLease;
         private Vector2 moveInput;
         private bool jumpQueued;
         private bool crouchToggleState;
@@ -108,12 +110,12 @@ namespace Otval.Player
 
         private void OnEnable()
         {
-            playerMap?.Enable();
+            AcquireInputActions();
         }
 
         private void OnDisable()
         {
-            playerMap?.Disable();
+            ReleaseInputActions();
         }
 
         private void Update()
@@ -184,6 +186,9 @@ namespace Otval.Player
 
         private void ResolveInputActions()
         {
+            bool wasAcquired = inputLease != null;
+            ReleaseInputActions();
+
             if (inputActions == null)
             {
                 return;
@@ -194,6 +199,27 @@ namespace Otval.Player
             jumpAction = playerMap?.FindAction(jumpActionName, false);
             crouchAction = playerMap?.FindAction(crouchActionName, false);
             sprintAction = playerMap?.FindAction(sprintActionName, false);
+
+            if (wasAcquired)
+            {
+                AcquireInputActions();
+            }
+        }
+
+        private void AcquireInputActions()
+        {
+            if (inputLease != null)
+            {
+                return;
+            }
+
+            inputLease = InputActionMapLease.Acquire(playerMap);
+        }
+
+        private void ReleaseInputActions()
+        {
+            inputLease?.Dispose();
+            inputLease = null;
         }
 
         private void ReadMovementInput()

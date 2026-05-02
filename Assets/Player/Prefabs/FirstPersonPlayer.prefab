@@ -73,6 +73,9 @@ MonoBehaviour:
     VerticalAmplitude: 0.014
     Frequency: 1.15
   bobBlendSpeed: 9
+  onFootstep:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1 &1842157713179959596
 GameObject:
   m_ObjectHideFlags: 0
@@ -255,6 +258,7 @@ GameObject:
   - component: {fileID: 1582243084744137295}
   - component: {fileID: 5370793062205177432}
   - component: {fileID: 3962940611195807553}
+  - component: {fileID: 3357490517134005011}
   m_Layer: 0
   m_Name: FirstPersonPlayer
   m_TagString: Untagged
@@ -373,6 +377,26 @@ CapsuleCollider:
   m_Height: 1.8
   m_Direction: 1
   m_Center: {x: 0, y: 0.9, z: 0}
+--- !u!114 &3357490517134005011
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3620183562972009318}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c06c77ed9346c234b86528fe3094d2d1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Otval.Interaction.Runtime::Otval.Interaction.PlayerInteractor
+  viewTransform: {fileID: 3247449427960109443}
+  inputActions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  playerMapName: Player
+  interactActionName: Interact
+  fallbackMaxDistance: 5
+  interactionMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
 --- !u!1 &4470538106387031396
 GameObject:
   m_ObjectHideFlags: 0
