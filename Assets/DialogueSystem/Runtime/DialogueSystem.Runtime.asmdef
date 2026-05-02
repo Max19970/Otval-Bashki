@@ -1,0 +1,19 @@
+{
+  "name": "DialogueSystem.Runtime",
+  "rootNamespace": "Otval.Dialogue",
+  "references": [
+    "Unity.TextMeshPro",
+    "Unity.InputSystem",
+    "Otval.Interaction.Runtime",
+    "EventSystem.Runtime"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}
