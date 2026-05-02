@@ -824,6 +824,9 @@ GameObject:
   - component: {fileID: 193938722}
   - component: {fileID: 193938724}
   - component: {fileID: 193938723}
+  - component: {fileID: 193938727}
+  - component: {fileID: 193938726}
+  - component: {fileID: 193938725}
   m_Layer: 0
   m_Name: Coffee_NoCap (1)
   m_TagString: Untagged
@@ -903,6 +906,63 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 193938721}
   m_Mesh: {fileID: 417699004321277966, guid: ddf190d9db6d4394182af3a94628ee9b, type: 3}
+--- !u!65 &193938725
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 193938721}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.00629546, y: 0.0061998167, z: 0.007170405}
+  m_Center: {x: 2.8837538e-17, y: 0.00009637975, z: 0.0005852071}
+--- !u!114 &193938726
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 193938721}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9f1fe2350ee65346a4ca1dfd583b9fa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Otval.Interaction.Runtime::Otval.Interaction.Interactable
+  definition: {fileID: 11400000, guid: 63d8e4d1d0e9b0a4aab889a53cf65523, type: 2}
+  focusPointOverride: {fileID: 0}
+  includeActionsInChildren: 1
+--- !u!114 &193938727
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 193938721}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c945b5d7c17454947ae6e4531aac998c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Otval.Interaction.Runtime::Otval.Interaction.InteractionOutlineTarget
+  includeChildren: 1
+  explicitRenderers: []
+  outlineMaterial: {fileID: 2100000, guid: 76a2a0b1e8ef7cd4c9b179adbe594626, type: 2}
+  color: {r: 1, g: 0.88, b: 0.35, a: 1}
+  width: 10
+  fadeInDuration: 0.12
+  fadeOutDuration: 0.18
+  pulseStrength: 0.18
+  pulseSpeed: 2
 --- !u!1 &232781803
 GameObject:
   m_ObjectHideFlags: 0
@@ -1092,6 +1152,9 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 275674462}
+  - component: {fileID: 275674465}
+  - component: {fileID: 275674464}
+  - component: {fileID: 275674463}
   m_Layer: 0
   m_Name: Plate Stack
   m_TagString: Untagged
@@ -1120,6 +1183,63 @@ Transform:
   - {fileID: 991164219}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!65 &275674463
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 275674461}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.52, y: 0.14, z: 0.55}
+  m_Center: {x: 0, y: -0.06, z: 0}
+--- !u!114 &275674464
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 275674461}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9f1fe2350ee65346a4ca1dfd583b9fa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Otval.Interaction.Runtime::Otval.Interaction.Interactable
+  definition: {fileID: 11400000, guid: 63d8e4d1d0e9b0a4aab889a53cf65523, type: 2}
+  focusPointOverride: {fileID: 0}
+  includeActionsInChildren: 1
+--- !u!114 &275674465
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 275674461}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c945b5d7c17454947ae6e4531aac998c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Otval.Interaction.Runtime::Otval.Interaction.InteractionOutlineTarget
+  includeChildren: 1
+  explicitRenderers: []
+  outlineMaterial: {fileID: 2100000, guid: 76a2a0b1e8ef7cd4c9b179adbe594626, type: 2}
+  color: {r: 1, g: 0.88, b: 0.35, a: 1}
+  width: 10
+  fadeInDuration: 0.12
+  fadeOutDuration: 0.18
+  pulseStrength: 0.18
+  pulseSpeed: 2
 --- !u!1 &307847449
 GameObject:
   m_ObjectHideFlags: 0
@@ -1775,6 +1895,19 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 509150431}
   m_Mesh: {fileID: -227272712135852155, guid: ddf190d9db6d4394182af3a94628ee9b, type: 3}
+--- !u!134 &573215590
+PhysicsMaterial:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: 
+  serializedVersion: 2
+  m_DynamicFriction: 0.6
+  m_StaticFriction: 0.6
+  m_Bounciness: 0
+  m_FrictionCombine: 0
+  m_BounceCombine: 0
 --- !u!1 &595441554
 GameObject:
   m_ObjectHideFlags: 0
@@ -2022,6 +2155,9 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 706892471}
+  - component: {fileID: 706892474}
+  - component: {fileID: 706892473}
+  - component: {fileID: 706892472}
   m_Layer: 0
   m_Name: Coffe_Cap_Stack
   m_TagString: Untagged
@@ -2052,6 +2188,63 @@ Transform:
   - {fileID: 1692010180}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!65 &706892472
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 706892470}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.55, y: 0.23, z: 0.28}
+  m_Center: {x: -0.12, y: -0.06, z: 0}
+--- !u!114 &706892473
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 706892470}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9f1fe2350ee65346a4ca1dfd583b9fa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Otval.Interaction.Runtime::Otval.Interaction.Interactable
+  definition: {fileID: 11400000, guid: 63d8e4d1d0e9b0a4aab889a53cf65523, type: 2}
+  focusPointOverride: {fileID: 0}
+  includeActionsInChildren: 1
+--- !u!114 &706892474
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 706892470}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c945b5d7c17454947ae6e4531aac998c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Otval.Interaction.Runtime::Otval.Interaction.InteractionOutlineTarget
+  includeChildren: 1
+  explicitRenderers: []
+  outlineMaterial: {fileID: 2100000, guid: 76a2a0b1e8ef7cd4c9b179adbe594626, type: 2}
+  color: {r: 1, g: 0.88, b: 0.35, a: 1}
+  width: 10
+  fadeInDuration: 0.12
+  fadeOutDuration: 0.18
+  pulseStrength: 0.18
+  pulseSpeed: 2
 --- !u!1 &747800904
 GameObject:
   m_ObjectHideFlags: 0
@@ -3386,6 +3579,19 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1409243125}
   m_Mesh: {fileID: -3395246336282945025, guid: ddf190d9db6d4394182af3a94628ee9b, type: 3}
+--- !u!134 &1422737130
+PhysicsMaterial:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: ' (Instance) (Instance) (Instance) (Instance)'
+  serializedVersion: 2
+  m_DynamicFriction: 0.6
+  m_StaticFriction: 0.6
+  m_Bounciness: 0
+  m_FrictionCombine: 0
+  m_BounceCombine: 0
 --- !u!1 &1422999889
 GameObject:
   m_ObjectHideFlags: 0
@@ -4351,6 +4557,67 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1692010179}
   m_Mesh: {fileID: 1334667515216178667, guid: ddf190d9db6d4394182af3a94628ee9b, type: 3}
+--- !u!1001 &1713113594
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 3620183562972009318, guid: db52bcc640106094db95282b7f58700a, type: 3}
+      propertyPath: m_Name
+      value: FirstPersonPlayer
+      objectReference: {fileID: 0}
+    - target: {fileID: 3962940611195807553, guid: db52bcc640106094db95282b7f58700a, type: 3}
+      propertyPath: m_Material
+      value: 
+      objectReference: {fileID: 573215590}
+    - target: {fileID: 4300947831113550163, guid: db52bcc640106094db95282b7f58700a, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0.28896672
+      objectReference: {fileID: 0}
+    - target: {fileID: 4300947831113550163, guid: db52bcc640106094db95282b7f58700a, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.15000023
+      objectReference: {fileID: 0}
+    - target: {fileID: 4300947831113550163, guid: db52bcc640106094db95282b7f58700a, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 5.115103
+      objectReference: {fileID: 0}
+    - target: {fileID: 4300947831113550163, guid: db52bcc640106094db95282b7f58700a, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4300947831113550163, guid: db52bcc640106094db95282b7f58700a, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4300947831113550163, guid: db52bcc640106094db95282b7f58700a, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4300947831113550163, guid: db52bcc640106094db95282b7f58700a, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4300947831113550163, guid: db52bcc640106094db95282b7f58700a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4300947831113550163, guid: db52bcc640106094db95282b7f58700a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4300947831113550163, guid: db52bcc640106094db95282b7f58700a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: db52bcc640106094db95282b7f58700a, type: 3}
 --- !u!1 &1774838632
 GameObject:
   m_ObjectHideFlags: 0
@@ -4474,7 +4741,7 @@ MonoBehaviour:
   profile: {fileID: 11400000, guid: 92dcd6c42a5e3404495ee1041d43dab8, type: 2}
   effectEnabled: 1
   applyEveryFrame: 1
-  sourceCamera: {fileID: 1882701584}
+  sourceCamera: {fileID: 0}
 --- !u!114 &1776021677
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4622,143 +4889,6 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: -1550514412580984892, guid: 133edcea65ca50645bd72c6fd9ea6342, type: 3}
---- !u!1 &1882701582
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1882701585}
-  - component: {fileID: 1882701584}
-  - component: {fileID: 1882701583}
-  - component: {fileID: 1882701586}
-  m_Layer: 0
-  m_Name: Main Camera
-  m_TagString: MainCamera
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!81 &1882701583
-AudioListener:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1882701582}
-  m_Enabled: 1
---- !u!20 &1882701584
-Camera:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1882701582}
-  m_Enabled: 1
-  serializedVersion: 2
-  m_ClearFlags: 1
-  m_BackGroundColor: {r: 0.19215687, g: 0.3019608, b: 0.4745098, a: 0}
-  m_projectionMatrixMode: 1
-  m_GateFitMode: 2
-  m_FOVAxisMode: 0
-  m_Iso: 200
-  m_ShutterSpeed: 0.005
-  m_Aperture: 16
-  m_FocusDistance: 10
-  m_FocalLength: 50
-  m_BladeCount: 5
-  m_Curvature: {x: 2, y: 11}
-  m_BarrelClipping: 0.25
-  m_Anamorphism: 0
-  m_SensorSize: {x: 36, y: 24}
-  m_LensShift: {x: 0, y: 0}
-  m_NormalizedViewPortRect:
-    serializedVersion: 2
-    x: 0
-    y: 0
-    width: 1
-    height: 1
-  near clip plane: 0.3
-  far clip plane: 1000
-  field of view: 60
-  orthographic: 0
-  orthographic size: 5
-  m_Depth: -1
-  m_CullingMask:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_RenderingPath: -1
-  m_TargetTexture: {fileID: 0}
-  m_TargetDisplay: 0
-  m_TargetEye: 3
-  m_HDR: 1
-  m_AllowMSAA: 1
-  m_AllowDynamicResolution: 0
-  m_ForceIntoRT: 0
-  m_OcclusionCulling: 1
-  m_StereoConvergence: 10
-  m_StereoSeparation: 0.022
---- !u!4 &1882701585
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1882701582}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 1, z: -10}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1882701586
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1882701582}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a79441f348de89743a2939f4d699eac1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.UniversalAdditionalCameraData
-  m_RenderShadows: 1
-  m_RequiresDepthTextureOption: 2
-  m_RequiresOpaqueTextureOption: 2
-  m_CameraType: 0
-  m_Cameras: []
-  m_RendererIndex: -1
-  m_VolumeLayerMask:
-    serializedVersion: 2
-    m_Bits: 1
-  m_VolumeTrigger: {fileID: 0}
-  m_VolumeFrameworkUpdateModeOption: 2
-  m_RenderPostProcessing: 0
-  m_Antialiasing: 0
-  m_AntialiasingQuality: 2
-  m_StopNaN: 0
-  m_Dithering: 0
-  m_ClearDepth: 1
-  m_AllowXRRendering: 1
-  m_AllowHDROutput: 1
-  m_UseScreenCoordOverride: 0
-  m_ScreenSizeOverride: {x: 0, y: 0, z: 0, w: 0}
-  m_ScreenCoordScaleBias: {x: 0, y: 0, z: 0, w: 0}
-  m_RequiresDepthTexture: 0
-  m_RequiresColorTexture: 0
-  m_TaaSettings:
-    m_Quality: 3
-    m_FrameInfluence: 0.1
-    m_JitterScale: 1
-    m_MipBias: 0
-    m_VarianceClampScale: 0.9
-    m_ContrastAdaptiveSharpening: 0
-  m_Version: 2
 --- !u!1 &1917723050
 GameObject:
   m_ObjectHideFlags: 0
@@ -5328,6 +5458,9 @@ GameObject:
   - component: {fileID: 8503973097344831275}
   - component: {fileID: 8247317458018128852}
   - component: {fileID: 4796267608760534548}
+  - component: {fileID: 8503973097344831278}
+  - component: {fileID: 8503973097344831277}
+  - component: {fileID: 8503973097344831276}
   m_Layer: 0
   m_Name: Syrop
   m_TagString: Untagged
@@ -7368,6 +7501,9 @@ GameObject:
   - component: {fileID: 6761512084932245500}
   - component: {fileID: 4620080852416791428}
   - component: {fileID: 2950564870737834818}
+  - component: {fileID: 6761512084932245503}
+  - component: {fileID: 6761512084932245502}
+  - component: {fileID: 6761512084932245501}
   m_Layer: 0
   m_Name: Coffee_NoCap
   m_TagString: Untagged
@@ -7386,6 +7522,9 @@ GameObject:
   - component: {fileID: 4562600618893726467}
   - component: {fileID: 4123587800990071684}
   - component: {fileID: 3219440790622534118}
+  - component: {fileID: 5689782810637336364}
+  - component: {fileID: 5689782810637336363}
+  - component: {fileID: 5689782810637336362}
   m_Layer: 0
   m_Name: Syrop.001
   m_TagString: Untagged
@@ -7393,6 +7532,63 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 2147483647
   m_IsActive: 1
+--- !u!65 &5689782810637336362
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5689782810637336361}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.0059999996, y: 0.005999999, z: 0.022689734}
+  m_Center: {x: 0, y: 5.9293855e-17, z: 0.008344866}
+--- !u!114 &5689782810637336363
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5689782810637336361}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9f1fe2350ee65346a4ca1dfd583b9fa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Otval.Interaction.Runtime::Otval.Interaction.Interactable
+  definition: {fileID: 11400000, guid: 63d8e4d1d0e9b0a4aab889a53cf65523, type: 2}
+  focusPointOverride: {fileID: 0}
+  includeActionsInChildren: 1
+--- !u!114 &5689782810637336364
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5689782810637336361}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c945b5d7c17454947ae6e4531aac998c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Otval.Interaction.Runtime::Otval.Interaction.InteractionOutlineTarget
+  includeChildren: 1
+  explicitRenderers: []
+  outlineMaterial: {fileID: 2100000, guid: 76a2a0b1e8ef7cd4c9b179adbe594626, type: 2}
+  color: {r: 1, g: 0.88, b: 0.35, a: 1}
+  width: 10
+  fadeInDuration: 0.12
+  fadeOutDuration: 0.18
+  pulseStrength: 0.18
+  pulseSpeed: 2
 --- !u!33 &5841644841520085561
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -7562,6 +7758,9 @@ GameObject:
   - component: {fileID: 1733550366462779109}
   - component: {fileID: 5591384116156213728}
   - component: {fileID: 3961305074670468834}
+  - component: {fileID: 6610432692021019705}
+  - component: {fileID: 6610432692021019704}
+  - component: {fileID: 6610432692021019703}
   m_Layer: 0
   m_Name: Syrop.002
   m_TagString: Untagged
@@ -7569,6 +7768,63 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 2147483647
   m_IsActive: 1
+--- !u!65 &6610432692021019703
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6610432692021019702}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.0059999996, y: 0.005999999, z: 0.022689734}
+  m_Center: {x: 0, y: 5.9293855e-17, z: 0.008344866}
+--- !u!114 &6610432692021019704
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6610432692021019702}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9f1fe2350ee65346a4ca1dfd583b9fa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Otval.Interaction.Runtime::Otval.Interaction.Interactable
+  definition: {fileID: 11400000, guid: 63d8e4d1d0e9b0a4aab889a53cf65523, type: 2}
+  focusPointOverride: {fileID: 0}
+  includeActionsInChildren: 1
+--- !u!114 &6610432692021019705
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6610432692021019702}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c945b5d7c17454947ae6e4531aac998c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Otval.Interaction.Runtime::Otval.Interaction.InteractionOutlineTarget
+  includeChildren: 1
+  explicitRenderers: []
+  outlineMaterial: {fileID: 2100000, guid: 76a2a0b1e8ef7cd4c9b179adbe594626, type: 2}
+  color: {r: 1, g: 0.88, b: 0.35, a: 1}
+  width: 10
+  fadeInDuration: 0.12
+  fadeOutDuration: 0.18
+  pulseStrength: 0.18
+  pulseSpeed: 2
 --- !u!23 &6631477103071782672
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -7682,6 +7938,63 @@ Transform:
   m_Children: []
   m_Father: {fileID: 3171094244844515286}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!65 &6761512084932245501
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5687798095398355351}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.00629546, y: 0.0061998167, z: 0.007170405}
+  m_Center: {x: 2.8837538e-17, y: 0.00009637975, z: 0.0005852071}
+--- !u!114 &6761512084932245502
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5687798095398355351}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9f1fe2350ee65346a4ca1dfd583b9fa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Otval.Interaction.Runtime::Otval.Interaction.Interactable
+  definition: {fileID: 11400000, guid: 63d8e4d1d0e9b0a4aab889a53cf65523, type: 2}
+  focusPointOverride: {fileID: 0}
+  includeActionsInChildren: 1
+--- !u!114 &6761512084932245503
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5687798095398355351}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c945b5d7c17454947ae6e4531aac998c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Otval.Interaction.Runtime::Otval.Interaction.InteractionOutlineTarget
+  includeChildren: 1
+  explicitRenderers: []
+  outlineMaterial: {fileID: 2100000, guid: 76a2a0b1e8ef7cd4c9b179adbe594626, type: 2}
+  color: {r: 1, g: 0.88, b: 0.35, a: 1}
+  width: 10
+  fadeInDuration: 0.12
+  fadeOutDuration: 0.18
+  pulseStrength: 0.18
+  pulseSpeed: 2
 --- !u!23 &6941985802731373994
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -7750,6 +8063,10 @@ GameObject:
   - component: {fileID: 9055806316402050625}
   - component: {fileID: 7569953421657748202}
   - component: {fileID: 527401364623871631}
+  - component: {fileID: 9055806316402050629}
+  - component: {fileID: 9055806316402050628}
+  - component: {fileID: 9055806316402050627}
+  - component: {fileID: 9055806316402050626}
   m_Layer: 0
   m_Name: Coffee_Machine
   m_TagString: Untagged
@@ -8063,6 +8380,10 @@ GameObject:
   - component: {fileID: 9173249727443353337}
   - component: {fileID: 5251819021853700444}
   - component: {fileID: 8000296033322681750}
+  - component: {fileID: 9173249727443353339}
+  - component: {fileID: 9173249727443353338}
+  - component: {fileID: 9173249727443353340}
+  - component: {fileID: 9173249727443353341}
   m_Layer: 0
   m_Name: Fridge_Container
   m_TagString: Untagged
@@ -8141,6 +8462,63 @@ Transform:
   - {fileID: 7882721052861489918}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!65 &8503973097344831276
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 332883855392624518}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.0059999996, y: 0.005999999, z: 0.022689734}
+  m_Center: {x: 0, y: 5.9293855e-17, z: 0.008344866}
+--- !u!114 &8503973097344831277
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 332883855392624518}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9f1fe2350ee65346a4ca1dfd583b9fa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Otval.Interaction.Runtime::Otval.Interaction.Interactable
+  definition: {fileID: 11400000, guid: 63d8e4d1d0e9b0a4aab889a53cf65523, type: 2}
+  focusPointOverride: {fileID: 0}
+  includeActionsInChildren: 1
+--- !u!114 &8503973097344831278
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 332883855392624518}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c945b5d7c17454947ae6e4531aac998c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Otval.Interaction.Runtime::Otval.Interaction.InteractionOutlineTarget
+  includeChildren: 1
+  explicitRenderers: []
+  outlineMaterial: {fileID: 2100000, guid: 76a2a0b1e8ef7cd4c9b179adbe594626, type: 2}
+  color: {r: 1, g: 0.88, b: 0.35, a: 1}
+  width: 10
+  fadeInDuration: 0.12
+  fadeOutDuration: 0.18
+  pulseStrength: 0.18
+  pulseSpeed: 2
 --- !u!4 &8630140328659215320
 Transform:
   m_ObjectHideFlags: 0
@@ -8207,6 +8585,77 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: -90, y: 0, z: 180}
+--- !u!114 &9055806316402050626
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7041630458385370353}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 43fb5b7c461f46b8ac2735b70a99c9d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Otval.Interaction.Runtime::Otval.Interaction.DebugLogInteractionAction
+  message: Interaction debug message - Coffee Machine
+--- !u!114 &9055806316402050627
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7041630458385370353}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9f1fe2350ee65346a4ca1dfd583b9fa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Otval.Interaction.Runtime::Otval.Interaction.Interactable
+  definition: {fileID: 11400000, guid: 63d8e4d1d0e9b0a4aab889a53cf65523, type: 2}
+  focusPointOverride: {fileID: 0}
+  includeActionsInChildren: 1
+--- !u!114 &9055806316402050628
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7041630458385370353}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c945b5d7c17454947ae6e4531aac998c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Otval.Interaction.Runtime::Otval.Interaction.InteractionOutlineTarget
+  includeChildren: 1
+  explicitRenderers:
+  - {fileID: 527401364623871631}
+  outlineMaterial: {fileID: 2100000, guid: 76a2a0b1e8ef7cd4c9b179adbe594626, type: 2}
+  color: {r: 1, g: 0.88, b: 0.35, a: 1}
+  width: 10
+  fadeInDuration: 0.12
+  fadeOutDuration: 0.18
+  pulseStrength: 0.18
+  pulseSpeed: 2
+--- !u!65 &9055806316402050629
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7041630458385370353}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.0062210634, y: 0.008904476, z: 0.04538196}
+  m_Center: {x: -0.00011053169, y: -0.0014522371, z: -0.01969098}
 --- !u!4 &9099004889948865969
 Transform:
   m_ObjectHideFlags: 0
@@ -8239,6 +8688,78 @@ Transform:
   - {fileID: 1019536665}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 90, z: 0}
+--- !u!114 &9173249727443353338
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8360438662059910211}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9f1fe2350ee65346a4ca1dfd583b9fa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Otval.Interaction.Runtime::Otval.Interaction.Interactable
+  definition: {fileID: 11400000, guid: 63d8e4d1d0e9b0a4aab889a53cf65523, type: 2}
+  focusPointOverride: {fileID: 0}
+  includeActionsInChildren: 1
+--- !u!114 &9173249727443353339
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8360438662059910211}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c945b5d7c17454947ae6e4531aac998c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Otval.Interaction.Runtime::Otval.Interaction.InteractionOutlineTarget
+  includeChildren: 1
+  explicitRenderers:
+  - {fileID: 8000296033322681750}
+  - {fileID: 6392340324606752321}
+  outlineMaterial: {fileID: 2100000, guid: 76a2a0b1e8ef7cd4c9b179adbe594626, type: 2}
+  color: {r: 1, g: 0.88, b: 0.35, a: 1}
+  width: 5
+  fadeInDuration: 0.12
+  fadeOutDuration: 0.18
+  pulseStrength: 0
+  pulseSpeed: 2
+--- !u!65 &9173249727443353340
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8360438662059910211}
+  m_Material: {fileID: 1422737130}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 2, y: 2, z: 2}
+  m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &9173249727443353341
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8360438662059910211}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 43fb5b7c461f46b8ac2735b70a99c9d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Otval.Interaction.Runtime::Otval.Interaction.DebugLogInteractionAction
+  message: Interaction debug message
 --- !u!33 &9174625059208675979
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -8251,7 +8772,6 @@ MeshFilter:
 SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
-  - {fileID: 1882701585}
   - {fileID: 451709337}
   - {fileID: 1869481345}
   - {fileID: 1464072597}
@@ -8278,3 +8798,4 @@ SceneRoots:
   - {fileID: 3171094244844515286}
   - {fileID: 147112044}
   - {fileID: 543450652020339988}
+  - {fileID: 1713113594}

@@ -1,5 +1,6 @@
 using System;
 using Unity.Cinemachine;
+using Otval.Input;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.InputSystem;
@@ -70,6 +71,7 @@ namespace Otval.Player
 
         private InputActionMap playerMap;
         private InputAction lookAction;
+        private InputActionMapLease inputLease;
         private float yaw;
         private float pitch;
         private float bobPhase;
@@ -112,7 +114,7 @@ namespace Otval.Player
 
         private void OnEnable()
         {
-            playerMap?.Enable();
+            AcquireInputActions();
 
             if (lockCursorOnEnable)
             {
@@ -123,7 +125,7 @@ namespace Otval.Player
 
         private void OnDisable()
         {
-            playerMap?.Disable();
+            ReleaseInputActions();
 
             if (lockCursorOnEnable)
             {
@@ -141,6 +143,9 @@ namespace Otval.Player
 
         private void ResolveInputActions()
         {
+            bool wasAcquired = inputLease != null;
+            ReleaseInputActions();
+
             if (inputActions == null)
             {
                 return;
@@ -148,6 +153,27 @@ namespace Otval.Player
 
             playerMap = inputActions.FindActionMap(playerMapName, false);
             lookAction = playerMap?.FindAction(lookActionName, false);
+
+            if (wasAcquired)
+            {
+                AcquireInputActions();
+            }
+        }
+
+        private void AcquireInputActions()
+        {
+            if (inputLease != null)
+            {
+                return;
+            }
+
+            inputLease = InputActionMapLease.Acquire(playerMap);
+        }
+
+        private void ReleaseInputActions()
+        {
+            inputLease?.Dispose();
+            inputLease = null;
         }
 
         private void ConfigureCinemachine()

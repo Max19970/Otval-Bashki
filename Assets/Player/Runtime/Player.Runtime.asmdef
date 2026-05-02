@@ -2,6 +2,7 @@
   "name": "Otval.Player.Runtime",
   "rootNamespace": "Otval.Player",
   "references": [
+    "Otval.Input.Runtime",
     "Unity.InputSystem",
     "Unity.Cinemachine"
   ],
