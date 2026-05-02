@@ -1,7 +1,10 @@
 {
   "name": "Otval.NPC.Runtime",
   "rootNamespace": "Otval.NPC",
-  "references": [],
+  "references": [
+    "Otval.Interaction.Runtime",
+    "Otval.StateMachine.Runtime"
+  ],
   "includePlatforms": [],
   "excludePlatforms": [],
   "allowUnsafeCode": false,

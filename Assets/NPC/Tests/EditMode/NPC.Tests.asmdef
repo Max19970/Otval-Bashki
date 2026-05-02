@@ -2,7 +2,8 @@
   "name": "Otval.NPC.Tests",
   "rootNamespace": "Otval.NPC.Tests",
   "references": [
-    "Otval.NPC.Runtime"
+    "Otval.NPC.Runtime",
+    "Otval.Interaction.Runtime"
   ],
   "includePlatforms": [
     "Editor"
