@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using UnityEngine;
 using UnityEngine.InputSystem;
 
 namespace Otval.Input
@@ -10,6 +11,12 @@ namespace Otval.Input
 
         private InputActionMap map;
         private bool disposed;
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetStaticState()
+        {
+            ResetLeaseCounts();
+        }
 
         private InputActionMapLease(InputActionMap map)
         {
@@ -34,6 +41,18 @@ namespace Otval.Input
             }
 
             return new InputActionMapLease(map);
+        }
+
+        private static void ResetLeaseCounts()
+        {
+            var leasedMaps = new List<InputActionMap>(LeaseCounts.Keys);
+
+            for (var i = 0; i < leasedMaps.Count; i++)
+            {
+                leasedMaps[i]?.Disable();
+            }
+
+            LeaseCounts.Clear();
         }
 
         public void Dispose()
@@ -72,12 +91,7 @@ namespace Otval.Input
 #if UNITY_EDITOR
         public static void ResetForTests()
         {
-            foreach (InputActionMap leasedMap in LeaseCounts.Keys)
-            {
-                leasedMap.Disable();
-            }
-
-            LeaseCounts.Clear();
+            ResetLeaseCounts();
         }
 #endif
     }

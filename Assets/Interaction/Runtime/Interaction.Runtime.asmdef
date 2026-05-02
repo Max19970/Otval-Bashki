@@ -2,6 +2,7 @@
   "name": "Otval.Interaction.Runtime",
   "rootNamespace": "Otval.Interaction",
   "references": [
+    "EventSystem.Runtime",
     "Otval.Input.Runtime",
     "Unity.InputSystem",
     "Unity.RenderPipelines.Core.Runtime",

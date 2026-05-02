@@ -2,7 +2,8 @@
   "name": "Otval.Interaction.Tests",
   "rootNamespace": "Otval.Interaction.Tests",
   "references": [
-    "Otval.Interaction.Runtime"
+    "Otval.Interaction.Runtime",
+    "EventSystem.Runtime"
   ],
   "includePlatforms": [
     "Editor"
