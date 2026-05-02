@@ -2,6 +2,7 @@
   "name": "Otval.NPC.Runtime",
   "rootNamespace": "Otval.NPC",
   "references": [
+    "EventSystem.Runtime",
     "Otval.Interaction.Runtime",
     "Otval.StateMachine.Runtime"
   ],

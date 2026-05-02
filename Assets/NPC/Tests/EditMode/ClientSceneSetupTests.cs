@@ -21,6 +21,11 @@ namespace Otval.NPC.Tests
             ApplyDrinkIngredientAction[] drinkActions = FindSceneComponents<ApplyDrinkIngredientAction>();
 
             Assert.That(queue, Is.Not.Null);
+            Assert.That(queue.OrderConfig, Is.Not.Null);
+            Assert.That(queue.OrderConfig.TryResolveOrder(out PickupItemDefinition orderItem, out Sprite _), Is.True);
+            Assert.That(orderItem, Is.Not.Null);
+            Assert.That(FindSceneComponent<ClientDrinkOfferConsoleLogger>(), Is.Not.Null);
+            Assert.That(FindSceneComponent<ClientLevelProgressConsoleLogger>(), Is.Not.Null);
             Assert.That(pool, Is.Not.Null);
             Assert.That(heldItemController, Is.Not.Null);
             Assert.That(drinkActions.Select(action => action.name), Has.Member("Coffee_NoCap_Stack"));

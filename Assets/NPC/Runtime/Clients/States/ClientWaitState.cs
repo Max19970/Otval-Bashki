@@ -6,5 +6,15 @@ namespace Otval.NPC
             : base(client)
         {
         }
+
+        public override void OnEnter()
+        {
+            Client.FaceQueueSlotForward();
+        }
+
+        public override void Update()
+        {
+            Client.MoveTowardQueueSlot();
+        }
     }
 }
