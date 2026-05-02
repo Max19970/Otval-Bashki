@@ -1,9 +1,10 @@
-using UnityEngine;
-
-
-    public interface IState {
+namespace Otval.StateMachine
+{
+    public interface IState
+    {
         void OnEnter();
         void Update();
         void FixedUpdate();
         void OnExit();
     }
+}

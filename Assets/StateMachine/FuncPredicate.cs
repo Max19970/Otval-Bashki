@@ -1,11 +1,16 @@
 using System;
 
-public class FuncPredicate : IPredicate {
-    readonly Func<bool> func;
+namespace Otval.StateMachine
+{
+    public sealed class FuncPredicate : IPredicate
+    {
+        private readonly Func<bool> func;
 
-    public FuncPredicate(Func<bool> func) {
-        this.func = func;
+        public FuncPredicate(Func<bool> func)
+        {
+            this.func = func;
+        }
+
+        public bool Evaluate() => func.Invoke();
     }
-
-    public bool Evaluate() => func.Invoke();
 }

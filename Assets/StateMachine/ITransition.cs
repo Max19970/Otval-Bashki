@@ -1,4 +1,8 @@
-public interface ITransition {
-    IState To { get; }
-    IPredicate Condition { get; }
+namespace Otval.StateMachine
+{
+    public interface ITransition
+    {
+        IState To { get; }
+        IPredicate Condition { get; }
+    }
 }
