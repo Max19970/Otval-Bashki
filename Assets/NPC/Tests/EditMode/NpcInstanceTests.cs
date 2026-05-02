@@ -39,6 +39,51 @@ namespace Otval.NPC.Tests
         }
 
         [Test]
+        public void ApplyVariantUsesConfiguredPartTransformsOnBodyAndHeadRoots()
+        {
+            var root = new GameObject("NPC");
+            var bodyPrefab = new GameObject("BodyPrefab");
+            var headPrefab = new GameObject("HeadPrefab");
+
+            try
+            {
+                var bodyPart = new NpcPartDefinition(
+                    bodyPrefab,
+                    new Vector3(0.1f, 0.2f, 0.3f),
+                    new Vector3(0f, 45f, 0f),
+                    new Vector3(1f, 2f, 3f));
+                var headPart = new NpcPartDefinition(
+                    headPrefab,
+                    new Vector3(0.4f, 0.5f, 0.6f),
+                    new Vector3(10f, 20f, 30f),
+                    Vector3.one * 0.5f);
+                var instance = root.AddComponent<NpcInstance>();
+                var variant = new NpcVariantDefinition(NpcSex.Male, bodyPart, headPart, 0, 1);
+
+                instance.ApplyVariant(variant);
+
+                Assert.That(instance.BodyRoot.localPosition, Is.EqualTo(bodyPart.LocalPosition));
+                Assert.That(Quaternion.Angle(instance.BodyRoot.localRotation, Quaternion.Euler(bodyPart.LocalEulerAngles)), Is.LessThan(0.01f));
+                Assert.That(instance.BodyRoot.localScale, Is.EqualTo(bodyPart.LocalScale));
+                Assert.That(instance.HeadRoot.localPosition, Is.EqualTo(headPart.LocalPosition));
+                Assert.That(Quaternion.Angle(instance.HeadRoot.localRotation, Quaternion.Euler(headPart.LocalEulerAngles)), Is.LessThan(0.01f));
+                Assert.That(instance.HeadRoot.localScale, Is.EqualTo(headPart.LocalScale));
+                Assert.That(instance.BodyInstance.transform.localPosition, Is.EqualTo(Vector3.zero));
+                Assert.That(Quaternion.Angle(instance.BodyInstance.transform.localRotation, Quaternion.identity), Is.LessThan(0.01f));
+                Assert.That(instance.BodyInstance.transform.localScale, Is.EqualTo(Vector3.one));
+                Assert.That(instance.HeadInstance.transform.localPosition, Is.EqualTo(Vector3.zero));
+                Assert.That(Quaternion.Angle(instance.HeadInstance.transform.localRotation, Quaternion.identity), Is.LessThan(0.01f));
+                Assert.That(instance.HeadInstance.transform.localScale, Is.EqualTo(Vector3.one));
+            }
+            finally
+            {
+                Object.DestroyImmediate(root);
+                Object.DestroyImmediate(bodyPrefab);
+                Object.DestroyImmediate(headPrefab);
+            }
+        }
+
+        [Test]
         public void ApplyVariantClearsPreviouslyInstantiatedParts()
         {
             var root = new GameObject("NPC");

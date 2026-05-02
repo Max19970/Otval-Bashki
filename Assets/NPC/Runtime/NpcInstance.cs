@@ -30,8 +30,8 @@ namespace Otval.NPC
 
             ClearVisuals();
 
-            BodyInstance = Instantiate(variant.BodyPrefab, BodyRoot, false);
-            HeadInstance = Instantiate(variant.HeadPrefab, HeadRoot, false);
+            BodyInstance = InstantiatePart(variant.BodyPart, BodyRoot);
+            HeadInstance = InstantiatePart(variant.HeadPart, HeadRoot);
             CurrentVariant = variant;
             HasVariant = true;
         }
@@ -91,6 +91,19 @@ namespace Otval.NPC
                     DestroyImmediate(child);
                 }
             }
+        }
+
+        private static GameObject InstantiatePart(NpcPartDefinition part, Transform parent)
+        {
+            parent.localPosition = part.LocalPosition;
+            parent.localRotation = Quaternion.Euler(part.LocalEulerAngles);
+            parent.localScale = part.LocalScale;
+
+            GameObject partObject = Instantiate(part.Prefab, parent, false);
+            partObject.transform.localPosition = Vector3.zero;
+            partObject.transform.localRotation = Quaternion.identity;
+            partObject.transform.localScale = Vector3.one;
+            return partObject;
         }
     }
 }

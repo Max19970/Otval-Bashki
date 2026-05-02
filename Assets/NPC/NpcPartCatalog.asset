@@ -1,0 +1,78 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b02d0b1e963e454cab1a3c2c9e7923f, type: 3}
+  m_Name: NpcPartCatalog
+  m_EditorClassIdentifier: Otval.NPC.Runtime::Otval.NPC.NpcPartCatalog
+  maleBodies:
+  - prefab: {fileID: 714239569002350468, guid: ae404a6145ddc5747a78cfc8c737a2f4, type: 3}
+    localPosition: {x: 0, y: 0, z: 0}
+    localEulerAngles: {x: -90, y: 0, z: 0}
+    localScale: {x: 0.6, y: 0.6, z: 0.6}
+  - prefab: {fileID: -3511291879392833257, guid: ae404a6145ddc5747a78cfc8c737a2f4, type: 3}
+    localPosition: {x: 0, y: 0, z: 0}
+    localEulerAngles: {x: -90, y: 0, z: 0}
+    localScale: {x: 0.6, y: 0.6, z: 0.6}
+  - prefab: {fileID: 1474032278528598002, guid: ae404a6145ddc5747a78cfc8c737a2f4, type: 3}
+    localPosition: {x: 0, y: 0, z: 0}
+    localEulerAngles: {x: -90, y: 0, z: 0}
+    localScale: {x: 0.6, y: 0.6, z: 0.6}
+  maleHeads:
+  - prefab: {fileID: 3625778271831699436, guid: ae404a6145ddc5747a78cfc8c737a2f4, type: 3}
+    localPosition: {x: 0, y: 1.2, z: 0}
+    localEulerAngles: {x: -90, y: 0, z: 0}
+    localScale: {x: 0.6, y: 0.6, z: 0.6}
+  - prefab: {fileID: 2871702595576906573, guid: ae404a6145ddc5747a78cfc8c737a2f4, type: 3}
+    localPosition: {x: 0, y: 1.2, z: 0}
+    localEulerAngles: {x: -90, y: 0, z: 0}
+    localScale: {x: 0.6, y: 0.6, z: 0.6}
+  - prefab: {fileID: 6254499987645038593, guid: ae404a6145ddc5747a78cfc8c737a2f4, type: 3}
+    localPosition: {x: 0, y: 1.2, z: 0}
+    localEulerAngles: {x: -90, y: 0, z: 0}
+    localScale: {x: 0.6, y: 0.6, z: 0.6}
+  - prefab: {fileID: 4069509162301594801, guid: ae404a6145ddc5747a78cfc8c737a2f4, type: 3}
+    localPosition: {x: 0, y: 1.2, z: 0}
+    localEulerAngles: {x: -90, y: 0, z: 0}
+    localScale: {x: 0.6, y: 0.6, z: 0.6}
+  femaleBodies:
+  - prefab: {fileID: 8278950285826829901, guid: ae404a6145ddc5747a78cfc8c737a2f4, type: 3}
+    localPosition: {x: 0, y: 0, z: 0}
+    localEulerAngles: {x: -90, y: 0, z: 0}
+    localScale: {x: 0.6, y: 0.6, z: 0.6}
+  - prefab: {fileID: -4952293115142461808, guid: ae404a6145ddc5747a78cfc8c737a2f4, type: 3}
+    localPosition: {x: 0, y: 0, z: 0}
+    localEulerAngles: {x: -90, y: 0, z: 0}
+    localScale: {x: 0.6, y: 0.6, z: 0.6}
+  - prefab: {fileID: -2567972779184655994, guid: ae404a6145ddc5747a78cfc8c737a2f4, type: 3}
+    localPosition: {x: 0, y: 0, z: 0}
+    localEulerAngles: {x: -90, y: 0, z: 0}
+    localScale: {x: 0.6, y: 0.6, z: 0.6}
+  - prefab: {fileID: 919315863833086351, guid: ae404a6145ddc5747a78cfc8c737a2f4, type: 3}
+    localPosition: {x: 0, y: 0, z: 0}
+    localEulerAngles: {x: -90, y: 0, z: 0}
+    localScale: {x: 0.6, y: 0.6, z: 0.6}
+  femaleHeads:
+  - prefab: {fileID: 7296310868246121808, guid: ae404a6145ddc5747a78cfc8c737a2f4, type: 3}
+    localPosition: {x: 0, y: 1.2, z: 0}
+    localEulerAngles: {x: -90, y: 0, z: 0}
+    localScale: {x: 0.6, y: 0.6, z: 0.6}
+  - prefab: {fileID: 8269930988248289194, guid: ae404a6145ddc5747a78cfc8c737a2f4, type: 3}
+    localPosition: {x: 0, y: 1.2, z: 0}
+    localEulerAngles: {x: -90, y: 0, z: 0}
+    localScale: {x: 0.6, y: 0.6, z: 0.6}
+  - prefab: {fileID: 4377603408990163435, guid: ae404a6145ddc5747a78cfc8c737a2f4, type: 3}
+    localPosition: {x: 0, y: 1.2, z: 0}
+    localEulerAngles: {x: -90, y: 0, z: 0}
+    localScale: {x: 0.6, y: 0.6, z: 0.6}
+  - prefab: {fileID: 6816248634352322709, guid: ae404a6145ddc5747a78cfc8c737a2f4, type: 3}
+    localPosition: {x: 0, y: 1.2, z: 0}
+    localEulerAngles: {x: -90, y: 0, z: 0}
+    localScale: {x: 0.6, y: 0.6, z: 0.6}

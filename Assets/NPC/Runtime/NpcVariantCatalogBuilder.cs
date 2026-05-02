@@ -28,7 +28,7 @@ namespace Otval.NPC
             return variants;
         }
 
-        private static void AddVariants(List<NpcVariantDefinition> variants, NpcSex sex, GameObject[] bodies, GameObject[] heads)
+        private static void AddVariants(List<NpcVariantDefinition> variants, NpcSex sex, NpcPartDefinition[] bodies, NpcPartDefinition[] heads)
         {
             var validBodies = FilterValidParts(bodies);
             var validHeads = FilterValidParts(heads);
@@ -48,9 +48,9 @@ namespace Otval.NPC
             }
         }
 
-        private static List<GameObject> FilterValidParts(GameObject[] parts)
+        private static List<NpcPartDefinition> FilterValidParts(NpcPartDefinition[] parts)
         {
-            var validParts = new List<GameObject>();
+            var validParts = new List<NpcPartDefinition>();
             if (parts == null)
             {
                 return validParts;
@@ -58,7 +58,7 @@ namespace Otval.NPC
 
             foreach (var part in parts)
             {
-                if (part != null)
+                if (part.IsValid)
                 {
                     validParts.Add(part);
                 }

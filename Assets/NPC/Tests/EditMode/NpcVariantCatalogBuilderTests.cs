@@ -1,6 +1,7 @@
 using System.Linq;
 using NUnit.Framework;
 using UnityEngine;
+using UnityEngine.TestTools;
 
 namespace Otval.NPC.Tests
 {
@@ -83,6 +84,39 @@ namespace Otval.NPC.Tests
         }
 
         [Test]
+        public void BuildPreservesPartDefinitionOffsets()
+        {
+            var catalog = ScriptableObject.CreateInstance<NpcPartCatalog>();
+            var maleBody = new GameObject("MaleBody");
+            var maleHead = new GameObject("MaleHead");
+
+            try
+            {
+                var bodyPart = new NpcPartDefinition(maleBody, new Vector3(1f, 2f, 3f), new Vector3(4f, 5f, 6f), Vector3.one * 7f);
+                var headPart = new NpcPartDefinition(maleHead, new Vector3(8f, 9f, 10f), new Vector3(11f, 12f, 13f), Vector3.one * 14f);
+                catalog.SetPartDefinitionsForTests(
+                    new[] { bodyPart },
+                    new[] { headPart },
+                    System.Array.Empty<NpcPartDefinition>(),
+                    System.Array.Empty<NpcPartDefinition>());
+
+                var variants = NpcVariantCatalogBuilder.Build(catalog, NpcSex.Male);
+
+                Assert.That(variants, Has.Count.EqualTo(1));
+                Assert.That(variants[0].BodyPart.LocalPosition, Is.EqualTo(bodyPart.LocalPosition));
+                Assert.That(variants[0].BodyPart.LocalEulerAngles, Is.EqualTo(bodyPart.LocalEulerAngles));
+                Assert.That(variants[0].BodyPart.LocalScale, Is.EqualTo(bodyPart.LocalScale));
+                Assert.That(variants[0].HeadPart.LocalPosition, Is.EqualTo(headPart.LocalPosition));
+            }
+            finally
+            {
+                Object.DestroyImmediate(catalog);
+                Object.DestroyImmediate(maleBody);
+                Object.DestroyImmediate(maleHead);
+            }
+        }
+
+        [Test]
         public void BuildSkipsSexWithMissingBodyOrHeadParts()
         {
             var catalog = ScriptableObject.CreateInstance<NpcPartCatalog>();
@@ -96,6 +130,8 @@ namespace Otval.NPC.Tests
                     System.Array.Empty<GameObject>(),
                     System.Array.Empty<GameObject>(),
                     new[] { femaleHead });
+                LogAssert.Expect(LogType.Warning, "NPC variant catalog skipped Male: requires at least one body and one head.");
+                LogAssert.Expect(LogType.Warning, "NPC variant catalog skipped Female: requires at least one body and one head.");
 
                 var variants = NpcVariantCatalogBuilder.Build(catalog, NpcSex.Any);
 
