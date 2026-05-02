@@ -1,0 +1,14 @@
+{
+  "name": "Otval.NPC.Runtime",
+  "rootNamespace": "Otval.NPC",
+  "references": [],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

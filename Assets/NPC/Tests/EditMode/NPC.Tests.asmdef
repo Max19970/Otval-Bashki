@@ -1,0 +1,21 @@
+{
+  "name": "Otval.NPC.Tests",
+  "rootNamespace": "Otval.NPC.Tests",
+  "references": [
+    "Otval.NPC.Runtime"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": false,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false,
+  "optionalUnityReferences": [
+    "TestAssemblies"
+  ]
+}
