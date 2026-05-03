@@ -9,6 +9,11 @@ namespace Otval.Interaction
             return isActiveAndEnabled;
         }
 
+        public virtual bool ShouldBlockSiblingActions(in InteractionRequest request)
+        {
+            return false;
+        }
+
         public abstract void Execute(in InteractionRequest request);
     }
 }

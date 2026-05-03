@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 944d91759467de84a9396e3d5cca8ea1, type: 3}
+  m_Name: AlternatingAnimationPlaybackStrategy_Fridge
+  m_EditorClassIdentifier: Otval.Interaction.Runtime::Otval.Interaction.AlternatingAnimationPlaybackStrategy
+  firstClip: {fileID: 7400000, guid: 56208ad044bd6ee4ba91fc1e2d3ed75f, type: 2}
+  firstAnimatorStateName: Open
+  secondClip: {fileID: 7400000, guid: 1af5df4b94ee21741a62c90235aeff64, type: 2}
+  secondAnimatorStateName: Close
+  layerIndex: 0
+  normalizedTime: 0

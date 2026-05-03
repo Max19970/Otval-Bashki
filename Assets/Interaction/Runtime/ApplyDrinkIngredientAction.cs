@@ -23,6 +23,19 @@ namespace Otval.Interaction
             return state.CanApply(ingredient);
         }
 
+        public override bool ShouldBlockSiblingActions(in InteractionRequest request)
+        {
+            if (!base.CanExecute(request))
+            {
+                return false;
+            }
+
+            HeldItemController controller = ResolveController(request, false);
+            DrinkState state = controller != null ? controller.CurrentDrinkState : DrinkState.Empty;
+
+            return state.HasIngredient(ingredient);
+        }
+
         public override void Execute(in InteractionRequest request)
         {
             HeldItemController controller = ResolveController(request, true);

@@ -23,6 +23,7 @@ namespace Otval.NPC
         [SerializeField] private NpcSex clientSex = NpcSex.Any;
         [SerializeField, Min(1)] private int maxQueueSize = 4;
         [SerializeField, Min(1)] private int maxClientsPerLevel = 12;
+        [SerializeField, Min(0f)] private float initialSpawnDelay;
         [SerializeField, Min(0.1f)] private float spawnInterval = 8f;
         [SerializeField] private bool spawnAutomatically = true;
         [SerializeField] private UnityEvent doorOpened;
@@ -44,6 +45,11 @@ namespace Otval.NPC
 
         private int EffectiveCapacity => Mathf.Min(Mathf.Max(1, maxQueueSize), queueSlots != null ? queueSlots.Length : 0);
         private int EffectiveMaxClientsPerLevel => maxClientsPerLevel <= 0 ? int.MaxValue : maxClientsPerLevel;
+
+        private void OnEnable()
+        {
+            nextSpawnTime = Time.time + initialSpawnDelay;
+        }
 
         private void Update()
         {
@@ -267,6 +273,7 @@ namespace Otval.NPC
             this.queueSlots = queueSlots;
             this.orderDefinitions = orderDefinitions;
             this.maxQueueSize = maxQueueSize;
+            initialSpawnDelay = 0f;
             maxClientsPerLevel = 12;
             totalSpawnedClientCount = 0;
             totalServedClientCount = 0;

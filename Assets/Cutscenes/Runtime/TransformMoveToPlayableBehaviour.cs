@@ -6,6 +6,7 @@ namespace Otval.Cutscenes
     public sealed class TransformMoveToPlayableBehaviour : PlayableBehaviour
     {
         private Vector3 startPosition;
+        private Quaternion startRotation;
         private bool hasStartPosition;
 
         public Transform Target { get; set; }
@@ -46,6 +47,7 @@ namespace Otval.Cutscenes
             }
 
             startPosition = Target.position;
+            startRotation = Target.rotation;
             hasStartPosition = true;
         }
 
@@ -57,6 +59,7 @@ namespace Otval.Cutscenes
             }
 
             Target.position = Vector3.LerpUnclamped(startPosition, Destination.position, Mathf.Clamp01(progress));
+            Target.rotation = Quaternion.Slerp(startRotation, Destination.rotation, Mathf.Clamp01(progress));
         }
     }
 }

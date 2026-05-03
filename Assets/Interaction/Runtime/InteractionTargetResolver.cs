@@ -117,6 +117,11 @@ namespace Otval.Interaction
                 return false;
             }
 
+            if (Interactable.TryGetRegisteredTarget(hitCollider, out target))
+            {
+                return true;
+            }
+
             target = hitCollider.GetComponentInParent<IInteractionTarget>();
             return target != null;
         }

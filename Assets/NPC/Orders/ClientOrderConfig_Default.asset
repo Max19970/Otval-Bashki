@@ -12,6 +12,87 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d80f5e6518eb9fd499c05a052a03cd59, type: 3}
   m_Name: ClientOrderConfig_Default
   m_EditorClassIdentifier: Otval.NPC.Runtime::Otval.NPC.ClientOrderConfig
+  scriptedDrinkOrders:
+  - kind: 0
+    requestVisual: {fileID: 0}
+    icon: {fileID: 0}
+    probabilityWeight: 0
+    minimumCount: 0
+  - kind: 0
+    requestVisual: {fileID: 0}
+    icon: {fileID: 0}
+    probabilityWeight: 0
+    minimumCount: 0
+  - kind: 0
+    requestVisual: {fileID: 0}
+    icon: {fileID: 0}
+    probabilityWeight: 0
+    minimumCount: 0
+  - kind: 0
+    requestVisual: {fileID: 0}
+    icon: {fileID: 0}
+    probabilityWeight: 0
+    minimumCount: 0
+  - kind: 1
+    requestVisual: {fileID: 0}
+    icon: {fileID: 0}
+    probabilityWeight: 0
+    minimumCount: 0
+  - kind: 2
+    requestVisual: {fileID: 0}
+    icon: {fileID: 0}
+    probabilityWeight: 0
+    minimumCount: 0
+  - kind: 3
+    requestVisual: {fileID: 0}
+    icon: {fileID: 0}
+    probabilityWeight: 0
+    minimumCount: 0
+  - kind: 4
+    requestVisual: {fileID: 0}
+    icon: {fileID: 0}
+    probabilityWeight: 0
+    minimumCount: 0
+  - kind: 7
+    requestVisual: {fileID: 0}
+    icon: {fileID: 0}
+    probabilityWeight: 0
+    minimumCount: 0
+  - kind: 7
+    requestVisual: {fileID: 0}
+    icon: {fileID: 0}
+    probabilityWeight: 0
+    minimumCount: 0
+  - kind: 7
+    requestVisual: {fileID: 0}
+    icon: {fileID: 0}
+    probabilityWeight: 0
+    minimumCount: 0
+  - kind: 7
+    requestVisual: {fileID: 0}
+    icon: {fileID: 0}
+    probabilityWeight: 0
+    minimumCount: 0
+  - kind: 7
+    requestVisual: {fileID: 0}
+    icon: {fileID: 0}
+    probabilityWeight: 0
+    minimumCount: 0
+  - kind: 7
+    requestVisual: {fileID: 0}
+    icon: {fileID: 0}
+    probabilityWeight: 0
+    minimumCount: 0
+  - kind: 7
+    requestVisual: {fileID: 0}
+    icon: {fileID: 0}
+    probabilityWeight: 0
+    minimumCount: 0
+  - kind: 7
+    requestVisual: {fileID: 0}
+    icon: {fileID: 0}
+    probabilityWeight: 0
+    minimumCount: 0
   drinkOrders:
   - kind: 0
     requestVisual: {fileID: 0}

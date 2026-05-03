@@ -4,7 +4,8 @@
   "references": [
     "DialogueSystem.Runtime",
     "EventSystem.Runtime",
-    "Otval.SceneLoading.Runtime"
+    "Otval.SceneLoading.Runtime",
+    "Unity.Timeline"
   ],
   "includePlatforms": [
     "Editor"

@@ -15,7 +15,7 @@ MonoBehaviour:
   itemId: coffee_cap
   heldItemPrefab: {fileID: 7454565652447612106, guid: ddf190d9db6d4394182af3a94628ee9b, type: 3}
   heldLocalPosition: {x: 0, y: 0, z: 0}
-  heldLocalEulerAngles: {x: 270, y: 0, z: 0}
+  heldLocalEulerAngles: {x: 180, y: 0, z: 0}
   heldLocalScale: {x: 37.3198, y: 37.330997, z: 37.330997}
   replaceExistingHeldItem: 1
   disableHeldItemColliders: 1

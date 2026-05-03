@@ -2,6 +2,8 @@ using System;
 using Otval.Events;
 using UnityEngine;
 using UnityEngine.Playables;
+using UnityEngine.Serialization;
+using UnityEngine.Timeline;
 
 namespace Otval.Cutscenes
 {
@@ -11,6 +13,8 @@ namespace Otval.Cutscenes
         [SerializeField] private CutsceneCatalog catalog;
         [SerializeField] private CutsceneSceneEntry[] sceneEntries = new CutsceneSceneEntry[0];
         [SerializeField] private PlayerControlLock playerControlLock;
+        [FormerlySerializedAs("timelineDirector")]
+        [SerializeField] private PlayableDirector director;
 
         public bool IsPlaying => currentDirector != null;
         public string CurrentId { get; private set; }
@@ -64,6 +68,11 @@ namespace Otval.Cutscenes
             return false;
         }
 
+        public void PlayById(string id)
+        {
+            Play(id);
+        }
+
         public bool Play(CutsceneDefinition definition)
         {
             ResolveReferences();
@@ -73,30 +82,19 @@ namespace Otval.Cutscenes
                 return false;
             }
 
-            if (IsPlaying)
-            {
-                if (definition.OverlapPolicy == CutsceneOverlapPolicy.Reject)
-                {
-                    return false;
-                }
+            return PlayTimeline(definition.Id, definition, definition.Timeline, definition.OverlapPolicy);
+        }
 
-                EndCurrent(CutsceneEndReason.Interrupted, true);
+        public bool Play(TimelineAsset timeline, CutsceneOverlapPolicy overlapPolicy = CutsceneOverlapPolicy.Reject)
+        {
+            ResolveReferences();
+
+            if (!CanPlay(timeline))
+            {
+                return false;
             }
 
-            CurrentId = definition.Id;
-            CurrentDefinition = definition;
-            currentDirector = definition.Director;
-            controlToken = runtimeControlLock?.Acquire();
-
-            currentDirector.stopped += HandleDirectorStopped;
-
-            if (!suppressDirectorPlaybackForTests)
-            {
-                currentDirector.Play();
-            }
-
-            PublishStarted(definition);
-            return true;
+            return PlayTimeline(timeline.name, null, timeline, overlapPolicy);
         }
 
         private bool Play(CutsceneSceneEntry entry)
@@ -108,29 +106,17 @@ namespace Otval.Cutscenes
                 return false;
             }
 
-            if (IsPlaying)
-            {
-                if (entry.OverlapPolicy == CutsceneOverlapPolicy.Reject)
-                {
-                    return false;
-                }
+            return PlayTimeline(entry.Id, null, entry.Timeline, entry.OverlapPolicy);
+        }
 
-                EndCurrent(CutsceneEndReason.Interrupted, true);
+        private bool CanPlay(TimelineAsset timeline)
+        {
+            if (timeline == null)
+            {
+                Debug.LogWarning("CutsceneService: Cannot play a null timeline asset.");
+                return false;
             }
 
-            CurrentId = entry.Id;
-            CurrentDefinition = null;
-            currentDirector = entry.Director;
-            controlToken = runtimeControlLock?.Acquire();
-
-            currentDirector.stopped += HandleDirectorStopped;
-
-            if (!suppressDirectorPlaybackForTests)
-            {
-                currentDirector.Play();
-            }
-
-            PublishStarted(CurrentId, null);
             return true;
         }
 
@@ -159,9 +145,9 @@ namespace Otval.Cutscenes
                 return false;
             }
 
-            if (definition.Director == null)
+            if (definition.Timeline == null)
             {
-                Debug.LogWarning($"CutsceneService: Cutscene '{definition.Id}' has no PlayableDirector.");
+                Debug.LogWarning($"CutsceneService: Cutscene '{definition.Id}' has no timeline asset.");
                 return false;
             }
 
@@ -182,12 +168,46 @@ namespace Otval.Cutscenes
                 return false;
             }
 
-            if (entry.Director == null)
+            if (entry.Timeline == null)
             {
-                Debug.LogWarning($"CutsceneService: Scene cutscene '{entry.Id}' has no PlayableDirector.");
+                Debug.LogWarning($"CutsceneService: Scene cutscene '{entry.Id}' has no timeline asset.");
                 return false;
             }
 
+            return true;
+        }
+
+        private bool PlayTimeline(string id, CutsceneDefinition definition, TimelineAsset timeline, CutsceneOverlapPolicy overlapPolicy)
+        {
+            if (!TryGetDirector(out PlayableDirector playbackDirector))
+            {
+                return false;
+            }
+
+            if (IsPlaying)
+            {
+                if (overlapPolicy == CutsceneOverlapPolicy.Reject)
+                {
+                    return false;
+                }
+
+                EndCurrent(CutsceneEndReason.Interrupted, true);
+            }
+
+            CurrentId = id;
+            CurrentDefinition = definition;
+            currentDirector = playbackDirector;
+            currentDirector.playableAsset = timeline;
+            controlToken = runtimeControlLock?.Acquire();
+
+            currentDirector.stopped += HandleDirectorStopped;
+
+            if (!suppressDirectorPlaybackForTests)
+            {
+                currentDirector.Play();
+            }
+
+            PublishStarted(CurrentId, definition);
             return true;
         }
 
@@ -264,6 +284,19 @@ namespace Otval.Cutscenes
             }
         }
 
+        private bool TryGetDirector(out PlayableDirector playbackDirector)
+        {
+            playbackDirector = director;
+
+            if (playbackDirector == null)
+            {
+                Debug.LogWarning("CutsceneService: No PlayableDirector assigned.");
+                return false;
+            }
+
+            return true;
+        }
+
         private static void PublishStarted(CutsceneDefinition definition)
         {
             PublishStarted(definition != null ? definition.Id : string.Empty, definition);
@@ -288,7 +321,13 @@ namespace Otval.Cutscenes
 #if UNITY_EDITOR
         public void SetReferencesForTests(CutsceneCatalog catalog, IPlayerControlLock playerControlLock)
         {
+            SetReferencesForTests(catalog, playerControlLock, null);
+        }
+
+        public void SetReferencesForTests(CutsceneCatalog catalog, IPlayerControlLock playerControlLock, PlayableDirector director)
+        {
             this.catalog = catalog;
+            this.director = director;
             runtimeControlLock = playerControlLock;
             suppressDirectorPlaybackForTests = true;
         }

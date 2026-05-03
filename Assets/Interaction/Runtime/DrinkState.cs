@@ -20,6 +20,29 @@ namespace Otval.Interaction
         public bool HasMilk => hasMilk;
         public DrinkSyrupKind Syrup => syrup;
 
+        public bool HasIngredient(DrinkIngredient ingredient)
+        {
+            switch (ingredient)
+            {
+                case DrinkIngredient.Cup:
+                    return hasCup;
+                case DrinkIngredient.Lid:
+                    return hasLid;
+                case DrinkIngredient.Coffee:
+                    return hasCoffee;
+                case DrinkIngredient.Milk:
+                    return hasMilk;
+                case DrinkIngredient.Syrup1:
+                    return syrup == DrinkSyrupKind.Syrup1;
+                case DrinkIngredient.Syrup2:
+                    return syrup == DrinkSyrupKind.Syrup2;
+                case DrinkIngredient.Syrup3:
+                    return syrup == DrinkSyrupKind.Syrup3;
+                default:
+                    return false;
+            }
+        }
+
         public bool CanApply(DrinkIngredient ingredient)
         {
             switch (ingredient)

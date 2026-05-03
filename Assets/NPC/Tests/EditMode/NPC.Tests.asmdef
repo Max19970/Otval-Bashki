@@ -6,7 +6,9 @@
     "Otval.Cutscenes.Runtime",
     "DialogueSystem.Runtime",
     "Otval.NPC.Runtime",
-    "Otval.Interaction.Runtime"
+    "Otval.Interaction.Runtime",
+    "PostProcessing.Runtime",
+    "Unity.Timeline"
   ],
   "includePlatforms": [
     "Editor"

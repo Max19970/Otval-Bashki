@@ -1,6 +1,6 @@
 using System;
 using UnityEngine;
-using UnityEngine.Playables;
+using UnityEngine.Timeline;
 
 namespace Otval.Cutscenes
 {
@@ -8,18 +8,18 @@ namespace Otval.Cutscenes
     public sealed class CutsceneSceneEntry
     {
         [SerializeField] private string id;
-        [SerializeField] private PlayableDirector director;
+        [SerializeField] private TimelineAsset timeline;
         [SerializeField] private CutsceneOverlapPolicy overlapPolicy = CutsceneOverlapPolicy.Reject;
 
-        public CutsceneSceneEntry(string id, PlayableDirector director, CutsceneOverlapPolicy overlapPolicy)
+        public CutsceneSceneEntry(string id, TimelineAsset timeline, CutsceneOverlapPolicy overlapPolicy)
         {
             this.id = id;
-            this.director = director;
+            this.timeline = timeline;
             this.overlapPolicy = overlapPolicy;
         }
 
         public string Id => id;
-        public PlayableDirector Director => director;
+        public TimelineAsset Timeline => timeline;
         public CutsceneOverlapPolicy OverlapPolicy => overlapPolicy;
         public bool HasValidId => !string.IsNullOrWhiteSpace(id);
     }

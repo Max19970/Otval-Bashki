@@ -3,6 +3,7 @@ using NUnit.Framework;
 using Otval.Interaction;
 using UnityEngine;
 using UnityEngine.Playables;
+using UnityEngine.Timeline;
 
 namespace Otval.Cutscenes.Tests
 {
@@ -16,12 +17,14 @@ namespace Otval.Cutscenes.Tests
             var serviceObject = new GameObject("Service");
             var directorObject = new GameObject("Director");
             CutsceneDefinition definition = ScriptableObject.CreateInstance<CutsceneDefinition>();
+            TimelineAsset timeline = ScriptableObject.CreateInstance<TimelineAsset>();
 
             try
             {
-                definition.SetForTests("intro", directorObject.AddComponent<PlayableDirector>());
+                definition.SetForTests("intro", timeline);
                 var service = serviceObject.AddComponent<CutsceneService>();
-                service.SetReferencesForTests(null, new FakePlayerControlLock());
+                PlayableDirector director = directorObject.AddComponent<PlayableDirector>();
+                service.SetReferencesForTests(null, new FakePlayerControlLock(), director);
                 var action = actionObject.AddComponent<PlayCutsceneAction>();
                 action.SetForTests(service, definition, false);
 
@@ -29,9 +32,11 @@ namespace Otval.Cutscenes.Tests
 
                 Assert.That(service.IsPlaying, Is.True);
                 Assert.That(service.CurrentDefinition, Is.SameAs(definition));
+                Assert.That(director.playableAsset, Is.SameAs(timeline));
             }
             finally
             {
+                UnityEngine.Object.DestroyImmediate(timeline);
                 UnityEngine.Object.DestroyImmediate(definition);
                 UnityEngine.Object.DestroyImmediate(directorObject);
                 UnityEngine.Object.DestroyImmediate(serviceObject);
@@ -48,12 +53,13 @@ namespace Otval.Cutscenes.Tests
             var serviceObject = new GameObject("Service");
             var directorObject = new GameObject("Director");
             CutsceneDefinition definition = ScriptableObject.CreateInstance<CutsceneDefinition>();
+            TimelineAsset timeline = ScriptableObject.CreateInstance<TimelineAsset>();
 
             try
             {
-                definition.SetForTests("intro", directorObject.AddComponent<PlayableDirector>());
+                definition.SetForTests("intro", timeline);
                 var service = serviceObject.AddComponent<CutsceneService>();
-                service.SetReferencesForTests(null, new FakePlayerControlLock());
+                service.SetReferencesForTests(null, new FakePlayerControlLock(), directorObject.AddComponent<PlayableDirector>());
                 var action = actionObject.AddComponent<PlayCutsceneAction>();
                 action.SetForTests(service, definition, true);
 
@@ -63,6 +69,7 @@ namespace Otval.Cutscenes.Tests
             }
             finally
             {
+                UnityEngine.Object.DestroyImmediate(timeline);
                 UnityEngine.Object.DestroyImmediate(definition);
                 UnityEngine.Object.DestroyImmediate(directorObject);
                 UnityEngine.Object.DestroyImmediate(serviceObject);
@@ -78,12 +85,14 @@ namespace Otval.Cutscenes.Tests
             var actionObject = new GameObject("Action");
             var serviceObject = new GameObject("Service");
             var directorObject = new GameObject("Director");
+            TimelineAsset timeline = ScriptableObject.CreateInstance<TimelineAsset>();
 
             try
             {
                 var service = serviceObject.AddComponent<CutsceneService>();
-                service.SetReferencesForTests(null, new FakePlayerControlLock());
-                service.SetSceneEntriesForTests(new CutsceneSceneEntry("final", directorObject.AddComponent<PlayableDirector>(), CutsceneOverlapPolicy.Reject));
+                PlayableDirector director = directorObject.AddComponent<PlayableDirector>();
+                service.SetReferencesForTests(null, new FakePlayerControlLock(), director);
+                service.SetSceneEntriesForTests(new CutsceneSceneEntry("final", timeline, CutsceneOverlapPolicy.Reject));
                 var action = actionObject.AddComponent<PlayCutsceneAction>();
                 action.SetForTests(service, null, false, "final");
 
@@ -91,9 +100,45 @@ namespace Otval.Cutscenes.Tests
 
                 Assert.That(service.IsPlaying, Is.True);
                 Assert.That(service.CurrentId, Is.EqualTo("final"));
+                Assert.That(director.playableAsset, Is.SameAs(timeline));
             }
             finally
             {
+                UnityEngine.Object.DestroyImmediate(timeline);
+                UnityEngine.Object.DestroyImmediate(directorObject);
+                UnityEngine.Object.DestroyImmediate(serviceObject);
+                UnityEngine.Object.DestroyImmediate(actionObject);
+                UnityEngine.Object.DestroyImmediate(actor);
+            }
+        }
+
+        [Test]
+        public void TimelineAssetActionStartsConfiguredTimelineThroughCutsceneService()
+        {
+            var actor = new GameObject("Actor");
+            var actionObject = new GameObject("Action");
+            var serviceObject = new GameObject("Service");
+            var directorObject = new GameObject("Director");
+            TimelineAsset timeline = ScriptableObject.CreateInstance<TimelineAsset>();
+
+            try
+            {
+                timeline.name = "Add Syrup";
+                PlayableDirector director = directorObject.AddComponent<PlayableDirector>();
+                var service = serviceObject.AddComponent<CutsceneService>();
+                service.SetReferencesForTests(null, new FakePlayerControlLock(), director);
+                var action = actionObject.AddComponent<PlayTimelineAssetAction>();
+                action.SetForTests(service, timeline, false, CutsceneOverlapPolicy.Reject);
+
+                action.Execute(CreateRequest(actor));
+
+                Assert.That(service.IsPlaying, Is.True);
+                Assert.That(service.CurrentId, Is.EqualTo("Add Syrup"));
+                Assert.That(director.playableAsset, Is.SameAs(timeline));
+            }
+            finally
+            {
+                UnityEngine.Object.DestroyImmediate(timeline);
                 UnityEngine.Object.DestroyImmediate(directorObject);
                 UnityEngine.Object.DestroyImmediate(serviceObject);
                 UnityEngine.Object.DestroyImmediate(actionObject);

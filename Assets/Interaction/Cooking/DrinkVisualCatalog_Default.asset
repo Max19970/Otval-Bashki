@@ -18,6 +18,10 @@ MonoBehaviour:
     requireLid: 1
     requireCoffee: 0
     requireMilk: 0
+    forbidCup: 0
+    forbidLid: 0
+    forbidCoffee: 0
+    forbidMilk: 0
     syrupMatch: 0
     definition: {fileID: 11400000, guid: 4646f3d92102f1740a6ee2c370484ad1, type: 2}
   - priority: 2
@@ -25,5 +29,20 @@ MonoBehaviour:
     requireLid: 0
     requireCoffee: 0
     requireMilk: 0
+    forbidCup: 0
+    forbidLid: 1
+    forbidCoffee: 0
+    forbidMilk: 0
     syrupMatch: 0
     definition: {fileID: 11400000, guid: c80c3e7869dcf8e49ae4a61ff94cedef, type: 2}
+  - priority: 3
+    requireCup: 1
+    requireLid: 1
+    requireCoffee: 0
+    requireMilk: 0
+    forbidCup: 0
+    forbidLid: 0
+    forbidCoffee: 0
+    forbidMilk: 0
+    syrupMatch: 0
+    definition: {fileID: 11400000, guid: c79dbabd12f90304fb629619590da249, type: 2}

@@ -32,6 +32,14 @@ namespace Otval.Dialogue
             return lines[index];
         }
 
+        public static DialogueData CreateTransient(string dialogueId, params DialogueLine[] lines)
+        {
+            var dialogue = CreateInstance<DialogueData>();
+            dialogue.dialogueId = string.IsNullOrWhiteSpace(dialogueId) ? "transient-dialogue" : dialogueId;
+            dialogue.lines = lines ?? System.Array.Empty<DialogueLine>();
+            return dialogue;
+        }
+
 #if UNITY_EDITOR
         private void OnValidate()
         {

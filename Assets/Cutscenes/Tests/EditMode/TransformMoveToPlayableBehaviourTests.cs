@@ -16,7 +16,9 @@ namespace Otval.Cutscenes.Tests
             try
             {
                 targetObject.transform.position = new Vector3(2f, 3f, 4f);
+                targetObject.transform.rotation = Quaternion.identity;
                 destinationObject.transform.position = new Vector3(8f, -1f, 10f);
+                destinationObject.transform.rotation = Quaternion.Euler(0f, 90f, 0f);
                 var behaviour = new TransformMoveToPlayableBehaviour
                 {
                     Target = targetObject.transform,
@@ -27,6 +29,7 @@ namespace Otval.Cutscenes.Tests
                 behaviour.ApplyProgress(0.5f);
 
                 Assert.That(targetObject.transform.position, Is.EqualTo(new Vector3(5f, 1f, 7f)));
+                Assert.That(Quaternion.Angle(targetObject.transform.rotation, Quaternion.Euler(0f, 45f, 0f)), Is.LessThan(0.001f));
             }
             finally
             {

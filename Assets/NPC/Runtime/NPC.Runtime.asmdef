@@ -6,6 +6,7 @@
     "Otval.Cutscenes.Runtime",
     "DialogueSystem.Runtime",
     "Otval.Interaction.Runtime",
+    "PostProcessing.Runtime",
     "Otval.StateMachine.Runtime",
     "Unity.Timeline"
   ],

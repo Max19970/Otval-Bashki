@@ -309,6 +309,7 @@ namespace Otval.NPC
         private void ShowRequest()
         {
             IsRequestRevealed = true;
+            PublishOrderRevealed();
 
             GameObject bubble = EnsureRequestBubble();
             bubble.SetActive(true);
@@ -326,6 +327,16 @@ namespace Otval.NPC
             {
                 EnsureRequestVisual(bubble.transform);
             }
+        }
+
+        private void PublishOrderRevealed()
+        {
+            if (!GameEventBus.IsInitialized)
+            {
+                return;
+            }
+
+            GameEventBus.Publish(new ClientOrderRevealedEvent(this, queueController, requestedOrder));
         }
 
         private void HideRequest()

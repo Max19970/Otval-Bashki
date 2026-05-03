@@ -20,6 +20,10 @@ namespace Otval.Interaction
         [SerializeField] private bool requireLid;
         [SerializeField] private bool requireCoffee;
         [SerializeField] private bool requireMilk;
+        [SerializeField] private bool forbidCup;
+        [SerializeField] private bool forbidLid;
+        [SerializeField] private bool forbidCoffee;
+        [SerializeField] private bool forbidMilk;
         [SerializeField] private DrinkSyrupMatch syrupMatch;
         [SerializeField] private PickupItemDefinition definition;
 
@@ -34,13 +38,21 @@ namespace Otval.Interaction
             bool requireCoffee,
             bool requireMilk,
             DrinkSyrupMatch syrupMatch,
-            PickupItemDefinition definition)
+            PickupItemDefinition definition,
+            bool forbidCup = false,
+            bool forbidLid = false,
+            bool forbidCoffee = false,
+            bool forbidMilk = false)
         {
             this.priority = priority;
             this.requireCup = requireCup;
             this.requireLid = requireLid;
             this.requireCoffee = requireCoffee;
             this.requireMilk = requireMilk;
+            this.forbidCup = forbidCup;
+            this.forbidLid = forbidLid;
+            this.forbidCoffee = forbidCoffee;
+            this.forbidMilk = forbidMilk;
             this.syrupMatch = syrupMatch;
             this.definition = definition;
         }
@@ -55,6 +67,10 @@ namespace Otval.Interaction
                 && (!requireLid || state.HasLid)
                 && (!requireCoffee || state.HasCoffee)
                 && (!requireMilk || state.HasMilk)
+                && (!forbidCup || !state.HasCup)
+                && (!forbidLid || !state.HasLid)
+                && (!forbidCoffee || !state.HasCoffee)
+                && (!forbidMilk || !state.HasMilk)
                 && MatchesSyrup(state.Syrup);
         }
 

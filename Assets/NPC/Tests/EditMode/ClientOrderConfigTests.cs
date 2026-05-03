@@ -80,5 +80,29 @@ namespace Otval.NPC.Tests
                 UnityEngine.Object.DestroyImmediate(config);
             }
         }
+
+        [Test]
+        public void ResolveOrderUsesScriptedDrinkOrderForSpawnIndexBeforeWeightedOrders()
+        {
+            var config = ScriptableObject.CreateInstance<ClientOrderConfig>();
+
+            try
+            {
+                config.SetScriptedDrinkOrdersForTests(
+                    ClientOrderKind.SimpleCoffee,
+                    ClientOrderKind.RafWithSyrup3);
+                config.SetDrinkOrdersForTests(
+                    new ClientDrinkOrderOption(ClientOrderKind.CoffeeWithMilk, null, null, 100f, 0));
+
+                var counts = new int[ClientOrderRecipe.KindCount];
+
+                Assert.That(config.TryResolveOrder(1, 5, counts, new System.Random(0), out ClientOrderRequest order), Is.True);
+                Assert.That(order.Kind, Is.EqualTo(ClientOrderKind.RafWithSyrup3));
+            }
+            finally
+            {
+                UnityEngine.Object.DestroyImmediate(config);
+            }
+        }
     }
 }

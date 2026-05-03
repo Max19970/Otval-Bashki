@@ -40,6 +40,8 @@ namespace Otval.Dialogue
         public bool IsTyping { get; private set; }
         public DialogueData CurrentDialogue { get; private set; }
         public int CurrentLineIndex { get; private set; }
+        public bool HasTypeSpeedOverride => CurrentTypeSpeedOverride > 0f;
+        public float CurrentTypeSpeedOverride { get; private set; } = -1f;
 
         private DialogueLine currentLine;
         private Coroutine typewriterCoroutine;
@@ -54,6 +56,42 @@ namespace Otval.Dialogue
         /// </summary>
         public void StartDialogue(DialogueData dialogue)
         {
+            StartDialogueInternal(dialogue, -1f);
+        }
+
+        /// <summary>
+        /// Starts playing a dialogue with typewriter speed derived from a Timeline clip duration.
+        /// </summary>
+        public void StartDialogue(DialogueData dialogue, float typewriterDuration)
+        {
+            float typeSpeed = CalculateTypeSpeedForDuration(dialogue, typewriterDuration, defaultTypeSpeed);
+            StartDialogueInternal(dialogue, typeSpeed);
+        }
+
+        public static float CalculateTypeSpeedForDuration(DialogueData dialogue, float typewriterDuration, float fallbackTypeSpeed)
+        {
+            float safeFallback = Mathf.Max(1f, fallbackTypeSpeed);
+            if (dialogue == null || typewriterDuration <= 0f)
+            {
+                return safeFallback;
+            }
+
+            int characterCount = 0;
+            for (int i = 0; i < dialogue.LineCount; i++)
+            {
+                characterCount += dialogue.GetLine(i)?.text?.Length ?? 0;
+            }
+
+            if (characterCount <= 0)
+            {
+                return safeFallback;
+            }
+
+            return Mathf.Max(1f, characterCount / typewriterDuration);
+        }
+
+        private void StartDialogueInternal(DialogueData dialogue, float typeSpeedOverride)
+        {
             if (dialogue == null || dialogue.LineCount == 0)
             {
                 Debug.LogWarning("DialogueManager: Attempted to start null or empty dialogue.");
@@ -67,6 +105,7 @@ namespace Otval.Dialogue
 
             CurrentDialogue = dialogue;
             CurrentLineIndex = -1;
+            CurrentTypeSpeedOverride = typeSpeedOverride;
             IsDialogueActive = true;
 
             OnDialogueStarted?.Invoke(dialogue);
@@ -142,7 +181,7 @@ namespace Otval.Dialogue
             }
 
             currentLine = CurrentDialogue.GetLine(CurrentLineIndex);
-            fullText = currentLine.text;
+            fullText = currentLine?.text ?? string.Empty;
             displayedText = string.Empty;
             lineFinished = false;
             IsTyping = true;
@@ -165,7 +204,7 @@ namespace Otval.Dialogue
                 yield return new WaitForSeconds(lineStartDelay);
             }
 
-            float speed = currentLine.typeSpeed > 0f ? currentLine.typeSpeed : defaultTypeSpeed;
+            float speed = ResolveTypeSpeed();
             float delay = 1f / speed;
 
             for (int i = 0; i < fullText.Length; i++)
@@ -196,6 +235,18 @@ namespace Otval.Dialogue
             currentLine?.onLineFinished?.Invoke();
         }
 
+        private float ResolveTypeSpeed()
+        {
+            if (HasTypeSpeedOverride)
+            {
+                return CurrentTypeSpeedOverride;
+            }
+
+            return currentLine != null && currentLine.typeSpeed > 0f
+                ? currentLine.typeSpeed
+                : defaultTypeSpeed;
+        }
+
         private void StopTypewriter()
         {
             if (typewriterCoroutine != null)
@@ -214,6 +265,7 @@ namespace Otval.Dialogue
             lineFinished = false;
             CurrentDialogue = null;
             CurrentLineIndex = -1;
+            CurrentTypeSpeedOverride = -1f;
             currentLine = null;
             fullText = string.Empty;
             displayedText = string.Empty;

@@ -6,6 +6,7 @@ namespace Otval.NPC
     [CreateAssetMenu(menuName = "Otval/NPC/Client Order Config", fileName = "ClientOrderConfig")]
     public sealed class ClientOrderConfig : ScriptableObject
     {
+        [SerializeField] private ClientDrinkOrderOption[] scriptedDrinkOrders;
         [SerializeField] private ClientDrinkOrderOption[] drinkOrders;
         [SerializeField] private ClientOrderOption[] orders;
 
@@ -46,6 +47,11 @@ namespace Otval.NPC
             out ClientOrderRequest request)
         {
             request = default;
+
+            if (TryResolveScriptedOrder(assignedOrderCount, out request))
+            {
+                return true;
+            }
 
             ClientDrinkOrderOption[] candidates = ResolveDrinkOrders();
 
@@ -91,6 +97,27 @@ namespace Otval.NPC
             }
 
             return false;
+        }
+
+        private bool TryResolveScriptedOrder(int assignedOrderCount, out ClientOrderRequest request)
+        {
+            request = default;
+
+            if (scriptedDrinkOrders == null
+                || assignedOrderCount < 0
+                || assignedOrderCount >= scriptedDrinkOrders.Length)
+            {
+                return false;
+            }
+
+            ClientDrinkOrderOption order = scriptedDrinkOrders[assignedOrderCount];
+            if (!ClientOrderRecipe.IsDefined(order.Kind))
+            {
+                return false;
+            }
+
+            request = order.CreateRequest();
+            return true;
         }
 
         private int SelectDrinkOrderIndex(
@@ -256,6 +283,16 @@ namespace Otval.NPC
         {
             this.drinkOrders = drinkOrders;
             orders = null;
+        }
+
+        public void SetScriptedDrinkOrdersForTests(params ClientOrderKind[] scriptedKinds)
+        {
+            scriptedDrinkOrders = new ClientDrinkOrderOption[scriptedKinds != null ? scriptedKinds.Length : 0];
+
+            for (var i = 0; i < scriptedDrinkOrders.Length; i++)
+            {
+                scriptedDrinkOrders[i] = new ClientDrinkOrderOption(scriptedKinds[i], null, null, 0f, 0);
+            }
         }
 #endif
     }

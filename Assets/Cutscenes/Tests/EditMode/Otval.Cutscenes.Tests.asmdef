@@ -4,7 +4,8 @@
   "references": [
     "Otval.Cutscenes.Runtime",
     "Otval.Player.Runtime",
-    "Otval.Interaction.Runtime"
+    "Otval.Interaction.Runtime",
+    "Unity.Timeline"
   ],
   "includePlatforms": [
     "Editor"

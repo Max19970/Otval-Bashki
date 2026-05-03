@@ -1,5 +1,7 @@
 using NUnit.Framework;
 using Otval.Interaction;
+using UnityEditor;
+using UnityEditor.Animations;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.TestTools;
@@ -234,6 +236,191 @@ namespace Otval.Interaction.Tests
                 Object.DestroyImmediate(target);
                 Object.DestroyImmediate(actor);
             }
+        }
+
+        [Test]
+        public void PlaySoundActionCyclesConfiguredClipsWhenUsingSourcePlayback()
+        {
+            var actor = new GameObject("Actor");
+            var target = new GameObject("Sound Target");
+            var firstClip = AudioClip.Create("First", 64, 1, 44100, false);
+            var secondClip = AudioClip.Create("Second", 64, 1, 44100, false);
+
+            try
+            {
+                AudioSource audioSource = target.AddComponent<AudioSource>();
+                var action = target.AddComponent<PlaySoundAction>();
+                action.SetForTests(audioSource, false, firstClip, secondClip);
+                var request = new InteractionRequest(actor, actor.transform, null, InteractionInputPhase.Performed, 1f);
+
+                action.Execute(request);
+                Assert.That(audioSource.clip, Is.EqualTo(firstClip));
+
+                action.Execute(request);
+                Assert.That(audioSource.clip, Is.EqualTo(secondClip));
+            }
+            finally
+            {
+                Object.DestroyImmediate(firstClip);
+                Object.DestroyImmediate(secondClip);
+                Object.DestroyImmediate(target);
+                Object.DestroyImmediate(actor);
+            }
+        }
+
+        [Test]
+        public void PlaySoundActionDoesNotDisableSourceLoopForOneShotPlayback()
+        {
+            var actor = new GameObject("Actor");
+            var target = new GameObject("Looping Sound Target");
+            var clip = AudioClip.Create("One Shot", 64, 1, 44100, false);
+
+            try
+            {
+                AudioSource audioSource = target.AddComponent<AudioSource>();
+                audioSource.loop = true;
+                var action = target.AddComponent<PlaySoundAction>();
+                action.SetForTests(audioSource, true, clip);
+
+                action.Execute(new InteractionRequest(actor, actor.transform, null, InteractionInputPhase.Performed, 1f));
+
+                Assert.That(audioSource.loop, Is.True);
+            }
+            finally
+            {
+                Object.DestroyImmediate(clip);
+                Object.DestroyImmediate(target);
+                Object.DestroyImmediate(actor);
+            }
+        }
+
+        [Test]
+        public void PlayAnimationActionPlaysConfiguredSingleClipState()
+        {
+            var actor = new GameObject("Actor");
+            var target = new GameObject("Animated Target");
+            var clip = new AnimationClip { name = "Open" };
+            SimpleAnimationPlaybackStrategy strategy = ScriptableObject.CreateInstance<SimpleAnimationPlaybackStrategy>();
+            const string controllerPath = "Assets/Interaction/Tests/EditMode/TempSingleAnimation.controller";
+            AnimatorController controller = CreateAnimatorController(controllerPath, clip);
+
+            try
+            {
+                Animator animator = target.AddComponent<Animator>();
+                animator.runtimeAnimatorController = controller;
+                var action = target.AddComponent<PlayAnimationInteractionAction>();
+                strategy.SetClipForTests(clip);
+                action.SetForTests(animator, strategy);
+
+                action.Execute(new InteractionRequest(actor, actor.transform, null, InteractionInputPhase.Performed, 1f));
+
+                Assert.That(animator.GetCurrentAnimatorStateInfo(0).IsName("Open"), Is.True);
+            }
+            finally
+            {
+                AssetDatabase.DeleteAsset(controllerPath);
+                Object.DestroyImmediate(strategy);
+                Object.DestroyImmediate(target);
+                Object.DestroyImmediate(actor);
+            }
+        }
+
+        [Test]
+        public void PlayAnimationActionAlternatesBetweenTwoClipStates()
+        {
+            var actor = new GameObject("Actor");
+            var target = new GameObject("Animated Target");
+            var firstClip = new AnimationClip { name = "Open" };
+            var secondClip = new AnimationClip { name = "Close" };
+            AlternatingAnimationPlaybackStrategy strategy = ScriptableObject.CreateInstance<AlternatingAnimationPlaybackStrategy>();
+            const string controllerPath = "Assets/Interaction/Tests/EditMode/TempAlternatingAnimation.controller";
+            AnimatorController controller = CreateAnimatorController(controllerPath, firstClip, secondClip);
+
+            try
+            {
+                Animator animator = target.AddComponent<Animator>();
+                animator.runtimeAnimatorController = controller;
+                var action = target.AddComponent<PlayAnimationInteractionAction>();
+                strategy.SetClipsForTests(firstClip, secondClip);
+                action.SetForTests(animator, strategy);
+                var request = new InteractionRequest(actor, actor.transform, null, InteractionInputPhase.Performed, 1f);
+
+                action.Execute(request);
+                Assert.That(animator.GetCurrentAnimatorStateInfo(0).IsName("Open"), Is.True);
+
+                action.Execute(request);
+                Assert.That(animator.GetCurrentAnimatorStateInfo(0).IsName("Close"), Is.True);
+
+                action.Execute(request);
+                Assert.That(animator.GetCurrentAnimatorStateInfo(0).IsName("Open"), Is.True);
+            }
+            finally
+            {
+                AssetDatabase.DeleteAsset(controllerPath);
+                Object.DestroyImmediate(strategy);
+                Object.DestroyImmediate(target);
+                Object.DestroyImmediate(actor);
+            }
+        }
+
+        [Test]
+        public void AlternatingAnimationStateIsStoredPerActionNotSharedStrategyAsset()
+        {
+            var actor = new GameObject("Actor");
+            var firstTarget = new GameObject("First Animated Target");
+            var secondTarget = new GameObject("Second Animated Target");
+            var firstClip = new AnimationClip { name = "Open" };
+            var secondClip = new AnimationClip { name = "Close" };
+            AlternatingAnimationPlaybackStrategy strategy = ScriptableObject.CreateInstance<AlternatingAnimationPlaybackStrategy>();
+            const string firstControllerPath = "Assets/Interaction/Tests/EditMode/TempAlternatingFirst.controller";
+            const string secondControllerPath = "Assets/Interaction/Tests/EditMode/TempAlternatingSecond.controller";
+            AnimatorController firstController = CreateAnimatorController(firstControllerPath, firstClip, secondClip);
+            AnimatorController secondController = CreateAnimatorController(secondControllerPath, firstClip, secondClip);
+
+            try
+            {
+                Animator firstAnimator = firstTarget.AddComponent<Animator>();
+                Animator secondAnimator = secondTarget.AddComponent<Animator>();
+                firstAnimator.runtimeAnimatorController = firstController;
+                secondAnimator.runtimeAnimatorController = secondController;
+                var firstAction = firstTarget.AddComponent<PlayAnimationInteractionAction>();
+                var secondAction = secondTarget.AddComponent<PlayAnimationInteractionAction>();
+                strategy.SetClipsForTests(firstClip, secondClip);
+                firstAction.SetForTests(firstAnimator, strategy);
+                secondAction.SetForTests(secondAnimator, strategy);
+                var request = new InteractionRequest(actor, actor.transform, null, InteractionInputPhase.Performed, 1f);
+
+                firstAction.Execute(request);
+                firstAction.Execute(request);
+                secondAction.Execute(request);
+
+                Assert.That(firstAnimator.GetCurrentAnimatorStateInfo(0).IsName("Close"), Is.True);
+                Assert.That(secondAnimator.GetCurrentAnimatorStateInfo(0).IsName("Open"), Is.True);
+            }
+            finally
+            {
+                AssetDatabase.DeleteAsset(secondControllerPath);
+                AssetDatabase.DeleteAsset(firstControllerPath);
+                Object.DestroyImmediate(strategy);
+                Object.DestroyImmediate(secondTarget);
+                Object.DestroyImmediate(firstTarget);
+                Object.DestroyImmediate(actor);
+            }
+        }
+
+        private static AnimatorController CreateAnimatorController(string path, params AnimationClip[] clips)
+        {
+            AnimatorController controller = AnimatorController.CreateAnimatorControllerAtPath(path);
+            AnimatorStateMachine stateMachine = controller.layers[0].stateMachine;
+
+            for (var i = 0; i < clips.Length; i++)
+            {
+                AnimationClip clip = clips[i];
+                AnimatorState state = stateMachine.AddState(clip.name);
+                state.motion = clip;
+            }
+
+            return controller;
         }
     }
 }

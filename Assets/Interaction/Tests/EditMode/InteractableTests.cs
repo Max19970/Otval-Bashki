@@ -92,6 +92,53 @@ namespace Otval.Interaction.Tests
         }
 
         [Test]
+        public void InteractableSkipsAllActionsWhenDrinkIngredientAlreadyApplied()
+        {
+            var definition = ScriptableObject.CreateInstance<InteractableDefinition>();
+            var cupDefinition = ScriptableObject.CreateInstance<PickupItemDefinition>();
+            var catalog = ScriptableObject.CreateInstance<DrinkVisualCatalog>();
+            var heldPrefab = new GameObject("Held Cup");
+            var targetObject = new GameObject("Cup Stack");
+            var actor = new GameObject("Actor");
+            var socket = new GameObject("RightHandSocket");
+
+            try
+            {
+                socket.transform.SetParent(actor.transform);
+                definition.SetForTests("cup-stack", "Cup Stack", "Take", InteractionMode.Press, 0f, 2f, 0, true);
+                cupDefinition.SetForTests("cup", heldPrefab, Vector3.zero, Vector3.zero, Vector3.one, true, true);
+                catalog.SetRulesForTests(
+                    new DrinkVisualRule(1, true, false, false, false, DrinkSyrupMatch.Any, cupDefinition));
+
+                var controller = actor.AddComponent<HeldItemController>();
+                controller.SetSocketForTests(socket.transform);
+                controller.SetDrinkVisualCatalogForTests(catalog);
+                Assert.That(controller.TryApplyDrinkIngredient(DrinkIngredient.Cup), Is.True);
+
+                var interactable = targetObject.AddComponent<Interactable>();
+                interactable.SetDefinitionForTests(definition);
+                var ingredientAction = targetObject.AddComponent<ApplyDrinkIngredientAction>();
+                ingredientAction.SetIngredientForTests(DrinkIngredient.Cup);
+                ingredientAction.SetHeldItemControllerForTests(controller);
+                var siblingAction = targetObject.AddComponent<CountingAction>();
+
+                interactable.PerformInteraction(CreateRequest(actor, interactable));
+
+                Assert.That(siblingAction.ExecuteCount, Is.EqualTo(0));
+            }
+            finally
+            {
+                Object.DestroyImmediate(socket);
+                Object.DestroyImmediate(actor);
+                Object.DestroyImmediate(targetObject);
+                Object.DestroyImmediate(heldPrefab);
+                Object.DestroyImmediate(catalog);
+                Object.DestroyImmediate(cupDefinition);
+                Object.DestroyImmediate(definition);
+            }
+        }
+
+        [Test]
         public void InteractableRejectsRequestsBeyondDefinitionDistance()
         {
             var definition = ScriptableObject.CreateInstance<InteractableDefinition>();
@@ -110,6 +157,49 @@ namespace Otval.Interaction.Tests
             finally
             {
                 Object.DestroyImmediate(actor);
+                Object.DestroyImmediate(targetObject);
+                Object.DestroyImmediate(definition);
+            }
+        }
+
+        [Test]
+        public void ResolverFindsInteractableThroughAdditionalCollider()
+        {
+            var definition = ScriptableObject.CreateInstance<InteractableDefinition>();
+            var targetObject = new GameObject("Target");
+            var externalColliderObject = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            var actor = new GameObject("Actor");
+            var view = new GameObject("View").transform;
+
+            try
+            {
+                definition.SetForTests("fridge", "Fridge", "Open", InteractionMode.Press, 0f, 5f, 0, true);
+                view.position = Vector3.zero;
+                view.rotation = Quaternion.identity;
+                externalColliderObject.transform.position = new Vector3(0f, 0f, 3f);
+                Collider additionalCollider = externalColliderObject.GetComponent<Collider>();
+
+                var interactable = targetObject.AddComponent<Interactable>();
+                interactable.SetDefinitionForTests(definition);
+                interactable.SetAdditionalCollidersForTests(additionalCollider);
+                Physics.SyncTransforms();
+                var request = new InteractionRequest(actor, view, interactable, InteractionInputPhase.None, 1f, 2.5f, Vector3.forward * 2.5f);
+
+                Assert.That(additionalCollider, Is.Not.Null);
+                Assert.That(Physics.Raycast(view.position, view.forward, out RaycastHit raycastHit, 5f, ~0, QueryTriggerInteraction.Collide), Is.True);
+                Assert.That(raycastHit.collider, Is.SameAs(additionalCollider));
+                Assert.That(interactable.CanInteract(request), Is.True);
+
+                bool found = InteractionTargetResolver.TryResolve(view, actor, 5f, ~0, out InteractionTargetHit hit);
+
+                Assert.That(found, Is.True);
+                Assert.That(hit.Target, Is.SameAs(interactable));
+            }
+            finally
+            {
+                Object.DestroyImmediate(view.gameObject);
+                Object.DestroyImmediate(actor);
+                Object.DestroyImmediate(externalColliderObject);
                 Object.DestroyImmediate(targetObject);
                 Object.DestroyImmediate(definition);
             }
