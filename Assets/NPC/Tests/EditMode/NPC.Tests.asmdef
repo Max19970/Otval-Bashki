@@ -3,6 +3,8 @@
   "rootNamespace": "Otval.NPC.Tests",
   "references": [
     "EventSystem.Runtime",
+    "Otval.Cutscenes.Runtime",
+    "DialogueSystem.Runtime",
     "Otval.NPC.Runtime",
     "Otval.Interaction.Runtime"
   ],

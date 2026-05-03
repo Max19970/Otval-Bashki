@@ -65,6 +65,20 @@ namespace Otval.NPC
             return RentVariant(variant, position, rotation);
         }
 
+        public GameObject RentRandom(NpcVariantFilterProfile filter, Vector3 position, Quaternion rotation)
+        {
+            Initialize();
+
+            var candidates = GetVariantCandidates(filter);
+            if (candidates.Count == 0)
+            {
+                return null;
+            }
+
+            var variant = candidates[Random.Range(0, candidates.Count)];
+            return RentVariant(variant, position, rotation);
+        }
+
         public GameObject RentVariant(NpcVariantDefinition variant, Vector3 position, Quaternion rotation)
         {
             Initialize();
@@ -152,6 +166,25 @@ namespace Otval.NPC
             foreach (var variant in variants)
             {
                 if (variant.Sex == sex)
+                {
+                    candidates.Add(variant);
+                }
+            }
+
+            return candidates;
+        }
+
+        private List<NpcVariantDefinition> GetVariantCandidates(NpcVariantFilterProfile filter)
+        {
+            if (filter == null)
+            {
+                return new List<NpcVariantDefinition>(variants);
+            }
+
+            var candidates = new List<NpcVariantDefinition>();
+            foreach (var variant in variants)
+            {
+                if (filter.IsMatch(variant))
                 {
                     candidates.Add(variant);
                 }

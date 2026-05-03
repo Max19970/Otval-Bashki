@@ -156,6 +156,38 @@ namespace Otval.NPC.Tests
             }
         }
 
+        [Test]
+        public void RentRandomWithFilterAppliesRequiredSexAndHeadPrefab()
+        {
+            var fixture = NpcPoolFixture.Create(twoMaleVariants: true);
+            var filter = ScriptableObject.CreateInstance<NpcVariantFilterProfile>();
+            var sexCondition = ScriptableObject.CreateInstance<NpcSexVariantCondition>();
+            var headCondition = ScriptableObject.CreateInstance<NpcHeadPartVariantCondition>();
+
+            try
+            {
+                fixture.Pool.SetForTests(fixture.Catalog, NpcPrewarmMode.PoolOnly, 1, true);
+                fixture.Pool.Initialize();
+                sexCondition.SetForTests(NpcSex.Male);
+                headCondition.SetPrefabForTests(fixture.MaleHeadB);
+                filter.SetConditionsForTests(sexCondition, headCondition);
+
+                GameObject rented = fixture.Pool.RentRandom(filter, Vector3.zero, Quaternion.identity);
+                NpcInstance instance = rented.GetComponent<NpcInstance>();
+
+                Assert.That(rented, Is.Not.Null);
+                Assert.That(instance.CurrentVariant.Sex, Is.EqualTo(NpcSex.Male));
+                Assert.That(instance.CurrentVariant.HeadPrefab, Is.SameAs(fixture.MaleHeadB));
+            }
+            finally
+            {
+                Object.DestroyImmediate(filter);
+                Object.DestroyImmediate(headCondition);
+                Object.DestroyImmediate(sexCondition);
+                fixture.Destroy();
+            }
+        }
+
         private sealed class NpcPoolFixture
         {
             private readonly GameObject[] parts;
@@ -171,6 +203,7 @@ namespace Otval.NPC.Tests
             public GameObject Root { get; }
             public NpcPool Pool { get; }
             public NpcPartCatalog Catalog { get; }
+            public GameObject MaleHeadB => parts[2];
 
             public static NpcPoolFixture Create(bool twoMaleVariants)
             {

@@ -110,6 +110,43 @@ namespace Otval.NPC.Tests
         }
 
         [Test]
+        public void SpawnOverrideCanForceFinalClientVariant()
+        {
+            var fixture = ClientQueueFixture.CreateWithTwoMaleHeads();
+            var spawnOverride = ScriptableObject.CreateInstance<ClientSpawnOverrideProfile>();
+            var finalClientCondition = ScriptableObject.CreateInstance<FinalClientSpawnCondition>();
+            var variantFilter = ScriptableObject.CreateInstance<NpcVariantFilterProfile>();
+            var sexCondition = ScriptableObject.CreateInstance<NpcSexVariantCondition>();
+            var headCondition = ScriptableObject.CreateInstance<NpcHeadPartVariantCondition>();
+
+            try
+            {
+                fixture.Queue.SetMaxClientsPerLevelForTests(2);
+                sexCondition.SetForTests(NpcSex.Male);
+                headCondition.SetPrefabForTests(fixture.MaleHeadB);
+                variantFilter.SetConditionsForTests(sexCondition, headCondition);
+                spawnOverride.SetForTests(variantFilter, finalClientCondition);
+                fixture.Queue.SetSpawnOverridesForTests(spawnOverride);
+
+                Assert.That(fixture.Queue.TrySpawnClient(), Is.True);
+                Assert.That(fixture.Queue.TrySpawnClient(), Is.True);
+
+                NpcInstance finalInstance = fixture.Queue.Clients[1].GetComponent<NpcInstance>();
+                Assert.That(finalInstance.CurrentVariant.Sex, Is.EqualTo(NpcSex.Male));
+                Assert.That(finalInstance.CurrentVariant.HeadPrefab, Is.SameAs(fixture.MaleHeadB));
+            }
+            finally
+            {
+                Object.DestroyImmediate(spawnOverride);
+                Object.DestroyImmediate(finalClientCondition);
+                Object.DestroyImmediate(variantFilter);
+                Object.DestroyImmediate(sexCondition);
+                Object.DestroyImmediate(headCondition);
+                fixture.Destroy();
+            }
+        }
+
+        [Test]
         public void ServingFinalClientPublishesLevelCompletedEvent()
         {
             var fixture = ClientQueueFixture.Create();
@@ -213,10 +250,16 @@ namespace Otval.NPC.Tests
             public NpcPool Pool { get; }
             public ClientQueueController Queue { get; }
             public Transform[] Slots { get; }
+            public GameObject MaleHeadB => parts.Length > 2 ? parts[2] : null;
 
             public static ClientQueueFixture Create()
             {
                 return Create(true);
+            }
+
+            public static ClientQueueFixture CreateWithTwoMaleHeads()
+            {
+                return Create(true, true);
             }
 
             public static ClientQueueFixture CreateWithoutOrders()
@@ -225,6 +268,11 @@ namespace Otval.NPC.Tests
             }
 
             private static ClientQueueFixture Create(bool includeDefaultOrder)
+            {
+                return Create(includeDefaultOrder, false);
+            }
+
+            private static ClientQueueFixture Create(bool includeDefaultOrder, bool twoMaleHeads)
             {
                 var root = new GameObject("Client Queue Fixture");
                 var poolObject = new GameObject("NpcPool");
@@ -248,7 +296,8 @@ namespace Otval.NPC.Tests
                 var catalog = ScriptableObject.CreateInstance<NpcPartCatalog>();
                 var body = new GameObject("Body");
                 var head = new GameObject("Head");
-                catalog.SetForTests(new[] { body }, new[] { head }, new[] { body }, new[] { head });
+                var secondHead = new GameObject("SecondHead");
+                catalog.SetForTests(new[] { body }, twoMaleHeads ? new[] { head, secondHead } : new[] { head }, new[] { body }, new[] { head });
                 pool.SetForTests(catalog, NpcPrewarmMode.PoolOnly, 4, false);
                 pool.Initialize();
 
@@ -270,7 +319,7 @@ namespace Otval.NPC.Tests
                     pool,
                     queue,
                     slots,
-                    includeDefaultOrder ? new[] { body, head, coffeePrefab } : new[] { body, head },
+                    includeDefaultOrder ? new[] { body, head, secondHead, coffeePrefab } : new[] { body, head, secondHead },
                     includeDefaultOrder ? new[] { coffee } : System.Array.Empty<PickupItemDefinition>());
             }
 

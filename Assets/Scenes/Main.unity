@@ -430,6 +430,95 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 72619822}
   m_Mesh: {fileID: 8638463812356074636, guid: ddf190d9db6d4394182af3a94628ee9b, type: 3}
+--- !u!1 &92835217
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 92835220}
+  - component: {fileID: 92835219}
+  - component: {fileID: 92835218}
+  - component: {fileID: 92835221}
+  m_Layer: 0
+  m_Name: CutsceneManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &92835218
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 92835217}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9393a0a5c1a2fb74189102f0cc24e8d0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Otval.Cutscenes.Runtime::Otval.Cutscenes.CutsceneService
+  catalog: {fileID: 0}
+  sceneEntries:
+  - id: final
+    director: {fileID: 92835219}
+    overlapPolicy: 0
+  playerControlLock: {fileID: 1713113601}
+--- !u!320 &92835219
+PlayableDirector:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 92835217}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_PlayableAsset: {fileID: 11400000, guid: 7582372ff6fb8224ab9f0af1bba4b2e6, type: 2}
+  m_InitialState: 0
+  m_WrapMode: 2
+  m_DirectorUpdateMode: 1
+  m_InitialTime: 0
+  m_SceneBindings:
+  - key: {fileID: 4535657005784737284, guid: 7582372ff6fb8224ab9f0af1bba4b2e6, type: 2}
+    value: {fileID: 1481147131}
+  - key: {fileID: 4518515748288006312, guid: 7582372ff6fb8224ab9f0af1bba4b2e6, type: 2}
+    value: {fileID: 1979597900}
+  m_ExposedReferences:
+    m_References:
+    - 5e3e032fec8028e4ca37f421014174c9: {fileID: 1277353003}
+    - 928429a7802acbf4c9d62ecf96029136: {fileID: 1481147133}
+--- !u!4 &92835220
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 92835217}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &92835221
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 92835217}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9a520c065738905428b11d6cccdcf936, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Otval.NPC.Runtime::Otval.NPC.ClientLevelCompletedCutscenePlayer
+  cutsceneService: {fileID: 92835218}
+  cutsceneId: final
 --- !u!1 &97844800
 GameObject:
   m_ObjectHideFlags: 0
@@ -3973,10 +4062,13 @@ MonoBehaviour:
   orderConfig: {fileID: 11400000, guid: a78c86cb1ef54b4bb53ebdfc3898d90e, type: 2}
   orderOptions: []
   orderDefinitions: []
+  spawnOverrides:
+  - {fileID: 11400000, guid: dd8082664e71b464daf5b3e48cb96566, type: 2}
+  behaviourOverrides: []
   clientSex: 0
   maxQueueSize: 4
-  maxClientsPerLevel: 12
-  spawnInterval: 20
+  maxClientsPerLevel: 3
+  spawnInterval: 1
   spawnAutomatically: 1
   doorOpened:
     m_PersistentCalls:
@@ -4672,6 +4764,81 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1471536074}
   m_Mesh: {fileID: 3371799226304767270, guid: ddf190d9db6d4394182af3a94628ee9b, type: 3}
+--- !u!1 &1481147131
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1481147133}
+  - component: {fileID: 1481147132}
+  m_Layer: 0
+  m_Name: CinemachineCamera_Cutscene_Final_1
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
+--- !u!114 &1481147132
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1481147131}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f9dfa5b682dcd46bda6128250e975f58, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineCamera
+  Priority:
+    Enabled: 1
+    m_Value: 10
+  OutputChannel: 1
+  StandbyUpdate: 2
+  m_StreamingVersion: 20241001
+  m_LegacyPriority: 0
+  Target:
+    TrackingTarget: {fileID: 0}
+    LookAtTarget: {fileID: 0}
+    CustomLookAtTarget: 0
+  Lens:
+    FieldOfView: 60.000004
+    OrthographicSize: 10
+    NearClipPlane: 0.05
+    FarClipPlane: 1000
+    Dutch: 0
+    ModeOverride: 0
+    PhysicalProperties:
+      GateFit: 2
+      SensorSize: {x: 21.946, y: 16.002}
+      LensShift: {x: 0, y: 0}
+      FocusDistance: 10
+      Iso: 200
+      ShutterSpeed: 0.005
+      Aperture: 16
+      BladeCount: 5
+      Curvature: {x: 2, y: 11}
+      BarrelClipping: 0.25
+      Anamorphism: 0
+  BlendHint: 0
+--- !u!4 &1481147133
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1481147131}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -1.994, y: 1.749, z: 3.823}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1482708014
 GameObject:
   m_ObjectHideFlags: 0
@@ -5392,6 +5559,38 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1680552422452021569, guid: db52bcc640106094db95282b7f58700a, type: 3}
+      propertyPath: field of view
+      value: 65
+      objectReference: {fileID: 0}
+    - target: {fileID: 3247449427960109443, guid: db52bcc640106094db95282b7f58700a, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3247449427960109443, guid: db52bcc640106094db95282b7f58700a, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 1.6200001
+      objectReference: {fileID: 0}
+    - target: {fileID: 3247449427960109443, guid: db52bcc640106094db95282b7f58700a, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3247449427960109443, guid: db52bcc640106094db95282b7f58700a, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3247449427960109443, guid: db52bcc640106094db95282b7f58700a, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3247449427960109443, guid: db52bcc640106094db95282b7f58700a, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3247449427960109443, guid: db52bcc640106094db95282b7f58700a, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 3620183562972009318, guid: db52bcc640106094db95282b7f58700a, type: 3}
       propertyPath: m_Name
       value: FirstPersonPlayer
@@ -5444,6 +5643,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7871078032153086675, guid: db52bcc640106094db95282b7f58700a, type: 3}
+      propertyPath: CustomBlends
+      value: 
+      objectReference: {fileID: 11400000, guid: b3dff0963a0171e4193ee97c57741a2a, type: 2}
     - target: {fileID: 8572297472670691830, guid: db52bcc640106094db95282b7f58700a, type: 3}
       propertyPath: drinkVisualCatalog
       value: 
@@ -5455,13 +5658,16 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 4470538106387031396, guid: db52bcc640106094db95282b7f58700a, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1863275971}
+    - targetCorrespondingSourceObject: {fileID: 3620183562972009318, guid: db52bcc640106094db95282b7f58700a, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1713113601}
   m_SourcePrefab: {fileID: 100100000, guid: db52bcc640106094db95282b7f58700a, type: 3}
 --- !u!114 &1713113595 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 8572297472670691830, guid: db52bcc640106094db95282b7f58700a, type: 3}
   m_PrefabInstance: {fileID: 1713113594}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 1713113600}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 53755d79288a1d941b027110f79ce73d, type: 3}
@@ -5472,6 +5678,60 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 5265202545881950563, guid: db52bcc640106094db95282b7f58700a, type: 3}
   m_PrefabInstance: {fileID: 1713113594}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1713113597 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3357490517134005011, guid: db52bcc640106094db95282b7f58700a, type: 3}
+  m_PrefabInstance: {fileID: 1713113594}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1713113600}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c06c77ed9346c234b86528fe3094d2d1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Otval.Interaction.Runtime::Otval.Interaction.PlayerInteractor
+--- !u!114 &1713113598 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2319002839123693090, guid: db52bcc640106094db95282b7f58700a, type: 3}
+  m_PrefabInstance: {fileID: 1713113594}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc587e26e5c4ee5459553cb67b0a4cfc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Otval.Player.Runtime::Otval.Player.FirstPersonCameraController
+--- !u!114 &1713113599 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1582243084744137295, guid: db52bcc640106094db95282b7f58700a, type: 3}
+  m_PrefabInstance: {fileID: 1713113594}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1713113600}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 69270b4ff6ed0494a96d6b25677a40f8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Otval.Player.Runtime::Otval.Player.FirstPersonController
+--- !u!1 &1713113600 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3620183562972009318, guid: db52bcc640106094db95282b7f58700a, type: 3}
+  m_PrefabInstance: {fileID: 1713113594}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1713113601
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1713113600}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b561309fbd7e69945be105abed3f4b54, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Otval.Cutscenes.Runtime::Otval.Cutscenes.PlayerControlLock
+  playerController: {fileID: 1713113599}
+  cameraController: {fileID: 1713113598}
+  playerInteractor: {fileID: 1713113597}
+  clearPlanarVelocityOnLock: 1
 --- !u!1 &1774838632
 GameObject:
   m_ObjectHideFlags: 0
@@ -5958,6 +6218,81 @@ Transform:
   m_Children: []
   m_Father: {fileID: 543450652020339988}
   m_LocalEulerAnglesHint: {x: 0, y: 270, z: 90}
+--- !u!1 &1979597900
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1979597902}
+  - component: {fileID: 1979597901}
+  m_Layer: 0
+  m_Name: CinemachineCamera_Cutscene_Final_2
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
+--- !u!114 &1979597901
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1979597900}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f9dfa5b682dcd46bda6128250e975f58, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineCamera
+  Priority:
+    Enabled: 1
+    m_Value: 10
+  OutputChannel: 1
+  StandbyUpdate: 2
+  m_StreamingVersion: 20241001
+  m_LegacyPriority: 0
+  Target:
+    TrackingTarget: {fileID: 0}
+    LookAtTarget: {fileID: 0}
+    CustomLookAtTarget: 0
+  Lens:
+    FieldOfView: 60.000004
+    OrthographicSize: 10
+    NearClipPlane: 0.05
+    FarClipPlane: 1000
+    Dutch: 0
+    ModeOverride: 0
+    PhysicalProperties:
+      GateFit: 2
+      SensorSize: {x: 21.946, y: 16.002}
+      LensShift: {x: 0, y: 0}
+      FocusDistance: 10
+      Iso: 200
+      ShutterSpeed: 0.005
+      Aperture: 16
+      BladeCount: 5
+      Curvature: {x: 2, y: 11}
+      BarrelClipping: 0.25
+      Anamorphism: 0
+  BlendHint: 0
+--- !u!4 &1979597902
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1979597900}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0.16194014, y: -0.56869936, z: 0.11452189, w: 0.7982739}
+  m_LocalPosition: {x: -0.536, y: 1.423, z: 6.638}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 22.88, y: -70.95, z: -0.084}
 --- !u!1 &1982462806
 GameObject:
   m_ObjectHideFlags: 0
@@ -10684,3 +11019,6 @@ SceneRoots:
   - {fileID: 1277353004}
   - {fileID: 845236773}
   - {fileID: 957809298}
+  - {fileID: 92835220}
+  - {fileID: 1481147133}
+  - {fileID: 1979597902}

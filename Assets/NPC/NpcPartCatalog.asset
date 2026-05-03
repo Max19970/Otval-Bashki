@@ -30,7 +30,7 @@ MonoBehaviour:
     localPosition: {x: 0, y: 1.2, z: 0}
     localEulerAngles: {x: 0, y: 0, z: 0}
     localScale: {x: 1, y: 1, z: 1}
-  - prefab: {fileID: 2871702595576906573, guid: ae404a6145ddc5747a78cfc8c737a2f4, type: 3}
+  - prefab: {fileID: 3164343392196958808, guid: aa4930f9f26352e4aa23d23d563ff43b, type: 3}
     localPosition: {x: 0, y: 1.2, z: 0}
     localEulerAngles: {x: 0, y: 0, z: 0}
     localScale: {x: 1, y: 1, z: 1}

@@ -18,6 +18,8 @@ namespace Otval.NPC
         [SerializeField] private ClientOrderConfig orderConfig;
         [SerializeField] private ClientOrderOption[] orderOptions;
         [SerializeField] private PickupItemDefinition[] orderDefinitions;
+        [SerializeField] private ClientSpawnOverrideProfile[] spawnOverrides;
+        [SerializeField] private ClientBehaviourOverrideProfile[] behaviourOverrides;
         [SerializeField] private NpcSex clientSex = NpcSex.Any;
         [SerializeField, Min(1)] private int maxQueueSize = 4;
         [SerializeField, Min(1)] private int maxClientsPerLevel = 12;
@@ -72,7 +74,10 @@ namespace Otval.NPC
 
             Vector3 spawnPosition = spawnPoint != null ? spawnPoint.position : transform.position;
             Quaternion spawnRotation = spawnPoint != null ? spawnPoint.rotation : transform.rotation;
-            GameObject npcObject = npcPool.RentRandom(clientSex, spawnPosition, spawnRotation);
+            ClientSpawnOverrideProfile spawnOverride = ResolveSpawnOverride(clients.Count);
+            GameObject npcObject = spawnOverride != null
+                ? npcPool.RentRandom(spawnOverride.VariantFilter, spawnPosition, spawnRotation)
+                : npcPool.RentRandom(clientSex, spawnPosition, spawnRotation);
 
             if (npcObject == null)
             {
@@ -88,6 +93,7 @@ namespace Otval.NPC
             clients.Add(client);
             int index = clients.Count - 1;
             client.Initialize(this, orderRequest, queueSlots[index], exitPoint, entryPathPoints, exitPathPoints, index, index == 0);
+            spawnOverride?.ApplyModifiers(client);
             TrackAssignedOrder(orderRequest);
             totalSpawnedClientCount++;
             return true;
@@ -108,6 +114,30 @@ namespace Otval.NPC
             {
                 RefreshQueueAssignments();
             }
+        }
+
+        public bool ApplyBehaviourOverride(ClientBehaviourOverrideProfile profile)
+        {
+            return profile != null && profile.TryApply(this);
+        }
+
+        public int ApplyConfiguredBehaviourOverrides()
+        {
+            if (behaviourOverrides == null)
+            {
+                return 0;
+            }
+
+            var appliedCount = 0;
+            for (var i = 0; i < behaviourOverrides.Length; i++)
+            {
+                if (ApplyBehaviourOverride(behaviourOverrides[i]))
+                {
+                    appliedCount++;
+                }
+            }
+
+            return appliedCount;
         }
 
         internal bool IsFrontClient(ClientNpc client)
@@ -185,6 +215,25 @@ namespace Otval.NPC
             return false;
         }
 
+        private ClientSpawnOverrideProfile ResolveSpawnOverride(int queueIndex)
+        {
+            if (spawnOverrides == null)
+            {
+                return null;
+            }
+
+            for (var i = 0; i < spawnOverrides.Length; i++)
+            {
+                if (spawnOverrides[i] != null
+                    && spawnOverrides[i].IsMatch(queueIndex, totalSpawnedClientCount, EffectiveMaxClientsPerLevel))
+                {
+                    return spawnOverrides[i];
+                }
+            }
+
+            return null;
+        }
+
         private void TrackAssignedOrder(ClientOrderRequest orderRequest)
         {
             if (!orderRequest.HasDrinkState || !ClientOrderRecipe.IsDefined(orderRequest.Kind))
@@ -241,12 +290,22 @@ namespace Otval.NPC
         {
             this.maxClientsPerLevel = Mathf.Max(1, maxClientsPerLevel);
         }
+
+        public void SetBehaviourOverridesForTests(params ClientBehaviourOverrideProfile[] behaviourOverrides)
+        {
+            this.behaviourOverrides = behaviourOverrides;
+        }
+
+        public void SetSpawnOverridesForTests(params ClientSpawnOverrideProfile[] spawnOverrides)
+        {
+            this.spawnOverrides = spawnOverrides;
+        }
 #endif
 
-        private void PublishLevelCompletedIfReady()
+        internal void PublishLevelCompletedIfReady()
         {
             if (levelCompletedPublished
-                || clients.Count > 0
+                || HasBlockingActiveClients()
                 || totalSpawnedClientCount < EffectiveMaxClientsPerLevel
                 || totalServedClientCount < EffectiveMaxClientsPerLevel
                 || !GameEventBus.IsInitialized)
@@ -256,6 +315,19 @@ namespace Otval.NPC
 
             levelCompletedPublished = true;
             GameEventBus.Publish(new ClientLevelCompletedEvent(this, totalServedClientCount, EffectiveMaxClientsPerLevel));
+        }
+
+        private bool HasBlockingActiveClients()
+        {
+            for (var i = 0; i < clients.Count; i++)
+            {
+                if (clients[i] != null && !clients[i].IsTimelineControlled)
+                {
+                    return true;
+                }
+            }
+
+            return false;
         }
     }
 }

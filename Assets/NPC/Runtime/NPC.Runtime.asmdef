@@ -3,8 +3,11 @@
   "rootNamespace": "Otval.NPC",
   "references": [
     "EventSystem.Runtime",
+    "Otval.Cutscenes.Runtime",
+    "DialogueSystem.Runtime",
     "Otval.Interaction.Runtime",
-    "Otval.StateMachine.Runtime"
+    "Otval.StateMachine.Runtime",
+    "Unity.Timeline"
   ],
   "includePlatforms": [],
   "excludePlatforms": [],

@@ -1,6 +1,5 @@
 using Otval.Events;
 using Otval.Interaction;
-using Otval.StateMachine;
 using UnityEngine;
 
 namespace Otval.NPC
@@ -26,7 +25,6 @@ namespace Otval.NPC
         [SerializeField] private Vector3 requestBubbleLocalPosition = new Vector3(0f, 2.1f, 0f);
         [SerializeField] private Vector3 requestVisualLocalScale = Vector3.one * 0.35f;
 
-        private readonly Otval.StateMachine.StateMachine stateMachine = new();
         private ClientQueueController queueController;
         private ClientOrderRequest requestedOrder;
         private PickupItemDefinition requestedDefinition;
@@ -35,9 +33,7 @@ namespace Otval.NPC
         private bool isFrontClient;
         private float tickDeltaTime;
         private bool exitCompleted;
-        private ClientEnterState enterState;
-        private ClientWaitState waitState;
-        private ClientExitState exitState;
+        private IClientBrain brain;
         private Transform[] entryPathPoints;
         private Transform[] exitPathPoints;
         private Transform[] queueRoute;
@@ -51,6 +47,9 @@ namespace Otval.NPC
         public Transform HandSocket => EnsureHandSocket();
         public bool IsRequestRevealed { get; private set; }
         public bool IsLeaving { get; private set; }
+        public bool HasAcceptedOrder { get; private set; }
+        public bool IsTimelineControlled { get; private set; }
+        public ClientBrainProfile CurrentBrainProfile { get; private set; }
         public string AcceptedItemId { get; private set; } = string.Empty;
         public string RequestedItemId => requestedDefinition != null ? requestedDefinition.ItemId : string.Empty;
 
@@ -67,7 +66,7 @@ namespace Otval.NPC
 
         private void FixedUpdate()
         {
-            stateMachine.FixedUpdate();
+            brain?.FixedTick();
         }
 
         public void Initialize(
@@ -113,12 +112,14 @@ namespace Otval.NPC
             QueueIndex = queueIndex;
             this.isFrontClient = isFrontClient;
             AcceptedItemId = string.Empty;
+            HasAcceptedOrder = false;
+            IsTimelineControlled = false;
             IsLeaving = false;
             exitCompleted = false;
             EnsureInteractionComponents();
             HideRequest();
             BuildQueueRoute(true);
-            ConfigureStateMachine();
+            SetBrain(null);
         }
 
         public void AssignQueuePosition(int queueIndex, Transform targetSlot, bool isFrontClient)
@@ -132,14 +133,22 @@ namespace Otval.NPC
         public void BeginExit()
         {
             IsLeaving = true;
+            IsTimelineControlled = false;
             HideRequest();
             BuildExitRoute();
+        }
+
+        public void SetBrain(ClientBrainProfile brainProfile)
+        {
+            CurrentBrainProfile = brainProfile;
+            brain = brainProfile != null ? brainProfile.CreateBrain() : new DefaultClientBrain();
+            brain.Initialize(this);
         }
 
         public void Tick(float deltaTime)
         {
             tickDeltaTime = Mathf.Max(0f, deltaTime);
-            stateMachine.Update();
+            brain?.Tick(tickDeltaTime);
         }
 
         internal float TickDeltaTime => tickDeltaTime;
@@ -151,7 +160,7 @@ namespace Otval.NPC
             bool withinDistance = request.Distance <= 0f || interactionDistance <= 0f || request.Distance <= interactionDistance;
             bool front = queueController == null ? isFrontClient : queueController.IsFrontClient(this);
             bool reachedRegister = TargetSlot == null || HasReachedQueueSlot;
-            return isActiveAndEnabled && front && reachedRegister && !IsLeaving && requestedOrder.IsValid && withinDistance;
+            return isActiveAndEnabled && front && reachedRegister && !IsLeaving && !HasAcceptedOrder && requestedOrder.IsValid && withinDistance;
         }
 
         public InteractionPrompt GetPrompt(in InteractionRequest request)
@@ -204,17 +213,10 @@ namespace Otval.NPC
             int servedCount = queueController != null ? queueController.RegisterClientServed(this) : 0;
             heldItemController.ClearHeldItem();
             AcceptedItemId = acceptedDefinition.ItemId;
+            HasAcceptedOrder = true;
             AttachAcceptedItem(acceptedDefinition);
             PublishOrderServed(servedCount);
-
-            if (queueController != null)
-            {
-                queueController.NotifyClientLeaving(this);
-            }
-            else
-            {
-                BeginExit();
-            }
+            brain?.HandleOrderAccepted();
 
             return true;
         }
@@ -671,16 +673,6 @@ namespace Otval.NPC
             }
         }
 
-        private void ConfigureStateMachine()
-        {
-            enterState = new ClientEnterState(this);
-            waitState = new ClientWaitState(this);
-            exitState = new ClientExitState(this);
-            stateMachine.AddTransition(enterState, waitState, new FuncPredicate(() => HasReachedQueueSlot));
-            stateMachine.AddAnyTransition(exitState, new FuncPredicate(() => IsLeaving));
-            stateMachine.SetState(enterState);
-        }
-
         internal void MoveTowardQueueSlot()
         {
             if (MoveAlongRoute(queueRoute, ref queueRouteIndex, tickDeltaTime, true))
@@ -880,6 +872,25 @@ namespace Otval.NPC
             return Vector3.Distance(current, targetPosition) <= arriveDistance;
         }
 
+        internal void LeaveQueueAfterAcceptedOrder()
+        {
+            if (queueController != null)
+            {
+                queueController.NotifyClientLeaving(this);
+            }
+            else
+            {
+                BeginExit();
+            }
+        }
+
+        internal void EnterTimelineControlAfterAcceptedOrder()
+        {
+            IsTimelineControlled = true;
+            HideRequest();
+            queueController?.PublishLevelCompletedIfReady();
+        }
+
         private static void DestroyRuntimeObject(Object target)
         {
             if (target == null)
@@ -922,6 +933,11 @@ namespace Otval.NPC
             requestedIcon = requestedOrder.Icon;
             AssignQueuePosition(queueIndex, null, isFrontClient);
             HideRequest();
+            HasAcceptedOrder = false;
+            AcceptedItemId = string.Empty;
+            IsLeaving = false;
+            IsTimelineControlled = false;
+            SetBrain(null);
         }
 
         public void SetRequestIconForTests(SpriteRenderer requestIconRenderer, Sprite requestedIcon)
@@ -938,7 +954,7 @@ namespace Otval.NPC
         public void StartEnteringForTests()
         {
             BuildQueueRoute(true);
-            ConfigureStateMachine();
+            SetBrain(CurrentBrainProfile);
         }
 
         public void TickForTests(float deltaTime)
