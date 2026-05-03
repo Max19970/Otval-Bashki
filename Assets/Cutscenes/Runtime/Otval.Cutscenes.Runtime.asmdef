@@ -1,0 +1,19 @@
+{
+  "name": "Otval.Cutscenes.Runtime",
+  "rootNamespace": "Otval.Cutscenes",
+  "references": [
+    "Otval.Player.Runtime",
+    "Otval.Interaction.Runtime",
+    "EventSystem.Runtime",
+    "Unity.Timeline"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

@@ -24,6 +24,7 @@ namespace Otval.Interaction
 
         public IInteractionTarget CurrentTarget { get; private set; }
         public InteractionPrompt CurrentPrompt { get; private set; } = InteractionPrompt.Empty;
+        public bool IsInteractionBlocked { get; private set; }
         public float HoldProgress => holdDuration > 0f ? Mathf.Clamp01(holdElapsed / holdDuration) : 0f;
 
         private InputActionMap playerMap;
@@ -64,8 +65,29 @@ namespace Otval.Interaction
 
         private void Update()
         {
+            if (IsInteractionBlocked)
+            {
+                ClearInteractionFocus();
+                return;
+            }
+
             ResolveCurrentTarget();
             UpdateInput();
+        }
+
+        public void SetInteractionBlocked(bool blocked)
+        {
+            if (IsInteractionBlocked == blocked)
+            {
+                return;
+            }
+
+            IsInteractionBlocked = blocked;
+
+            if (blocked)
+            {
+                ClearInteractionFocus();
+            }
         }
 
         private void ResolveInputActions()
@@ -133,7 +155,7 @@ namespace Otval.Interaction
 
         private void UpdateInput()
         {
-            if (interactAction == null || CurrentTarget == null)
+            if (IsInteractionBlocked || interactAction == null || CurrentTarget == null)
             {
                 return;
             }
@@ -210,6 +232,18 @@ namespace Otval.Interaction
             {
                 target.CancelInteraction(CreateRequest(target, InteractionInputPhase.Canceled));
             }
+        }
+
+        private void ClearInteractionFocus()
+        {
+            CancelCurrentHold();
+            CurrentTarget = null;
+            CurrentPrompt = InteractionPrompt.Empty;
+            InteractionOutlineController.SetActiveTarget(null);
+            holdElapsed = 0f;
+            holdDuration = 0f;
+            hasPerformedHold = false;
+            PromptChanged?.Invoke(CurrentPrompt);
         }
 
         private InteractionRequest CreateRequest(IInteractionTarget target, InteractionInputPhase phase)

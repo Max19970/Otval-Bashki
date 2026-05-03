@@ -45,6 +45,28 @@ namespace Otval.Interaction.Tests
             }
         }
 
+        [Test]
+        public void SetInteractionBlockedClearsPromptAndTarget()
+        {
+            var interactorObject = new GameObject("Interactor");
+
+            try
+            {
+                var interactor = interactorObject.AddComponent<PlayerInteractor>();
+
+                interactor.SetInteractionBlocked(true);
+
+                Assert.That(interactor.IsInteractionBlocked, Is.True);
+                Assert.That(interactor.CurrentTarget, Is.Null);
+                Assert.That(interactor.CurrentPrompt.DisplayName, Is.EqualTo(string.Empty));
+                Assert.That(interactor.HoldProgress, Is.EqualTo(0f));
+            }
+            finally
+            {
+                Object.DestroyImmediate(interactorObject);
+            }
+        }
+
         private static void SetCurrentTarget(PlayerInteractor interactor, IInteractionTarget target)
         {
             MethodInfo method = typeof(PlayerInteractor).GetMethod("SetCurrentTarget", BindingFlags.Instance | BindingFlags.NonPublic);

@@ -56,6 +56,7 @@ namespace Otval.Player
         public bool IsGrounded { get; private set; }
         public bool IsSprinting { get; private set; }
         public bool IsCrouching { get; private set; }
+        public bool IsInputBlocked { get; private set; }
         public float CrouchProgress { get; private set; }
         public float CurrentYaw => targetYaw;
         public float CurrentSpeed
@@ -138,6 +139,21 @@ namespace Otval.Player
         public void SetViewYaw(float yaw)
         {
             targetYaw = yaw;
+        }
+
+        public void SetInputBlocked(bool blocked)
+        {
+            if (IsInputBlocked == blocked)
+            {
+                return;
+            }
+
+            IsInputBlocked = blocked;
+
+            if (blocked)
+            {
+                ClearInputState();
+            }
         }
 
         private void ConfigureRigidbodyDefaults()
@@ -224,12 +240,25 @@ namespace Otval.Player
 
         private void ReadMovementInput()
         {
+            if (IsInputBlocked)
+            {
+                moveInput = Vector2.zero;
+                return;
+            }
+
             moveInput = moveAction != null ? moveAction.ReadValue<Vector2>() : Vector2.zero;
             moveInput = Vector2.ClampMagnitude(moveInput, 1f);
         }
 
         private void ReadCrouchInput()
         {
+            if (IsInputBlocked)
+            {
+                IsCrouching = false;
+                crouchToggleState = false;
+                return;
+            }
+
             bool wantsCrouch = false;
 
             if (crouchAction != null)
@@ -260,6 +289,12 @@ namespace Otval.Player
 
         private void ReadJumpInput()
         {
+            if (IsInputBlocked)
+            {
+                jumpQueued = false;
+                return;
+            }
+
             if (jumpAction != null && jumpAction.WasPressedThisFrame())
             {
                 jumpQueued = true;
@@ -307,7 +342,7 @@ namespace Otval.Player
         private void ApplyMovement(float fixedDeltaTime)
         {
             bool hasInput = moveInput.sqrMagnitude > 0.0001f;
-            bool wantsSprint = sprintAction != null && sprintAction.IsPressed();
+            bool wantsSprint = !IsInputBlocked && sprintAction != null && sprintAction.IsPressed();
             IsSprinting = wantsSprint && !IsCrouching && moveInput.y > 0.1f && hasInput;
             float targetSpeed = IsCrouching ? crouchSpeed : IsSprinting ? sprintSpeed : walkSpeed;
             Vector3 inputDirection = transform.right * moveInput.x + transform.forward * moveInput.y;
@@ -408,6 +443,14 @@ namespace Otval.Player
             }
 
             return true;
+        }
+
+        private void ClearInputState()
+        {
+            moveInput = Vector2.zero;
+            jumpQueued = false;
+            crouchToggleState = false;
+            IsSprinting = false;
         }
     }
 }

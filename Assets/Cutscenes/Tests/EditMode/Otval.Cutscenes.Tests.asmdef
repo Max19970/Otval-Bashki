@@ -1,0 +1,23 @@
+{
+  "name": "Otval.Cutscenes.Tests",
+  "rootNamespace": "Otval.Cutscenes.Tests",
+  "references": [
+    "Otval.Cutscenes.Runtime",
+    "Otval.Player.Runtime",
+    "Otval.Interaction.Runtime"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": false,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false,
+  "optionalUnityReferences": [
+    "TestAssemblies"
+  ]
+}

@@ -68,6 +68,7 @@ namespace Otval.Player
 
         public float Yaw => yaw;
         public float Pitch => pitch;
+        public bool IsLookBlocked { get; private set; }
 
         private InputActionMap playerMap;
         private InputAction lookAction;
@@ -201,7 +202,7 @@ namespace Otval.Player
 
         private void HandleLook(float deltaTime)
         {
-            if (lookAction == null)
+            if (IsLookBlocked || lookAction == null)
             {
                 return;
             }
@@ -335,6 +336,11 @@ namespace Otval.Player
             }
 
             return count;
+        }
+
+        public void SetLookBlocked(bool blocked)
+        {
+            IsLookBlocked = blocked;
         }
 
         private static bool DidCrossPhase(float previousPhase, float currentPhase, float markerPhase)

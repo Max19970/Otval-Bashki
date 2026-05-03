@@ -122,6 +122,48 @@ namespace Otval.Player.Tests
         }
 
         [Test]
+        public void SetInputBlockedClearsQueuedMovementState()
+        {
+            var player = new GameObject("Player");
+
+            try
+            {
+                var controller = player.AddComponent<FirstPersonController>();
+                SetPrivateField(controller, "moveInput", Vector2.one);
+                SetPrivateField(controller, "jumpQueued", true);
+
+                controller.SetInputBlocked(true);
+
+                Assert.That(controller.IsInputBlocked, Is.True);
+                Assert.That(GetPrivateField<Vector2>(controller, "moveInput"), Is.EqualTo(Vector2.zero));
+                Assert.That(GetPrivateField<bool>(controller, "jumpQueued"), Is.False);
+            }
+            finally
+            {
+                Object.DestroyImmediate(player);
+            }
+        }
+
+        [Test]
+        public void SetLookBlockedUpdatesLookBlockedState()
+        {
+            var camera = new GameObject("Camera");
+
+            try
+            {
+                var cameraController = camera.AddComponent<FirstPersonCameraController>();
+
+                cameraController.SetLookBlocked(true);
+
+                Assert.That(cameraController.IsLookBlocked, Is.True);
+            }
+            finally
+            {
+                Object.DestroyImmediate(camera);
+            }
+        }
+
+        [Test]
         public void ConfigureCapsuleAssignsFrictionlessMaterial()
         {
             var player = new GameObject("Player");
@@ -172,6 +214,12 @@ namespace Otval.Player.Tests
         {
             FieldInfo field = typeof(FirstPersonController).GetField(fieldName, BindingFlags.Instance | BindingFlags.NonPublic);
             field.SetValue(controller, value);
+        }
+
+        private static T GetPrivateField<T>(FirstPersonController controller, string fieldName)
+        {
+            FieldInfo field = typeof(FirstPersonController).GetField(fieldName, BindingFlags.Instance | BindingFlags.NonPublic);
+            return (T)field.GetValue(controller);
         }
 
         private static void SetBackingField<T>(FirstPersonController controller, string propertyName, T value)
