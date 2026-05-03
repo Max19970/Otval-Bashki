@@ -66,6 +66,36 @@ namespace Otval.Cutscenes.Tests
         }
 
         [Test]
+        public void PlayByIdUsesSceneEntryDirector()
+        {
+            var serviceObject = new GameObject("CutsceneService");
+            var directorObject = new GameObject("Director");
+            var controlLock = new FakePlayerControlLock();
+
+            try
+            {
+                var director = directorObject.AddComponent<PlayableDirector>();
+                var entry = new CutsceneSceneEntry("final", director, CutsceneOverlapPolicy.Reject);
+                var service = serviceObject.AddComponent<CutsceneService>();
+                service.SetReferencesForTests(null, controlLock);
+                service.SetSceneEntriesForTests(entry);
+
+                bool started = service.Play("final");
+
+                Assert.That(started, Is.True);
+                Assert.That(service.IsPlaying, Is.True);
+                Assert.That(service.CurrentId, Is.EqualTo("final"));
+                Assert.That(service.CurrentDefinition, Is.Null);
+                Assert.That(controlLock.AcquireCount, Is.EqualTo(1));
+            }
+            finally
+            {
+                UnityEngine.Object.DestroyImmediate(directorObject);
+                UnityEngine.Object.DestroyImmediate(serviceObject);
+            }
+        }
+
+        [Test]
         public void PlayRejectsOverlapWhenNewDefinitionUsesRejectPolicy()
         {
             var serviceObject = new GameObject("CutsceneService");

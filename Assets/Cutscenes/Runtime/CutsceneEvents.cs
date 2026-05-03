@@ -12,6 +12,12 @@ namespace Otval.Cutscenes
             Definition = definition;
             Id = definition != null ? definition.Id : string.Empty;
         }
+
+        public CutsceneStartedEvent(string id, CutsceneDefinition definition)
+        {
+            Id = id ?? string.Empty;
+            Definition = definition;
+        }
     }
 
     public readonly struct CutsceneEndedEvent : IGameEvent
@@ -24,6 +30,13 @@ namespace Otval.Cutscenes
         {
             Definition = definition;
             Id = definition != null ? definition.Id : string.Empty;
+            Reason = reason;
+        }
+
+        public CutsceneEndedEvent(string id, CutsceneDefinition definition, CutsceneEndReason reason)
+        {
+            Id = id ?? string.Empty;
+            Definition = definition;
             Reason = reason;
         }
     }

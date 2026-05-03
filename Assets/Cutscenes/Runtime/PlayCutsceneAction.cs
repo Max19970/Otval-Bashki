@@ -7,6 +7,7 @@ namespace Otval.Cutscenes
     {
         [SerializeField] private CutsceneService cutsceneService;
         [SerializeField] private CutsceneDefinition cutscene;
+        [SerializeField] private string cutsceneId;
         [SerializeField] private bool oneShot;
 
         private bool hasPlayed;
@@ -29,13 +30,23 @@ namespace Otval.Cutscenes
                 return;
             }
 
-            if (cutscene == null)
+            bool started;
+
+            if (cutscene != null)
             {
-                Debug.LogWarning("PlayCutsceneAction: No cutscene definition assigned.");
+                started = cutsceneService.Play(cutscene);
+            }
+            else if (!string.IsNullOrWhiteSpace(cutsceneId))
+            {
+                started = cutsceneService.Play(cutsceneId);
+            }
+            else
+            {
+                Debug.LogWarning("PlayCutsceneAction: No cutscene definition or id assigned.");
                 return;
             }
 
-            if (cutsceneService.Play(cutscene))
+            if (started)
             {
                 hasPlayed = true;
             }
@@ -44,9 +55,15 @@ namespace Otval.Cutscenes
 #if UNITY_EDITOR
         public void SetForTests(CutsceneService cutsceneService, CutsceneDefinition cutscene, bool oneShot)
         {
+            SetForTests(cutsceneService, cutscene, oneShot, string.Empty);
+        }
+
+        public void SetForTests(CutsceneService cutsceneService, CutsceneDefinition cutscene, bool oneShot, string cutsceneId)
+        {
             this.cutsceneService = cutsceneService;
             this.cutscene = cutscene;
             this.oneShot = oneShot;
+            this.cutsceneId = cutsceneId;
         }
 #endif
     }

@@ -71,6 +71,36 @@ namespace Otval.Cutscenes.Tests
             }
         }
 
+        [Test]
+        public void ExecuteCanStartCutsceneById()
+        {
+            var actor = new GameObject("Actor");
+            var actionObject = new GameObject("Action");
+            var serviceObject = new GameObject("Service");
+            var directorObject = new GameObject("Director");
+
+            try
+            {
+                var service = serviceObject.AddComponent<CutsceneService>();
+                service.SetReferencesForTests(null, new FakePlayerControlLock());
+                service.SetSceneEntriesForTests(new CutsceneSceneEntry("final", directorObject.AddComponent<PlayableDirector>(), CutsceneOverlapPolicy.Reject));
+                var action = actionObject.AddComponent<PlayCutsceneAction>();
+                action.SetForTests(service, null, false, "final");
+
+                action.Execute(CreateRequest(actor));
+
+                Assert.That(service.IsPlaying, Is.True);
+                Assert.That(service.CurrentId, Is.EqualTo("final"));
+            }
+            finally
+            {
+                UnityEngine.Object.DestroyImmediate(directorObject);
+                UnityEngine.Object.DestroyImmediate(serviceObject);
+                UnityEngine.Object.DestroyImmediate(actionObject);
+                UnityEngine.Object.DestroyImmediate(actor);
+            }
+        }
+
         private static InteractionRequest CreateRequest(GameObject actor)
         {
             return new InteractionRequest(actor, actor.transform, null, InteractionInputPhase.Performed, 1f);
