@@ -1,0 +1,60 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d80f5e6518eb9fd499c05a052a03cd59, type: 3}
+  m_Name: ClientOrderConfig_Default
+  m_EditorClassIdentifier: Otval.NPC.Runtime::Otval.NPC.ClientOrderConfig
+  drinkOrders:
+  - kind: 0
+    requestVisual: {fileID: 0}
+    icon: {fileID: 0}
+    probabilityWeight: 1
+    minimumCount: 0
+  - kind: 1
+    requestVisual: {fileID: 0}
+    icon: {fileID: 0}
+    probabilityWeight: 1
+    minimumCount: 0
+  - kind: 2
+    requestVisual: {fileID: 0}
+    icon: {fileID: 0}
+    probabilityWeight: 1
+    minimumCount: 0
+  - kind: 3
+    requestVisual: {fileID: 0}
+    icon: {fileID: 0}
+    probabilityWeight: 1
+    minimumCount: 0
+  - kind: 4
+    requestVisual: {fileID: 0}
+    icon: {fileID: 0}
+    probabilityWeight: 1
+    minimumCount: 0
+  - kind: 5
+    requestVisual: {fileID: 0}
+    icon: {fileID: 0}
+    probabilityWeight: 1
+    minimumCount: 0
+  - kind: 6
+    requestVisual: {fileID: 0}
+    icon: {fileID: 0}
+    probabilityWeight: 1
+    minimumCount: 0
+  - kind: 7
+    requestVisual: {fileID: 0}
+    icon: {fileID: 0}
+    probabilityWeight: 1
+    minimumCount: 0
+  orders:
+  - item: {fileID: 11400000, guid: c80c3e7869dcf8e49ae4a61ff94cedef, type: 2}
+    icon: {fileID: 21300000, guid: 0aa79ebac195fcf44bb79ba92149345f, type: 3}
+  - item: {fileID: 11400000, guid: 4646f3d92102f1740a6ee2c370484ad1, type: 2}
+    icon: {fileID: 21300000, guid: 65036681703b3b544b51a688838c6d58, type: 3}
