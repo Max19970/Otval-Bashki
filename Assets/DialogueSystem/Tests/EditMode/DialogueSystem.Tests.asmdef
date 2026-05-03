@@ -1,0 +1,23 @@
+{
+  "name": "DialogueSystem.Tests",
+  "rootNamespace": "Otval.Dialogue.Tests",
+  "references": [
+    "DialogueSystem.Runtime",
+    "EventSystem.Runtime",
+    "Otval.SceneLoading.Runtime"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": false,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false,
+  "optionalUnityReferences": [
+    "TestAssemblies"
+  ]
+}

@@ -5,7 +5,8 @@
     "Unity.TextMeshPro",
     "Unity.InputSystem",
     "Otval.Interaction.Runtime",
-    "EventSystem.Runtime"
+    "EventSystem.Runtime",
+    "Otval.SceneLoading.Runtime"
   ],
   "includePlatforms": [],
   "excludePlatforms": [],
