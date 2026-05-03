@@ -6,7 +6,8 @@
     "Unity.InputSystem",
     "Otval.Interaction.Runtime",
     "EventSystem.Runtime",
-    "Otval.SceneLoading.Runtime"
+    "Otval.SceneLoading.Runtime",
+    "Otval.Player.Runtime"
   ],
   "includePlatforms": [],
   "excludePlatforms": [],

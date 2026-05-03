@@ -477,7 +477,7 @@ PlayableDirector:
   m_Enabled: 1
   serializedVersion: 3
   m_PlayableAsset: {fileID: 11400000, guid: 7582372ff6fb8224ab9f0af1bba4b2e6, type: 2}
-  m_InitialState: 1
+  m_InitialState: 0
   m_WrapMode: 2
   m_DirectorUpdateMode: 1
   m_InitialTime: 0
@@ -6366,6 +6366,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 3620183562972009318, guid: db52bcc640106094db95282b7f58700a, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1713113601}
+    - targetCorrespondingSourceObject: {fileID: 3620183562972009318, guid: db52bcc640106094db95282b7f58700a, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1713113602}
     - targetCorrespondingSourceObject: {fileID: 4470538106387031396, guid: db52bcc640106094db95282b7f58700a, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1863275971}
@@ -6440,6 +6443,20 @@ MonoBehaviour:
   cameraController: {fileID: 1713113598}
   playerInteractor: {fileID: 1713113597}
   clearPlanarVelocityOnLock: 1
+--- !u!114 &1713113602
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1713113600}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 82aaf47bac512aa41b82464080da6152, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: DialogueSystem.Runtime::Otval.Dialogue.Integration.PlayerDialogueBlocker
+  playerController: {fileID: 1713113599}
+  cameraController: {fileID: 1713113598}
 --- !u!1 &1774838632
 GameObject:
   m_ObjectHideFlags: 0
