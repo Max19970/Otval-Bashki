@@ -3432,7 +3432,7 @@ MonoBehaviour:
   colorStepsMin: 32
   colorStepsMax: 3
   vignetteIntensityMin: 0.3
-  vignetteIntensityMax: 0.45
+  vignetteIntensityMax: 0.5
   filmGrainIntensityMin: 0
   filmGrainIntensityMax: 1
   heartbeatIntensity: 0
@@ -3444,13 +3444,13 @@ MonoBehaviour:
       time: 0
       value: 0
       inSlope: 0
-      outSlope: 6
+      outSlope: 12
       tangentMode: 0
       weightedMode: 0
       inWeight: 0
       outWeight: 0
     - serializedVersion: 3
-      time: 0.07
+      time: 0.06
       value: 1
       inSlope: 0
       outSlope: 0
@@ -3459,26 +3459,26 @@ MonoBehaviour:
       inWeight: 0
       outWeight: 0
     - serializedVersion: 3
-      time: 0.14
+      time: 0.12
       value: 0
-      inSlope: -6
+      inSlope: -12
       outSlope: 0
       tangentMode: 0
       weightedMode: 0
       inWeight: 0
       outWeight: 0
     - serializedVersion: 3
-      time: 0.2
+      time: 0.18
       value: 0
       inSlope: 0
-      outSlope: 4
+      outSlope: 8
       tangentMode: 0
       weightedMode: 0
       inWeight: 0
       outWeight: 0
     - serializedVersion: 3
-      time: 0.25
-      value: 0.6
+      time: 0.23
+      value: 0.7
       inSlope: 0
       outSlope: 0
       tangentMode: 0
@@ -3486,9 +3486,9 @@ MonoBehaviour:
       inWeight: 0
       outWeight: 0
     - serializedVersion: 3
-      time: 0.32
+      time: 0.3
       value: 0
-      inSlope: -4
+      inSlope: -8
       outSlope: 0
       tangentMode: 0
       weightedMode: 0
@@ -6288,7 +6288,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0f228c1e798a59141beb55ef8f3c19f4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: PostProcessing.Runtime::Otval.PostProcessing.HeartbeatFOVExtension
-  fovPunchOverride: 10
+  fovPunchOverride: 0
 --- !u!1001 &1869481345
 PrefabInstance:
   m_ObjectHideFlags: 0
