@@ -170,11 +170,18 @@ namespace Otval.RetroPS1
 
         private void Update()
         {
-            if (applyEveryFrame)
+            if (!applyEveryFrame) return;
+
+            if (Application.isPlaying)
             {
-                UpdateCameraMotionWarpFactor();
-                Apply();
+                // In play mode the warp factor is updated and the profile is applied from
+                // OnBeginCameraRendering (once per rendered camera), so calling Apply() here too
+                // only duplicated the same 20+ Shader.SetGlobal* calls every frame.
+                return;
             }
+
+            UpdateCameraMotionWarpFactor();
+            Apply();
         }
 
         private void OnValidate()

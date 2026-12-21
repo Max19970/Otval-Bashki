@@ -6,6 +6,10 @@ namespace Otval.Interaction
     {
         private const float MinimumFocusScore = 0.01f;
 
+        // Reused buffer for OverlapSphereNonAlloc: Physics.OverlapSphere() allocates a new
+        // Collider[] on every call, i.e. every frame the view ray misses an interactable.
+        private static readonly Collider[] OverlapBuffer = new Collider[64];
+
         public static bool TryResolve(Transform viewTransform, GameObject actor, float maxDistance, LayerMask layerMask, out InteractionTargetHit hit)
         {
             hit = default;
@@ -74,11 +78,11 @@ namespace Otval.Interaction
         {
             hit = default;
             float bestScore = 0f;
-            Collider[] colliders = Physics.OverlapSphere(viewTransform.position, maxDistance, ~0, QueryTriggerInteraction.Collide);
+            int count = Physics.OverlapSphereNonAlloc(viewTransform.position, maxDistance, OverlapBuffer, ~0, QueryTriggerInteraction.Collide);
 
-            for (var i = 0; i < colliders.Length; i++)
+            for (var i = 0; i < count; i++)
             {
-                InteractionFocusPoint focusPoint = colliders[i] != null ? colliders[i].GetComponentInParent<InteractionFocusPoint>() : null;
+                InteractionFocusPoint focusPoint = OverlapBuffer[i] != null ? OverlapBuffer[i].GetComponentInParent<InteractionFocusPoint>() : null;
 
                 if (focusPoint == null || !focusPoint.isActiveAndEnabled || !focusPoint.TryGetTarget(out IInteractionTarget target))
                 {

@@ -76,6 +76,8 @@ namespace Otval.PostProcessing
         private bool volumeResolved;
         private float heartbeatTimer;
         private float currentPulse;
+        private float lastAppliedT = -1f;
+        private float lastAppliedPulse = -1f;
 
         // ── Public API ──────────────────────────────────────────────
 
@@ -180,6 +182,11 @@ namespace Otval.PostProcessing
 
             currentPulse = pulse;
             float effective = Mathf.Clamp01(intensity + pulse);
+
+            // Skip redundant work: when the heartbeat is idle and intensity has not changed,
+            // the URP volume overrides would be re-applied with the very same values every frame.
+            if (Mathf.Approximately(effective, lastAppliedT) && Mathf.Approximately(pulse, lastAppliedPulse)) return;
+
             ApplyAll(effective, pulse);
         }
 
@@ -218,6 +225,8 @@ namespace Otval.PostProcessing
         private void ApplyAll(float t, float pulse)
         {
             t = Mathf.Clamp01(t);
+            lastAppliedT = t;
+            lastAppliedPulse = pulse;
 
             ApplyPS1(t);
             ApplyVolume(t, pulse);

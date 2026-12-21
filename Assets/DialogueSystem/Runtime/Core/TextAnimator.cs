@@ -6,6 +6,14 @@ namespace Otval.Dialogue
     /// <summary>
     /// Procedural text animation applied to TMP text mesh vertices.
     /// Attach this to the same GameObject as the TextMeshProUGUI used for dialogue text.
+    ///
+    /// Optimization notes (coursework):
+    ///  - the unmodified vertex positions are cached once per text change, so ForceMeshUpdate()
+    ///    is not called every frame;
+    ///  - only vertex positions are pushed with UpdateVertexData(Vertices) instead of rebuilding
+    ///    the whole mesh via UpdateGeometry() for every material;
+    ///  - the animation is refreshed at a fixed rate (updateRate, 30 Hz by default) instead of
+    ///    every rendered frame — the wobble looks the same at 400+ fps but costs much less.
     /// </summary>
     [RequireComponent(typeof(TextMeshProUGUI))]
     public class TextAnimator : MonoBehaviour
@@ -19,12 +27,36 @@ namespace Otval.Dialogue
         [SerializeField] private float bounceSpeed = 4f;
         [SerializeField] private float bounceHeight = 5f;
 
+        [Header("Performance")]
+        [Tooltip("Animation refresh rate in frames per second. 0 or less = every frame.")]
+        [SerializeField] private float updateRate = 30f;
+
         private TextMeshProUGUI textMesh;
         private TextEffect currentEffect = TextEffect.None;
 
+        private Vector3[][] baseVertices;
+        private string cachedText;
+        private int cachedCharacterCount = -1;
+        private int cachedMeshCount = -1;
+        private float nextUpdateTime;
+
         public void SetEffect(TextEffect effect)
         {
+            if (currentEffect == effect) return;
+
             currentEffect = effect;
+
+            if (currentEffect == TextEffect.None)
+            {
+                // Put the text back to its original vertices once.
+                if (textMesh != null) textMesh.ForceMeshUpdate();
+                cachedText = null;
+                cachedCharacterCount = -1;
+                return;
+            }
+
+            cachedText = null;
+            nextUpdateTime = 0f;
         }
 
         private void Awake()
@@ -34,10 +66,23 @@ namespace Otval.Dialogue
 
         private void LateUpdate()
         {
-            if (currentEffect == TextEffect.None) return;
+            if (currentEffect == TextEffect.None || textMesh == null) return;
 
-            textMesh.ForceMeshUpdate();
+            float now = Time.time;
+            if (updateRate > 0f && now < nextUpdateTime) return;
+            nextUpdateTime = updateRate > 0f ? now + 1f / updateRate : 0f;
+
             TMP_TextInfo textInfo = textMesh.textInfo;
+            if (textInfo == null) return;
+
+            // The dialogue system re-types the line character by character, so the text changes
+            // at the start of every line. Re-cache only when it actually changed.
+            if (cachedText != textMesh.text
+                || cachedCharacterCount != textInfo.characterCount
+                || cachedMeshCount != textInfo.meshInfo.Length)
+            {
+                RebuildBaseVertices(textInfo);
+            }
 
             for (int i = 0; i < textInfo.characterCount; i++)
             {
@@ -48,23 +93,49 @@ namespace Otval.Dialogue
                 int materialIndex = charInfo.materialReferenceIndex;
                 int vertexIndex = charInfo.vertexIndex;
                 Vector3[] vertices = textInfo.meshInfo[materialIndex].vertices;
+                Vector3[] baseVerts = baseVertices[materialIndex];
 
-                Vector3 offset = CalculateOffset(i, vertexIndex);
+                Vector3 offset = CalculateOffset(i);
 
-                vertices[vertexIndex + 0] += offset;
-                vertices[vertexIndex + 1] += offset;
-                vertices[vertexIndex + 2] += offset;
-                vertices[vertexIndex + 3] += offset;
+                vertices[vertexIndex + 0] = baseVerts[vertexIndex + 0] + offset;
+                vertices[vertexIndex + 1] = baseVerts[vertexIndex + 1] + offset;
+                vertices[vertexIndex + 2] = baseVerts[vertexIndex + 2] + offset;
+                vertices[vertexIndex + 3] = baseVerts[vertexIndex + 3] + offset;
             }
 
-            for (int i = 0; i < textInfo.meshInfo.Length; i++)
+            textMesh.UpdateVertexData(TMP_VertexDataUpdateFlags.Vertices);
+        }
+
+        /// <summary>
+        /// One ForceMeshUpdate per text change: remember where every vertex sits without the effect.
+        /// </summary>
+        private void RebuildBaseVertices(TMP_TextInfo textInfo)
+        {
+            textMesh.ForceMeshUpdate();
+
+            cachedText = textMesh.text;
+            cachedCharacterCount = textInfo.characterCount;
+            cachedMeshCount = textInfo.meshInfo.Length;
+
+            if (baseVertices == null || baseVertices.Length != textInfo.meshInfo.Length)
             {
-                textInfo.meshInfo[i].mesh.vertices = textInfo.meshInfo[i].vertices;
-                textMesh.UpdateGeometry(textInfo.meshInfo[i].mesh, i);
+                baseVertices = new Vector3[textInfo.meshInfo.Length][];
+            }
+
+            for (int m = 0; m < textInfo.meshInfo.Length; m++)
+            {
+                Vector3[] source = textInfo.meshInfo[m].vertices;
+
+                if (baseVertices[m] == null || baseVertices[m].Length != source.Length)
+                {
+                    baseVertices[m] = new Vector3[source.Length];
+                }
+
+                System.Array.Copy(source, baseVertices[m], source.Length);
             }
         }
 
-        private Vector3 CalculateOffset(int charIndex, int vertexIndex)
+        private Vector3 CalculateOffset(int charIndex)
         {
             float time = Time.time;
 
