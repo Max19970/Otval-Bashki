@@ -7,11 +7,8 @@
     "Otval.Interaction.Runtime",
     "EventSystem.Runtime",
     "Otval.SceneLoading.Runtime",
-<<<<<<< HEAD
-    "Otval.Player.Runtime"
-=======
+    "Otval.Player.Runtime",
     "Unity.Timeline"
->>>>>>> 8211516 (aslkdjalsjdhlij)
   ],
   "includePlatforms": [],
   "excludePlatforms": [],

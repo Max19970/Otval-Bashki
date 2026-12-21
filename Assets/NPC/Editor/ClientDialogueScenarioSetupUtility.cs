@@ -10,6 +10,11 @@ namespace Otval.NPC.Editor
     public static class ClientDialogueScenarioSetupUtility
     {
         private const string MenuPath = "Otval/Setup/Configure Client Dialogue Scenario";
+        private static readonly string[] DistortionEffectObjectNames =
+        {
+            "DistrortionEffect",
+            "DistortionEffect"
+        };
 
         [MenuItem(MenuPath)]
         public static void Configure()
@@ -37,11 +42,35 @@ namespace Otval.NPC.Editor
                 Line("ВЫ", "Н е н а в и ж у….", 3f, TextEffect.Shake),
                 Line("ВЫ", "....", 10f, TextEffect.Shake));
 
-            DialogueData finalDialogue =
-                AssetDatabase.LoadAssetAtPath<DialogueData>("Assets/DialogueSystem/Data/Final/FinalDialogue3.asset");
+            DialogueData finalDialogue = CreateOrUpdateDialogue(
+                "Assets/DialogueSystem/Data/Final/FinalDialogue3.asset",
+                "FinalDialogue3",
+                "final_client_order",
+                Line("КЛИЕНТ", "Привет! А… А можно… Лавандовый раф?", 10f, TextEffect.Shake),
+                Line("ВЫ", "Д.. До.. Добро пожаловать! А вы случайно не хотите взять какой-нибудь другой напиток? У нас такой большой выбор!", 10f, TextEffect.Shake),
+                Line("КЛИЕНТ", "Че?? Тебе сказали лавандовый раф, делай давай! Мне твои остальные тупые напитки не нужны", 10f, TextEffect.Shake),
+                Line("ВЫ", "Д… Да… Извините, сейчас будет все готово))", 10f, TextEffect.Shake),
+                Line("ВЫ", "(....)", 10f, TextEffect.Shake),
+                Line("ВЫ", "(..........)", 10f, TextEffect.Shake),
+                Line("ВЫ", "(пу пу пу)", 10f, TextEffect.Shake));
+
+            DialogueData finalCutsceneDialogue = CreateOrUpdateDialogue(
+                "Assets/DialogueSystem/Data/Final/FinalCutsceneDialogue.asset",
+                "FinalCutsceneDialogue",
+                "final_cutscene_monologue",
+                Line("ВЫ", "Не хотите оставить чаевые??\nАХАХАХАХ\nХОТИТЕ???\nАХАХАХАХАХАХАХАХХА\nПРИХОДИТЕ ЕЩЕ В НАШУ КОФЕЙНЮ ОТВАЛ БОШКИ", 20f, TextEffect.Shake),
+                Line("ВЫ", ".....", 5f, TextEffect.Shake),
+                Line("ВЫ", "А..?", 5f, TextEffect.Shake),
+                Line("ВЫ", "....Погодите…", 5f, TextEffect.Shake),
+                Line("ВЫ", "Я его убил?", 5f, TextEffect.Shake),
+                Line("ВЫ", "Ха…. Хаа…..", 5f, TextEffect.Shake),
+                Line("ВЫ", "Я сплю….", 5f, TextEffect.Shake),
+                Line("ВЫ", ".....", 5f, TextEffect.Shake),
+                Line("ВЫ", "Я просто устал", 5f, TextEffect.Shake),
+                Line("ВЫ", "Мама прости… Я не… Я не хотел стать таким…", 5f, TextEffect.Shake));
 
             ConfigureOrderScript();
-            ConfigureScene(firstRaf, finalBreakdown, finalDialogue);
+            ConfigureScene(firstRaf, finalBreakdown, finalDialogue, finalCutsceneDialogue);
 
             AssetDatabase.SaveAssets();
             EditorSceneManager.MarkSceneDirty(UnityEngine.SceneManagement.SceneManager.GetActiveScene());
@@ -96,7 +125,11 @@ namespace Otval.NPC.Editor
             EditorUtility.SetDirty(config);
         }
 
-        private static void ConfigureScene(DialogueData firstRaf, DialogueData finalBreakdown, DialogueData finalDialogue)
+        private static void ConfigureScene(
+            DialogueData firstRaf,
+            DialogueData finalBreakdown,
+            DialogueData finalDialogue,
+            DialogueData finalCutsceneDialogue)
         {
             var queue = Object.FindAnyObjectByType<ClientQueueController>();
             if (queue == null)
@@ -106,7 +139,7 @@ namespace Otval.NPC.Editor
             }
 
             var dialogueManager = Object.FindAnyObjectByType<DialogueManager>();
-            var postProcess = GameObject.Find("DistortionEffect")?.GetComponent<PostProcessIntensityService>();
+            var postProcess = FindDistortionEffectInScene();
 
             var queueSerialized = new SerializedObject(queue);
             queueSerialized.FindProperty("maxClientsPerLevel").intValue = 16;
@@ -116,6 +149,7 @@ namespace Otval.NPC.Editor
 
             ConfigureStoryDirector(queue, dialogueManager, postProcess, firstRaf, finalBreakdown, finalDialogue);
             ConfigureRecipeDirector(queue, dialogueManager);
+            ConfigureFinalCutsceneDialoguePlayer(queue, dialogueManager, finalCutsceneDialogue);
         }
 
         private static void ConfigureStoryDirector(
@@ -182,6 +216,51 @@ namespace Otval.NPC.Editor
                 AssetDatabase.LoadAssetAtPath<DialogueData>("Assets/DialogueSystem/Data/Day 1/D4.asset");
             serialized.ApplyModifiedPropertiesWithoutUndo();
             EditorUtility.SetDirty(recipeDirector);
+        }
+
+        private static void ConfigureFinalCutsceneDialoguePlayer(
+            ClientQueueController queue,
+            DialogueManager dialogueManager,
+            DialogueData finalCutsceneDialogue)
+        {
+            GameObject targetObject = Object.FindAnyObjectByType<ClientLevelCompletedCutscenePlayer>()?.gameObject;
+            if (targetObject == null)
+            {
+                targetObject = queue.gameObject;
+            }
+
+            var dialoguePlayer = targetObject.GetComponent<ClientLevelCompletedDialoguePlayer>();
+            if (dialoguePlayer == null)
+            {
+                dialoguePlayer = targetObject.AddComponent<ClientLevelCompletedDialoguePlayer>();
+            }
+
+            var serialized = new SerializedObject(dialoguePlayer);
+            serialized.FindProperty("dialogueManager").objectReferenceValue = dialogueManager;
+            serialized.FindProperty("dialogue").objectReferenceValue = finalCutsceneDialogue;
+            serialized.ApplyModifiedPropertiesWithoutUndo();
+            EditorUtility.SetDirty(dialoguePlayer);
+        }
+
+        private static PostProcessIntensityService FindDistortionEffectInScene()
+        {
+            for (var i = 0; i < DistortionEffectObjectNames.Length; i++)
+            {
+                GameObject distortionObject = GameObject.Find(DistortionEffectObjectNames[i]);
+                if (distortionObject == null)
+                {
+                    continue;
+                }
+
+                var service = distortionObject.GetComponent<PostProcessIntensityService>();
+                if (service != null)
+                {
+                    return service;
+                }
+            }
+
+            Debug.LogWarning("ClientDialogueScenarioSetupUtility: No scene object named 'DistrortionEffect' or 'DistortionEffect' with PostProcessIntensityService found.");
+            return null;
         }
 
         private static DialogueLine Line(string speaker, string text, float speed, TextEffect effect)

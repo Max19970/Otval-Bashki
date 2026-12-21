@@ -123,6 +123,10 @@ MonoBehaviour:
   endDelay: 3
   scrollEndOffset: 100
   fadeDuration: 0.5
+  transitionOnClose: 0
+  transitionTargetSceneName: Menu
+  transitionLoadingSceneName: Loading
+  transitionMinimumLoadingSeconds: 0.35
 --- !u!1 &1672816568509765086
 GameObject:
   m_ObjectHideFlags: 0

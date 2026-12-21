@@ -5133,6 +5133,22 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4501934389596475032, guid: 3ed472db12e08ed4ca8ce642f4156471, type: 3}
+      propertyPath: transitionOnClose
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4501934389596475032, guid: 3ed472db12e08ed4ca8ce642f4156471, type: 3}
+      propertyPath: transitionTargetSceneName
+      value: Menu
+      objectReference: {fileID: 0}
+    - target: {fileID: 4501934389596475032, guid: 3ed472db12e08ed4ca8ce642f4156471, type: 3}
+      propertyPath: transitionLoadingSceneName
+      value: Loading
+      objectReference: {fileID: 0}
+    - target: {fileID: 4501934389596475032, guid: 3ed472db12e08ed4ca8ce642f4156471, type: 3}
+      propertyPath: transitionMinimumLoadingSeconds
+      value: 0.35
+      objectReference: {fileID: 0}
     - target: {fileID: 1672816568509765086, guid: 3ed472db12e08ed4ca8ce642f4156471, type: 3}
       propertyPath: m_IsActive
       value: 1

@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using Otval.SceneLoading;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
@@ -34,7 +35,14 @@ public class CreditsScreen : MonoBehaviour
     [Header("Fade")]
     [SerializeField] private float fadeDuration = 0.5f;
 
+    [Header("Scene Transition")]
+    [SerializeField] private bool transitionOnClose;
+    [SerializeField] private string transitionTargetSceneName = "Menu";
+    [SerializeField] private string transitionLoadingSceneName = SceneTransitionRequest.DefaultLoadingSceneName;
+    [SerializeField] private float transitionMinimumLoadingSeconds = SceneTransitionRequest.DefaultMinimumLoadingSeconds;
+
     private Coroutine routine;
+    private bool transitionStarted;
 
     /// <summary>
     /// true пока экран авторов активен (включая fade-анимации).
@@ -54,6 +62,7 @@ public class CreditsScreen : MonoBehaviour
     public void Show()
     {
         if (routine != null) return;
+        transitionStarted = false;
         gameObject.SetActive(true);
     }
 
@@ -61,8 +70,21 @@ public class CreditsScreen : MonoBehaviour
     {
         if (routine == null)
         {
+            transitionStarted = false;
             routine = StartCoroutine(CreditsRoutine());
         }
+    }
+
+    private void OnDisable()
+    {
+        if (routine != null)
+        {
+            StopCoroutine(routine);
+            routine = null;
+            OnClosed?.Invoke();
+        }
+
+        StartCloseTransitionIfNeeded();
     }
 
     /// <summary>
@@ -77,10 +99,10 @@ public class CreditsScreen : MonoBehaviour
         }
 
         if (canvasGroup != null) canvasGroup.alpha = 0f;
-        creditsImage.anchoredPosition = new Vector2(creditsImage.anchoredPosition.x, 0f);
+        if (creditsImage != null) creditsImage.anchoredPosition = new Vector2(creditsImage.anchoredPosition.x, 0f);
         gameObject.SetActive(false);
 
-        OnClosed?.Invoke();
+        CompleteClose();
     }
 
     // ── Core routine ────────────────────────────────────────────
@@ -129,12 +151,15 @@ public class CreditsScreen : MonoBehaviour
         // Wait after reaching the end.
         yield return new WaitForSecondsRealtime(endDelay);
 
-        // Wait for click to dismiss.
-        while (Mouse.current != null && Mouse.current.leftButton.isPressed)
-            yield return null;
+        if (!transitionOnClose)
+        {
+            // Wait for click to dismiss.
+            while (Mouse.current != null && Mouse.current.leftButton.isPressed)
+                yield return null;
 
-        while (Mouse.current == null || !Mouse.current.leftButton.wasPressedThisFrame)
-            yield return null;
+            while (Mouse.current == null || !Mouse.current.leftButton.wasPressedThisFrame)
+                yield return null;
+        }
 
         // Fade out.
         if (canvasGroup != null)
@@ -147,7 +172,40 @@ public class CreditsScreen : MonoBehaviour
         gameObject.SetActive(false);
         routine = null;
 
+        CompleteClose();
+    }
+
+    private void CompleteClose()
+    {
         OnClosed?.Invoke();
+        StartCloseTransitionIfNeeded();
+    }
+
+    private void StartCloseTransitionIfNeeded()
+    {
+        if (!transitionOnClose || transitionStarted)
+        {
+            return;
+        }
+
+        if (string.IsNullOrWhiteSpace(transitionTargetSceneName))
+        {
+            Debug.LogWarning("CreditsScreen: No transition target scene assigned.", this);
+            return;
+        }
+
+        var request = SceneTransitionRequest.Create(
+            transitionTargetSceneName,
+            transitionLoadingSceneName,
+            transitionMinimumLoadingSeconds);
+
+        if (!SceneTransitionService.LoadScene(request))
+        {
+            Debug.LogWarning("CreditsScreen: Scene transition is already in progress.", this);
+            return;
+        }
+
+        transitionStarted = true;
     }
 
     // ── Fade helper ─────────────────────────────────────────────

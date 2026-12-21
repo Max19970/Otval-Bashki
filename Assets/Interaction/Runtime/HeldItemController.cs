@@ -8,6 +8,9 @@ namespace Otval.Interaction
     {
         [SerializeField] private Transform socket;
         [SerializeField] private DrinkVisualCatalog drinkVisualCatalog;
+        [SerializeField, Min(0f)] private float dropForwardOffset = 0.6f;
+        [SerializeField] private float dropUpOffset = -0.15f;
+        [SerializeField, Min(0f)] private float dropImpulse = 2f;
 
         public PickupItemDefinition CurrentDefinition { get; private set; }
         public GameObject CurrentItemObject { get; private set; }
@@ -106,6 +109,34 @@ namespace Otval.Interaction
             CurrentDrinkState = DrinkState.Empty;
         }
 
+        public bool DropHeldItem(Transform dropOrigin)
+        {
+            if (CurrentItemObject == null)
+            {
+                return false;
+            }
+
+            Transform origin = dropOrigin != null ? dropOrigin : socket;
+            Vector3 forward = origin != null ? origin.forward : transform.forward;
+            Vector3 up = origin != null ? origin.up : Vector3.up;
+            GameObject droppedItem = CurrentItemObject;
+
+            CurrentDefinition = null;
+            CurrentItemObject = null;
+            CurrentDrinkState = DrinkState.Empty;
+
+            droppedItem.transform.SetParent(null, true);
+
+            if (origin != null)
+            {
+                droppedItem.transform.position = origin.position + forward.normalized * dropForwardOffset + up.normalized * dropUpOffset;
+            }
+
+            EnsureDropPhysics(droppedItem);
+            RestoreDroppedItem(droppedItem, forward);
+            return true;
+        }
+
         public bool HasItemId(string itemId)
         {
             return !string.IsNullOrWhiteSpace(itemId) && CurrentItemId == itemId;
@@ -173,6 +204,42 @@ namespace Otval.Interaction
             }
         }
 
+        private static void EnsureDropPhysics(GameObject droppedItem)
+        {
+            if (droppedItem.GetComponent<BoxCollider>() == null)
+            {
+                droppedItem.AddComponent<BoxCollider>();
+            }
+
+            if (droppedItem.GetComponent<Rigidbody>() == null)
+            {
+                droppedItem.AddComponent<Rigidbody>();
+            }
+        }
+
+        private void RestoreDroppedItem(GameObject droppedItem, Vector3 forward)
+        {
+            Collider[] colliders = droppedItem.GetComponentsInChildren<Collider>(true);
+
+            for (int i = 0; i < colliders.Length; i++)
+            {
+                colliders[i].enabled = true;
+            }
+
+            Rigidbody[] rigidbodies = droppedItem.GetComponentsInChildren<Rigidbody>(true);
+
+            for (int i = 0; i < rigidbodies.Length; i++)
+            {
+                rigidbodies[i].isKinematic = false;
+                rigidbodies[i].detectCollisions = true;
+
+                if (dropImpulse > 0f)
+                {
+                    rigidbodies[i].AddForce(forward.normalized * dropImpulse, ForceMode.Impulse);
+                }
+            }
+        }
+
         private static void DestroyHeldObject(Object target)
         {
             if (target == null)
@@ -209,6 +276,13 @@ namespace Otval.Interaction
         public void SetDrinkVisualCatalogForTests(DrinkVisualCatalog drinkVisualCatalog)
         {
             this.drinkVisualCatalog = drinkVisualCatalog;
+        }
+
+        public void SetDropSettingsForTests(float forwardOffset, float upOffset, float impulse)
+        {
+            dropForwardOffset = forwardOffset;
+            dropUpOffset = upOffset;
+            dropImpulse = impulse;
         }
 #endif
     }

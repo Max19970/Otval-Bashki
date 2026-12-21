@@ -69,5 +69,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: Otval.Interaction.Runtime::Otval.Interaction.InteractionOutlineRendererFeature
   m_Active: 1
   passEvent: 500
-  maskMaterial: {fileID: 0}
-  compositeMaterial: {fileID: 0}
+  maskMaterial: {fileID: 2100000, guid: 1e47c9d9b5cc4f7c9d2d8a4c8f2a3b11, type: 2}
+  compositeMaterial: {fileID: 2100000, guid: 64e3e3c5d44e4d59a8c53a2b7d7b9044, type: 2}

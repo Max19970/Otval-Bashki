@@ -41,7 +41,7 @@ namespace Otval.NPC.Tests
         {
             var managerObject = new GameObject("Dialogue Manager");
             var directorObject = new GameObject("Client Story Dialogue Director");
-            var postProcessObject = new GameObject("Post Process");
+            var postProcessObject = new GameObject("DistortionEffect");
             DialogueData firstRafDialogue = null;
             DialogueData finalDialogue = null;
 
@@ -106,6 +106,45 @@ namespace Otval.NPC.Tests
                 firstRafDialogue = DialogueData.CreateTransient("first-raf", CreateLine("КЛИЕНТ", "ОГО!"));
                 var director = directorObject.AddComponent<ClientStoryDialogueDirector>();
                 director.SetForTests(manager, null, firstRafDialogue, null, null);
+                director.SubscribeForTests();
+
+                PublishServed(ClientOrderKind.RafWithSyrup3);
+                PublishServed(ClientOrderKind.RafWithSyrup3);
+
+                Assert.That(distortion.Intensity, Is.GreaterThan(0f));
+                Assert.That(decoy.Intensity, Is.EqualTo(0.5f));
+            }
+            finally
+            {
+                GameEventBus.Reset();
+                Object.DestroyImmediate(firstRafDialogue);
+                Object.DestroyImmediate(distortionObject);
+                Object.DestroyImmediate(decoyObject);
+                Object.DestroyImmediate(directorObject);
+                Object.DestroyImmediate(managerObject);
+            }
+        }
+
+        [Test]
+        public void IrritationPrefersNamedDistortionEffectOverExplicitWrongReference()
+        {
+            var managerObject = new GameObject("Dialogue Manager");
+            var directorObject = new GameObject("Client Story Dialogue Director");
+            var decoyObject = new GameObject("Other Post Process");
+            var distortionObject = new GameObject("DistrortionEffect");
+            DialogueData firstRafDialogue = null;
+
+            try
+            {
+                GameEventBus.Initialize(new R3EventBus());
+                var manager = managerObject.AddComponent<DialogueManager>();
+                var decoy = decoyObject.AddComponent<PostProcessIntensityService>();
+                var distortion = distortionObject.AddComponent<PostProcessIntensityService>();
+                decoy.Intensity = 0.5f;
+                distortion.Intensity = 0.25f;
+                firstRafDialogue = DialogueData.CreateTransient("first-raf", CreateLine("КЛИЕНТ", "ОГО!"));
+                var director = directorObject.AddComponent<ClientStoryDialogueDirector>();
+                director.SetForTests(manager, decoy, firstRafDialogue, null, null);
                 director.SubscribeForTests();
 
                 PublishServed(ClientOrderKind.RafWithSyrup3);

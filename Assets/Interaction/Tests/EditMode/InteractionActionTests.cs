@@ -138,6 +138,52 @@ namespace Otval.Interaction.Tests
         }
 
         [Test]
+        public void HeldItemControllerDropsCurrentItemOutOfHand()
+        {
+            var actor = new GameObject("Actor");
+            var view = new GameObject("View");
+            var rightHandSocket = new GameObject("RightHandSocket");
+            var heldPrefab = new GameObject("Held Item");
+            var definition = ScriptableObject.CreateInstance<PickupItemDefinition>();
+
+            try
+            {
+                view.transform.SetParent(actor.transform);
+                view.transform.position = new Vector3(1f, 2f, 3f);
+                view.transform.rotation = Quaternion.LookRotation(Vector3.forward, Vector3.up);
+                rightHandSocket.transform.SetParent(actor.transform);
+                definition.SetForTests("single-cup", heldPrefab, Vector3.zero, Vector3.zero, Vector3.one, true, true);
+
+                var controller = actor.AddComponent<HeldItemController>();
+                controller.SetSocketForTests(rightHandSocket.transform);
+                Assert.That(controller.SetHeldItem(definition), Is.True);
+
+                GameObject heldItem = controller.CurrentItemObject;
+
+                Assert.That(controller.DropHeldItem(view.transform), Is.True);
+
+                Assert.That(controller.CurrentDefinition, Is.Null);
+                Assert.That(controller.CurrentItemObject, Is.Null);
+                Assert.That(heldItem, Is.Not.Null);
+                Assert.That(heldItem.transform.parent, Is.Null);
+                Assert.That(heldItem.transform.position.z, Is.GreaterThan(view.transform.position.z));
+                BoxCollider boxCollider = heldItem.GetComponent<BoxCollider>();
+                Rigidbody rigidbody = heldItem.GetComponent<Rigidbody>();
+                Assert.That(boxCollider, Is.Not.Null);
+                Assert.That(boxCollider.enabled, Is.True);
+                Assert.That(rigidbody, Is.Not.Null);
+                Assert.That(rigidbody.isKinematic, Is.False);
+                Assert.That(rigidbody.detectCollisions, Is.True);
+            }
+            finally
+            {
+                Object.DestroyImmediate(definition);
+                Object.DestroyImmediate(heldPrefab);
+                Object.DestroyImmediate(actor);
+            }
+        }
+
+        [Test]
         public void PickupCanExecuteDoesNotCreateHeldItemController()
         {
             var actor = new GameObject("Actor");

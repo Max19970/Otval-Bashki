@@ -15,6 +15,10 @@ namespace Otval.Interaction
         [Header("Input")]
         [SerializeField] private string playerMapName = "Player";
         [SerializeField] private string interactActionName = "Interact";
+        [SerializeField] private string dropItemActionName = "DropItem";
+
+        [Header("Held Item")]
+        [SerializeField] private HeldItemController heldItemController;
 
         [Header("Detection")]
         [SerializeField, Min(0f)] private float fallbackMaxDistance = 2.5f;
@@ -29,6 +33,7 @@ namespace Otval.Interaction
 
         private InputActionMap playerMap;
         private InputAction interactAction;
+        private InputAction dropItemAction;
         private InputActionMapLease inputLease;
         private bool isHolding;
         private bool hasPerformedHold;
@@ -102,6 +107,7 @@ namespace Otval.Interaction
 
             playerMap = inputActions.FindActionMap(playerMapName, false);
             interactAction = playerMap?.FindAction(interactActionName, false);
+            dropItemAction = playerMap?.FindAction(dropItemActionName, false);
 
             if (wasAcquired)
             {
@@ -155,7 +161,17 @@ namespace Otval.Interaction
 
         private void UpdateInput()
         {
-            if (IsInteractionBlocked || interactAction == null || CurrentTarget == null)
+            if (IsInteractionBlocked)
+            {
+                return;
+            }
+
+            if (dropItemAction != null && dropItemAction.WasPressedThisFrame())
+            {
+                TryDropHeldItem();
+            }
+
+            if (interactAction == null || CurrentTarget == null)
             {
                 return;
             }
@@ -234,6 +250,26 @@ namespace Otval.Interaction
             }
         }
 
+        private bool TryDropHeldItem()
+        {
+            HeldItemController controller = heldItemController != null
+                ? heldItemController
+                : HeldItemController.Resolve(gameObject, null);
+
+            if (controller == null)
+            {
+                return false;
+            }
+
+            if (!controller.DropHeldItem(viewTransform))
+            {
+                return false;
+            }
+
+            CancelCurrentHold();
+            return true;
+        }
+
         private void ClearInteractionFocus()
         {
             CancelCurrentHold();
@@ -281,6 +317,11 @@ namespace Otval.Interaction
             this.viewTransform = viewTransform;
             this.inputActions = inputActions;
             ResolveInputActions();
+        }
+
+        public void SetHeldItemControllerForTests(HeldItemController heldItemController)
+        {
+            this.heldItemController = heldItemController;
         }
 #endif
     }

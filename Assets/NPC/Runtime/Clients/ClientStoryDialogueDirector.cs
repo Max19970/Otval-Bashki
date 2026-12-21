@@ -11,7 +11,11 @@ namespace Otval.NPC
     public sealed class ClientStoryDialogueDirector : MonoBehaviour
     {
         private const int LavenderRafStreakForFinalClient = 6;
-        private const string DistortionEffectObjectName = "DistortionEffect";
+        private static readonly string[] DistortionEffectObjectNames =
+        {
+            "DistrortionEffect",
+            "DistortionEffect"
+        };
 
         [SerializeField] private DialogueManager dialogueManager;
         [FormerlySerializedAs("postProcessIntensity")]
@@ -50,6 +54,7 @@ namespace Otval.NPC
         private bool firstLavenderRafServed;
         private bool finalClientArmed;
         private bool finalClientDialoguePlayed;
+        private bool distortionEffectWarningLogged;
         private readonly System.Collections.Generic.HashSet<int> playedServedCueCounts = new();
 
         public bool IsFinalClientArmed => finalClientArmed;
@@ -243,19 +248,59 @@ namespace Otval.NPC
 
         private void ApplyIntensity(float value)
         {
-            if (distortionEffect == null)
+            PostProcessIntensityService effect = ResolveDistortionEffect();
+            if (effect != null)
             {
-                GameObject distortionObject = GameObject.Find(DistortionEffectObjectName);
-                if (distortionObject != null)
+                effect.Intensity = value;
+                return;
+            }
+
+            if (!distortionEffectWarningLogged)
+            {
+                distortionEffectWarningLogged = true;
+                Debug.LogWarning("ClientStoryDialogueDirector: No scene object named 'DistrortionEffect' or 'DistortionEffect' with PostProcessIntensityService was found.", this);
+            }
+        }
+
+        private PostProcessIntensityService ResolveDistortionEffect()
+        {
+            for (var i = 0; i < DistortionEffectObjectNames.Length; i++)
+            {
+                GameObject distortionObject = GameObject.Find(DistortionEffectObjectNames[i]);
+                if (distortionObject == null)
                 {
-                    distortionEffect = distortionObject.GetComponent<PostProcessIntensityService>();
+                    continue;
+                }
+
+                var service = distortionObject.GetComponent<PostProcessIntensityService>();
+                if (service != null)
+                {
+                    distortionEffect = service;
+                    distortionEffectWarningLogged = false;
+                    return distortionEffect;
                 }
             }
 
-            if (distortionEffect != null)
+            if (distortionEffect != null && IsDistortionEffectObjectName(distortionEffect.gameObject.name))
             {
-                distortionEffect.Intensity = value;
+                distortionEffectWarningLogged = false;
+                return distortionEffect;
             }
+
+            return null;
+        }
+
+        private static bool IsDistortionEffectObjectName(string objectName)
+        {
+            for (var i = 0; i < DistortionEffectObjectNames.Length; i++)
+            {
+                if (string.Equals(objectName, DistortionEffectObjectNames[i], StringComparison.Ordinal))
+                {
+                    return true;
+                }
+            }
+
+            return false;
         }
 
 #if UNITY_EDITOR
