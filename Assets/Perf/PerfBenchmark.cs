@@ -22,6 +22,9 @@ namespace Otval.Perf
         private float _warmupSeconds = 5f;
         private float _durationSeconds = 20f;
         private string _label = "";
+        private string _disableTypes = "";
+        private bool _stats = false;
+        private string _tweak = "";
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
         private static void Bootstrap()
@@ -29,6 +32,9 @@ namespace Otval.Perf
             string path = null;
             string scene = "Main";
             string label = "";
+            string disableTypes = "";
+            bool stats = false;
+            string tweak = "";
             float warmup = 5f;
             float duration = 20f;
 
@@ -38,6 +44,9 @@ namespace Otval.Perf
                 if (args[i] == "-perfbench" && i + 1 < args.Length) path = args[i + 1];
                 else if (args[i] == "-perfscene" && i + 1 < args.Length) scene = args[i + 1];
                 else if (args[i] == "-perflabel" && i + 1 < args.Length) label = args[i + 1];
+                else if (args[i] == "-perfoff" && i + 1 < args.Length) disableTypes = args[i + 1];
+                else if (args[i] == "-perfstats") { stats = true; }
+                else if (args[i] == "-perftweak" && i + 1 < args.Length) tweak = args[i + 1];
                 else if (args[i] == "-perfwarmup" && i + 1 < args.Length)
                     float.TryParse(args[i + 1], NumberStyles.Float, CultureInfo.InvariantCulture, out warmup);
                 else if (args[i] == "-perfduration" && i + 1 < args.Length)
@@ -52,8 +61,65 @@ namespace Otval.Perf
             bench._reportPath = path;
             bench._sceneName = scene;
             bench._label = label;
+            bench._disableTypes = disableTypes;
+            bench._stats = stats;
+            bench._tweak = tweak;
             bench._warmupSeconds = warmup;
             bench._durationSeconds = duration;
+        }
+
+        private static void DisableComponentsByTypeName(string typeName)
+        {
+            if (string.IsNullOrEmpty(typeName)) return;
+            if (typeName == "ALL_BEHAVIOURS")
+            {
+                var all = UnityEngine.Object.FindObjectsByType<MonoBehaviour>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+                int cnt = 0;
+                foreach (var mb in all) { if (mb != null && !(mb is PerfBenchmark) && mb.enabled) { mb.enabled = false; cnt++; } }
+                Debug.Log("PerfBenchmark: disabled behaviours " + cnt);
+                return;
+            }
+            if (typeName == "ALL_CANVAS")
+            {
+                var cs = UnityEngine.Object.FindObjectsByType<Canvas>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+                foreach (var c in cs) c.enabled = false;
+                Debug.Log("PerfBenchmark: disabled canvases " + cs.Length);
+                return;
+            }
+            if (typeName == "ALL_ANIMATOR")
+            {
+                var ans = UnityEngine.Object.FindObjectsByType<Animator>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+                foreach (var a in ans) a.enabled = false;
+                Debug.Log("PerfBenchmark: disabled animators " + ans.Length);
+                return;
+            }
+            if (typeName == "ALL_AUDIO")
+            {
+                var aus = UnityEngine.Object.FindObjectsByType<AudioSource>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+                foreach (var a in aus) a.enabled = false;
+                Debug.Log("PerfBenchmark: disabled audio " + aus.Length);
+                return;
+            }
+            Type t = null;
+            foreach (var asm in AppDomain.CurrentDomain.GetAssemblies())
+            {
+                t = asm.GetType(typeName, false, true);
+                if (t != null) break;
+                foreach (var candidate in asm.GetTypes())
+                {
+                    if (candidate.Name == typeName) { t = candidate; break; }
+                }
+                if (t != null) break;
+            }
+            if (t == null) { Debug.Log("PerfBenchmark: type not found " + typeName); return; }
+            var objs = UnityEngine.Object.FindObjectsByType(t, FindObjectsInactive.Include, FindObjectsSortMode.None);
+            foreach (var o in objs)
+            {
+                var b = o as Behaviour;
+                if (b != null) b.enabled = false;
+                else { var r = o as Renderer; if (r != null) r.enabled = false; }
+            }
+            Debug.Log("PerfBenchmark: disabled " + typeName + " x" + objs.Length);
         }
 
         private IEnumerator Start()
@@ -68,7 +134,49 @@ namespace Otval.Perf
             yield return null;
             float loadMs = (Time.realtimeSinceStartup - startupTime) * 1000f;
 
+            if (!string.IsNullOrEmpty(_tweak))
+            {
+                foreach (string t in _tweak.Split(','))
+                {
+                    string key = t.Trim().ToLowerInvariant();
+                    if (key == "noshadow") { QualitySettings.shadows = ShadowQuality.Disable; Debug.Log("PerfBenchmark: shadows disabled"); }
+                    else if (key == "nopp")
+                    {
+                        var cams = Camera.allCameras;
+                        foreach (var c in cams)
+                        {
+                            var d = c.GetComponent<UnityEngine.Rendering.Universal.UniversalAdditionalCameraData>();
+                            if (d != null) d.renderPostProcessing = false;
+                        }
+                        Debug.Log("PerfBenchmark: post processing disabled for " + cams.Length + " cameras");
+                    }
+                    else if (key == "noaddlight") { QualitySettings.pixelLightCount = 0; Debug.Log("PerfBenchmark: pixelLightCount=0"); }
+                }
+            }
+
+            if (_stats)
+            {
+                var all = UnityEngine.Object.FindObjectsByType<MonoBehaviour>(FindObjectsInactive.Exclude, FindObjectsSortMode.None);
+                var dict = new Dictionary<string, int>();
+                foreach (var mb in all) { if (mb == null) continue; string k = mb.GetType().Name; dict.TryGetValue(k, out int c); dict[k] = c + 1; }
+                var keys = new List<string>(dict.Keys); keys.Sort((a, b) => dict[b].CompareTo(dict[a]));
+                var sbs = new StringBuilder();
+                foreach (var k in keys) sbs.AppendLine(k + " " + dict[k]);
+                sbs.AppendLine("TOTAL " + all.Length);
+                File.WriteAllText(_reportPath + ".stats.txt", sbs.ToString());
+            }
+
+            if (!string.IsNullOrEmpty(_disableTypes))
+            {
+                foreach (string name in _disableTypes.Split(','))
+                {
+                    DisableComponentsByTypeName(name.Trim());
+                }
+            }
+
             yield return new WaitForSecondsRealtime(_warmupSeconds);
+            ScreenCapture.CaptureScreenshot(Path.ChangeExtension(_reportPath, ".png"));
+            yield return new WaitForEndOfFrame();
 
             ProfilerRecorder drawCalls = ProfilerRecorder.StartNew(ProfilerCategory.Render, "Draw Calls Count");
             ProfilerRecorder setPass = ProfilerRecorder.StartNew(ProfilerCategory.Render, "SetPass Calls Count");
