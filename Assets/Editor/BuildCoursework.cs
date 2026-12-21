@@ -21,6 +21,8 @@ public static class BuildCoursework
 
     public static void BuildAfter()
     {
+        // Build settings: managed code stripping (reduces the size of the managed assemblies).
+        PlayerSettings.SetManagedStrippingLevel(BuildTargetGroup.Standalone, ManagedStrippingLevel.Medium);
         Build("C:/Users/maxsh/tmp_amy_ego/otval_builds/after/OtvalBashki.exe");
     }
 
