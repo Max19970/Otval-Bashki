@@ -26,6 +26,7 @@ namespace Otval.NPC
         [SerializeField] private DialogueData[] lavenderRafThoughts;
         [SerializeField] private DialogueData finalClientGreetingDialogue;
         [SerializeField] private string clientSpeakerName = "КЛИЕНТ";
+        [SerializeField] private string englishClientSpeakerName = "CLIENT";
         [SerializeField] private float generatedLineTypeSpeed = 20f;
         [SerializeField] private TextEffect generatedLineEffect = TextEffect.None;
         [SerializeField] private string[] orderLineTemplates =
@@ -34,6 +35,13 @@ namespace Otval.NPC
             "День добрый. Мне пожалуйста {0}",
             "Прива))), дай ка мне {0}",
             "Мужик, налей мне {0}"
+        };
+        [SerializeField] private string[] englishOrderLineTemplates =
+        {
+            "Hello! Could I please get a {0}?",
+            "Good day. One {0}, please.",
+            "Heyyy))), hook me up with a {0}",
+            "Yo man, pour me a {0}"
         };
         [SerializeField] private string[] drinkNames =
         {
@@ -45,6 +53,17 @@ namespace Otval.NPC
             "Ванильный раф",
             "Мятный раф",
             "Лавандовый раф"
+        };
+        [SerializeField] private string[] englishDrinkNames =
+        {
+            "Regular coffee",
+            "Coffee with milk",
+            "Vanilla coffee",
+            "Mint coffee",
+            "Lavender coffee",
+            "Vanilla raf",
+            "Mint raf",
+            "Lavender raf"
         };
 
         private IDisposable orderRevealedSubscription;
@@ -168,42 +187,51 @@ namespace Otval.NPC
 
         private DialogueData CreateOrderRequestDialogue(ClientOrderRequest request)
         {
-            string template = ResolveOrderLineTemplate();
-            string drinkName = ResolveDrinkName(request.Kind);
-            string text = string.Format(template, drinkName);
+            int templateSlot = revealedOrderDialogueIndex;
+            revealedOrderDialogueIndex++;
+
+            string templateRu = ResolveOrderLineTemplate(orderLineTemplates, templateSlot, "Здравствуйте! Мне пожалуйста {0}");
+            string drinkRu = ResolveDrinkName(drinkNames, request.Kind);
+            string textRu = string.Format(templateRu, drinkRu);
+
+            string templateEn = ResolveOrderLineTemplate(englishOrderLineTemplates, templateSlot, "Hello! Could I please get a {0}?");
+            string drinkEn = ResolveDrinkName(englishDrinkNames, request.Kind);
+            string textEn = string.Format(templateEn, drinkEn);
+
             return DialogueData.CreateTransient(
-                $"client-order-{revealedOrderDialogueIndex}",
+                $"client-order-{templateSlot}",
                 new DialogueLine
                 {
                     speakerName = clientSpeakerName,
-                    text = text,
+                    englishSpeakerName = string.IsNullOrWhiteSpace(englishClientSpeakerName) ? "CLIENT" : englishClientSpeakerName,
+                    text = textRu,
+                    englishText = textEn,
                     typeSpeed = generatedLineTypeSpeed,
                     effect = generatedLineEffect
                 });
         }
 
-        private string ResolveOrderLineTemplate()
+        private static string ResolveOrderLineTemplate(string[] templates, int slot, string fallback)
         {
-            if (orderLineTemplates == null || orderLineTemplates.Length == 0)
+            if (templates == null || templates.Length == 0)
             {
-                return "Здравствуйте! Мне пожалуйста {0}";
+                return fallback;
             }
 
-            int index = revealedOrderDialogueIndex % orderLineTemplates.Length;
-            revealedOrderDialogueIndex++;
-            string template = orderLineTemplates[index];
-            return string.IsNullOrWhiteSpace(template) ? "Здравствуйте! Мне пожалуйста {0}" : template;
+            int index = slot % templates.Length;
+            string template = templates[index];
+            return string.IsNullOrWhiteSpace(template) ? fallback : template;
         }
 
-        private string ResolveDrinkName(ClientOrderKind kind)
+        private static string ResolveDrinkName(string[] names, ClientOrderKind kind)
         {
             int index = (int)kind;
-            if (drinkNames != null
+            if (names != null
                 && index >= 0
-                && index < drinkNames.Length
-                && !string.IsNullOrWhiteSpace(drinkNames[index]))
+                && index < names.Length
+                && !string.IsNullOrWhiteSpace(names[index]))
             {
-                return drinkNames[index];
+                return names[index];
             }
 
             return kind.ToString();

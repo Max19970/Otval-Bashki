@@ -3,7 +3,8 @@
   "rootNamespace": "Otval.SceneLoading",
   "references": [
     "Unity.TextMeshPro",
-    "UnityEngine.UI"
+    "UnityEngine.UI",
+    "EventSystem.Runtime"
   ],
   "includePlatforms": [],
   "excludePlatforms": [],

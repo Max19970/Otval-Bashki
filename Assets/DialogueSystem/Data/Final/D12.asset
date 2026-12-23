@@ -15,7 +15,9 @@ MonoBehaviour:
   dialogueId: 1
   lines:
   - speakerName: "\u0412\u044B"
+    englishSpeakerName: You
     text: "(%\u201D:\u2116?!%\u2116\u201D;!\u201D*!%:\u2116\u201D(?!(*)"
+    englishText: (%"#?!%#";!"*!%:#"(?!(*)
     typeSpeed: 15
     effect: 3
     onLineFinished:

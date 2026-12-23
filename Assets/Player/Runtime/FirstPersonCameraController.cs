@@ -221,7 +221,7 @@ namespace Otval.Player
 
         private void UpdateCameraTarget(float deltaTime)
         {
-            if (cameraTarget == null || playerController == null)
+            if (cameraTarget == null || playerController == null || deltaTime <= 0f)
             {
                 return;
             }

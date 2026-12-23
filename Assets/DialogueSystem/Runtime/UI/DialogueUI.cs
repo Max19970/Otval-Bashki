@@ -1,3 +1,4 @@
+using Otval.Events;
 using TMPro;
 using UnityEngine;
 
@@ -25,6 +26,7 @@ namespace Otval.Dialogue
         [SerializeField] private float fadeSpeed = 8f;
 
         private float targetAlpha;
+        private DialogueLine activeLine;
 
         private void Awake()
         {
@@ -33,6 +35,8 @@ namespace Otval.Dialogue
 
         private void OnEnable()
         {
+            GameLanguage.Changed += HandleLanguageChanged;
+
             if (dialogueManager == null)
             {
                 Debug.LogError("DialogueUI: DialogueManager reference is not assigned!");
@@ -48,6 +52,8 @@ namespace Otval.Dialogue
 
         private void OnDisable()
         {
+            GameLanguage.Changed -= HandleLanguageChanged;
+
             if (dialogueManager == null) return;
 
             dialogueManager.OnDialogueStarted -= HandleDialogueStarted;
@@ -80,14 +86,16 @@ namespace Otval.Dialogue
 
         private void HandleLineChanged(DialogueLine line, int index, int total)
         {
+            activeLine = line;
+
             // Speaker name
             if (speakerNameText != null)
             {
-                speakerNameText.text = line.speakerName;
+                speakerNameText.text = line != null ? line.GetLocalizedSpeakerName(GameLanguage.Current) : string.Empty;
             }
 
             // Text effect
-            if (textAnimator != null)
+            if (textAnimator != null && line != null)
             {
                 textAnimator.SetEffect(line.effect);
             }
@@ -102,6 +110,14 @@ namespace Otval.Dialogue
             if (dialogueText != null)
             {
                 dialogueText.text = string.Empty;
+            }
+        }
+
+        private void HandleLanguageChanged(int language)
+        {
+            if (activeLine != null && speakerNameText != null)
+            {
+                speakerNameText.text = activeLine.GetLocalizedSpeakerName(language);
             }
         }
 
@@ -123,6 +139,7 @@ namespace Otval.Dialogue
 
         private void HandleDialogueEnded()
         {
+            activeLine = null;
             SetPanelVisible(false, false);
         }
 

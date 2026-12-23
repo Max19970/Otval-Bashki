@@ -49,6 +49,16 @@ namespace Otval.Dialogue
         private string displayedText;
         private bool lineFinished;
 
+        private void OnEnable()
+        {
+            GameLanguage.Changed += HandleLanguageChanged;
+        }
+
+        private void OnDisable()
+        {
+            GameLanguage.Changed -= HandleLanguageChanged;
+        }
+
         // ─────────────────── Public API ───────────────────
 
         /// <summary>
@@ -77,9 +87,10 @@ namespace Otval.Dialogue
             }
 
             int characterCount = 0;
+            int language = GameLanguage.Current;
             for (int i = 0; i < dialogue.LineCount; i++)
             {
-                characterCount += dialogue.GetLine(i)?.text?.Length ?? 0;
+                characterCount += dialogue.GetLine(i)?.GetLocalizedText(language)?.Length ?? 0;
             }
 
             if (characterCount <= 0)
@@ -181,7 +192,7 @@ namespace Otval.Dialogue
             }
 
             currentLine = CurrentDialogue.GetLine(CurrentLineIndex);
-            fullText = currentLine?.text ?? string.Empty;
+            fullText = currentLine?.GetLocalizedText(GameLanguage.Current) ?? string.Empty;
             displayedText = string.Empty;
             lineFinished = false;
             IsTyping = true;
@@ -193,12 +204,49 @@ namespace Otval.Dialogue
                 GameEventBus.Publish(new DialogueLineChangedEvent(CurrentDialogue, CurrentLineIndex, currentLine));
             }
 
-            typewriterCoroutine = StartCoroutine(TypewriterRoutine());
+            typewriterCoroutine = StartCoroutine(TypewriterRoutine(0, true));
         }
 
-        private IEnumerator TypewriterRoutine()
+        private void HandleLanguageChanged(int language)
         {
-            if (lineStartDelay > 0f)
+            if (!IsDialogueActive || currentLine == null)
+            {
+                return;
+            }
+
+            string localized = currentLine.GetLocalizedText(language) ?? string.Empty;
+            if (localized == fullText)
+            {
+                return;
+            }
+
+            fullText = localized;
+
+            if (lineFinished || !IsTyping)
+            {
+                displayedText = fullText;
+                OnTextUpdated?.Invoke(displayedText);
+                return;
+            }
+
+            int shown = Mathf.Clamp(displayedText != null ? displayedText.Length : 0, 0, fullText.Length);
+            StopTypewriter();
+            IsTyping = true;
+            displayedText = fullText.Substring(0, shown);
+            OnTextUpdated?.Invoke(displayedText);
+
+            if (shown >= fullText.Length)
+            {
+                FinishLine();
+                return;
+            }
+
+            typewriterCoroutine = StartCoroutine(TypewriterRoutine(shown, false));
+        }
+
+        private IEnumerator TypewriterRoutine(int startIndex, bool includeStartDelay)
+        {
+            if (includeStartDelay && lineStartDelay > 0f)
             {
                 OnTextUpdated?.Invoke(string.Empty);
                 yield return new WaitForSeconds(lineStartDelay);
@@ -207,7 +255,7 @@ namespace Otval.Dialogue
             float speed = ResolveTypeSpeed();
             float delay = 1f / speed;
 
-            for (int i = 0; i < fullText.Length; i++)
+            for (int i = startIndex; i < fullText.Length; i++)
             {
                 displayedText = fullText.Substring(0, i + 1);
                 OnTextUpdated?.Invoke(displayedText);

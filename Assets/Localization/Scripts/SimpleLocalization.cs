@@ -24,10 +24,39 @@ public class SimpleLocalization : MonoBehaviour
     {
         if (Instance != null && Instance != this)
         {
-            Destroy(gameObject);
+            MergeInto(Instance);
+            if (Application.isPlaying)
+                Destroy(gameObject);
+            else
+                DestroyImmediate(gameObject);
             return;
         }
         Instance = this;
+    }
+
+    private void OnDestroy()
+    {
+        if (Instance == this)
+            Instance = null;
+    }
+
+    private void MergeInto(SimpleLocalization target)
+    {
+        foreach (var incoming in translations)
+        {
+            if (incoming == null || string.IsNullOrEmpty(incoming.key)) continue;
+            bool exists = false;
+            foreach (var existing in target.translations)
+            {
+                if (existing != null && existing.key == incoming.key)
+                {
+                    exists = true;
+                    break;
+                }
+            }
+            if (!exists)
+                target.translations.Add(incoming);
+        }
     }
 
     public static string Get(string key, int language)

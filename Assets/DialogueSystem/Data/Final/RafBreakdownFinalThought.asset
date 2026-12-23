@@ -15,58 +15,72 @@ MonoBehaviour:
   dialogueId: final_raf_breakdown_thought
   lines:
   - speakerName: "\u0412\u042B"
-    text: "(\u041F\u0420\u0415\u041A\u0420\u0410\u0422\u0418\u0422\u0415! \u042F
-      \u042D\u0422\u041E\u0413\u041E \u0411\u041E\u041B\u042C\u0428\u0415 \u041D\u0415
-      \u0412\u042B\u041D\u0415\u0421\u0423)"
+    englishSpeakerName: YOU
+    text: "(\u041F\u0420\u0415\u041A\u0420\u0410\u0422\u0418\u0422\u0415! \u042F \u042D\u0422\u041E\u0413\u041E \u0411\u041E\u041B\u042C\u0428\u0415 \u041D\u0415 \u0412\u042B\u041D\u0415\u0421\u0423)"
+    englishText: (STOP IT! I CAN'T TAKE THIS ANYMORE)
     typeSpeed: 15
     effect: 2
     onLineFinished:
       m_PersistentCalls:
         m_Calls: []
   - speakerName: "\u0412\u042B"
+    englishSpeakerName: YOU
     text: "(%\u201D:\u2116?!%\u2116\u201D;!\u201D*!%:\u2116\u201D(?!(*)"
+    englishText: (%"#?!%#";!"*!%:#"(?!(*)
     typeSpeed: 15
     effect: 2
     onLineFinished:
       m_PersistentCalls:
         m_Calls: []
   - speakerName: "\u0412\u042B"
+    englishSpeakerName: YOU
     text: "\u043F\u0440\u043E\u0441\u0442\u043E."
+    englishText: just.
     typeSpeed: 10
     effect: 2
     onLineFinished:
       m_PersistentCalls:
         m_Calls: []
   - speakerName: "\u0412\u042B"
+    englishSpeakerName: YOU
     text: "\u041F\u0435\u0440\u0435\u0441\u0442\u0430\u043D\u044C\u0442\u0435."
+    englishText: Stop it.
     typeSpeed: 10
     effect: 2
     onLineFinished:
       m_PersistentCalls:
         m_Calls: []
   - speakerName: "\u0412\u042B"
+    englishSpeakerName: YOU
     text: "\u044F\u2026"
+    englishText: "i\u2026"
     typeSpeed: 10
     effect: 2
     onLineFinished:
       m_PersistentCalls:
         m_Calls: []
   - speakerName: "\u0412\u042B"
+    englishSpeakerName: YOU
     text: "\u044F \u0432\u0430\u0441\u2026"
+    englishText: "i\u2026"
     typeSpeed: 10
     effect: 2
     onLineFinished:
       m_PersistentCalls:
         m_Calls: []
   - speakerName: "\u0412\u042B"
+    englishSpeakerName: YOU
     text: "\u041D \u0435 \u043D \u0430 \u0432 \u0438 \u0436 \u0443\u2026."
+    englishText: "H a t e  y o u\u2026."
     typeSpeed: 3
     effect: 2
     onLineFinished:
       m_PersistentCalls:
         m_Calls: []
   - speakerName: "\u0412\u042B"
+    englishSpeakerName: YOU
     text: ....
+    englishText: ....
     typeSpeed: 10
     effect: 2
     onLineFinished:

@@ -15,35 +15,45 @@ MonoBehaviour:
   dialogueId: 1
   lines:
   - speakerName: "\u0412\u044B"
+    englishSpeakerName: You
     text: "\u043F\u0440\u043E\u0441\u0442\u043E."
+    englishText: just.
     typeSpeed: 10
     effect: 3
     onLineFinished:
       m_PersistentCalls:
         m_Calls: []
   - speakerName: "\u0412\u044B"
+    englishSpeakerName: You
     text: "\u041F\u0435\u0440\u0435\u0441\u0442\u0430\u043D\u044C\u0442\u0435."
+    englishText: Stop it.
     typeSpeed: 10
     effect: 3
     onLineFinished:
       m_PersistentCalls:
         m_Calls: []
   - speakerName: "\u0412\u044B"
+    englishSpeakerName: You
     text: "\u044F\u2026"
+    englishText: "i\u2026"
     typeSpeed: 10
     effect: 3
     onLineFinished:
       m_PersistentCalls:
         m_Calls: []
   - speakerName: "\u0412\u044B"
+    englishSpeakerName: You
     text: "\u044F \u0432\u0430\u0441\u2026"
+    englishText: "i\u2026"
     typeSpeed: 10
     effect: 3
     onLineFinished:
       m_PersistentCalls:
         m_Calls: []
   - speakerName: "\u0412\u044B"
+    englishSpeakerName: You
     text: "\u041D \u0435 \u043D \u0430 \u0432 \u0438 \u0436 \u0443\u2026."
+    englishText: "H a t e  y o u\u2026."
     typeSpeed: 3
     effect: 3
     onLineFinished:

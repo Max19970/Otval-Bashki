@@ -8,12 +8,20 @@ public class LocalizedText : MonoBehaviour
 {
     public string translationKey;
     private TextMeshProUGUI textComponent;
+    private bool started;
 
     private void Start()
     {
+        started = true;
         textComponent = GetComponent<TextMeshProUGUI>();
         LanguageManager.LanguageChanged += UpdateText;
         UpdateText(PlayerPrefs.GetInt("Language", 0));
+    }
+
+    private void OnEnable()
+    {
+        if (started)
+            UpdateText(PlayerPrefs.GetInt("Language", 0));
     }
 
     private void OnDestroy()

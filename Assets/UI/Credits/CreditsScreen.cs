@@ -138,6 +138,12 @@ public class CreditsScreen : MonoBehaviour
         float scrolled = 0f;
         while (scrolled < totalScroll)
         {
+            if (!transitionOnClose && Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)
+            {
+                Hide();
+                yield break;
+            }
+
             bool holding = Mouse.current != null && Mouse.current.leftButton.isPressed;
             float speed = holding ? fastScrollSpeed : scrollSpeed;
 

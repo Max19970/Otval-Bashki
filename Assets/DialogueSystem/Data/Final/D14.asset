@@ -15,7 +15,9 @@ MonoBehaviour:
   dialogueId: 1
   lines:
   - speakerName: "\u0412\u044B"
+    englishSpeakerName: You
     text: ....
+    englishText: ....
     typeSpeed: 10
     effect: 3
     onLineFinished:

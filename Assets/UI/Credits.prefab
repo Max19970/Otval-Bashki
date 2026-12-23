@@ -138,6 +138,7 @@ GameObject:
   - component: {fileID: 3627248140364905899}
   - component: {fileID: 1869974369365973581}
   - component: {fileID: 1144812280248425670}
+  - component: {fileID: 780847221399712964}
   m_Layer: 5
   m_Name: CreditsIMG
   m_TagString: Untagged
@@ -202,3 +203,17 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &780847221399712964
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1672816568509765086}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 62404ee6fe9f08a4aa143877107fc515, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LocalizedImage
+  russianSprite: {fileID: 21300000, guid: 6f2cc08c77eaf0e4c802a8881ba9a92f, type: 3}
+  englishSprite: {fileID: 21300000, guid: c7cc01a304fd2a2469ee564ccaaf3557, type: 3}

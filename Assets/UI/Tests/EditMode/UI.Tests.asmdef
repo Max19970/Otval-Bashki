@@ -2,7 +2,14 @@
   "name": "UI.Tests",
   "rootNamespace": "Otval.UI.Tests",
   "references": [
-    "Otval.SceneLoading.Runtime"
+    "Otval.SceneLoading.Runtime",
+    "Otval.Cutscenes.Runtime",
+    "Otval.Player.Runtime",
+    "Otval.Interaction.Runtime",
+    "DialogueSystem.Runtime",
+    "EventSystem.Runtime",
+    "Unity.InputSystem",
+    "Unity.TextMeshPro"
   ],
   "includePlatforms": [
     "Editor"

@@ -8,8 +8,8 @@ public static class BuildCoursework
 {
     private static readonly string[] Scenes =
     {
-        "Assets/Localization/Scenes/Settings.unity",
         "Assets/Scenes/Menu.unity",
+        "Assets/Localization/Scenes/Settings.unity",
         "Assets/Scenes/Loading.unity",
         "Assets/Scenes/Main.unity"
     };

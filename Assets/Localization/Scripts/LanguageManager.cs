@@ -1,4 +1,5 @@
 using System;
+using Otval.Events;
 using UnityEngine;
 using TMPro;
 
@@ -43,5 +44,6 @@ public class LanguageManager : MonoBehaviour
     private void ApplyLanguage(int index)
     {
         LanguageChanged?.Invoke(index);
+        GameLanguage.NotifyChanged(index);
     }
 }

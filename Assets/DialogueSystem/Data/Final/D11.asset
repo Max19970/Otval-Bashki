@@ -15,9 +15,9 @@ MonoBehaviour:
   dialogueId: 1
   lines:
   - speakerName: "\u0412\u044B"
-    text: "(\u041F\u0420\u0415\u041A\u0420\u0410\u0422\u0418\u0422\u0415! \u042F
-      \u042D\u0422\u041E\u0413\u041E \u0411\u041E\u041B\u042C\u0428\u0415 \u041D\u0415
-      \u0412\u042B\u041D\u0415\u0421\u0423)"
+    englishSpeakerName: You
+    text: "(\u041F\u0420\u0415\u041A\u0420\u0410\u0422\u0418\u0422\u0415! \u042F \u042D\u0422\u041E\u0413\u041E \u0411\u041E\u041B\u042C\u0428\u0415 \u041D\u0415 \u0412\u042B\u041D\u0415\u0421\u0423)"
+    englishText: (STOP IT! I CAN'T TAKE THIS ANYMORE)
     typeSpeed: 15
     effect: 3
     onLineFinished:

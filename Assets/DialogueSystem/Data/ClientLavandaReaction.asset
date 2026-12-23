@@ -15,29 +15,36 @@ MonoBehaviour:
   dialogueId: 1
   lines:
   - speakerName: "\u0412\u044B"
+    englishSpeakerName: You
     text: "\u041E\u0413\u041E!"
+    englishText: WHOA!
     typeSpeed: 20
     effect: 3
     onLineFinished:
       m_PersistentCalls:
         m_Calls: []
   - speakerName: "\u0412\u044B"
+    englishSpeakerName: You
     text: "\u0422\u0410\u041A \u0412\u041A\u0423\u0421\u041D\u041E"
+    englishText: SO GOOD
     typeSpeed: 20
     effect: 3
     onLineFinished:
       m_PersistentCalls:
         m_Calls: []
   - speakerName: "\u0412\u044B"
+    englishSpeakerName: You
     text: "\u2026."
+    englishText: "\u2026."
     typeSpeed: 20
     effect: 2
     onLineFinished:
       m_PersistentCalls:
         m_Calls: []
   - speakerName: "\u0412\u044B"
-    text: "\u041E\u0411\u042F\u0417\u0410\u0422\u0415\u041B\u042C\u041D\u041E \u0421\u042E\u0414\u0410
-      \u0412\u0415\u0420\u041D\u0423\u0421\u042C!"
+    englishSpeakerName: You
+    text: "\u041E\u0411\u042F\u0417\u0410\u0422\u0415\u041B\u042C\u041D\u041E \u0421\u042E\u0414\u0410 \u0412\u0415\u0420\u041D\u0423\u0421\u042C!"
+    englishText: I'M DEFINITELY COMING BACK HERE!
     typeSpeed: 20
     effect: 3
     onLineFinished:

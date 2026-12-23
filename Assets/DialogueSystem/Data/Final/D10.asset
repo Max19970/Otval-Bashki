@@ -15,8 +15,9 @@ MonoBehaviour:
   dialogueId: 1
   lines:
   - speakerName: "\u0412\u044B"
-    text: "(\u0410\u0410\u0410\u0410\u0410, \u041F\u0435\u0440\u0435\u0441\u0442\u0430\u043D\u044C\u0442\u0435!
-      \u0411\u0435\u0441\u0438\u0442\u0435! \u0411\u0415\u0421\u0418\u0422\u0415!)"
+    englishSpeakerName: You
+    text: "(\u0410\u0410\u0410\u0410\u0410, \u041F\u0435\u0440\u0435\u0441\u0442\u0430\u043D\u044C\u0442\u0435! \u0411\u0435\u0441\u0438\u0442\u0435! \u0411\u0415\u0421\u0418\u0422\u0415!)"
+    englishText: (AAAAA, Stop it! You're driving me crazy! CRAZY!)
     typeSpeed: 15
     effect: 3
     onLineFinished:

@@ -54,6 +54,7 @@ namespace Otval.Dialogue
         private void Update()
         {
             if (dialogueManager == null || !dialogueManager.IsDialogueActive) return;
+            if (Time.timeScale <= 0f) return;
 
             bool shouldContinue = false;
 
