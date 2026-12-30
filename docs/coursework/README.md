@@ -5,9 +5,10 @@
 
 ## Материалы
 
-- [`optimization_report.pdf`](optimization_report.pdf) / [`optimization_report.docx`](optimization_report.docx) — пояснительная записка (27 стр., оформление по ГОСТ 7.32–2017, титульный лист, задание, таблицы, графики, листинги кода)
+- [`optimization_report.pdf`](optimization_report.pdf) / [`optimization_report.docx`](optimization_report.docx) — пояснительная записка (28 стр., оформление по ГОСТ 7.32–2017, титульный лист, задание, таблицы, графики, листинги кода и данные Unity Profiler)
 - [`optimization_defense.pdf`](optimization_defense.pdf) / [`optimization_defense.pptx`](optimization_defense.pptx) — презентация к защите (10 слайдов)
-- [`measurements/`](measurements/) — JSON-отчёты стенда `Assets/Perf/PerfBenchmark.cs` (базовые и контрольные прогоны «до» и «после», A/B-пробы подсистем)
+- **Видео-защита курсового проекта (~5 мин):** [смотреть на Google Диске](https://drive.google.com/file/d/1YOZnJhYzQygsGsIjo_B1KNOfUcZlqHlg/view?usp=sharing)
+- [`measurements/`](measurements/) — JSON-отчёты стенда `Assets/Perf/PerfBenchmark.cs` (базовые и контрольные прогоны «до» и «после», A/B-пробы подсистем) и нативные бинарные дампы Unity Profiler `.raw` ([`measurements/profiler/`](measurements/profiler/))
 - **Релизные сборки Windows x64:** раздел [Releases (`after-optimization`)](https://github.com/Max19970/Otval-Bashki/releases/tag/after-optimization) — `OtvalBashki_before.zip` (59,5 МБ) и `OtvalBashki_after.zip` (50,1 МБ)
 
 ## Состояния проекта в Git
